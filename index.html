@@ -346,6 +346,9 @@ body.checking #lock{visibility:hidden}
 .toast .tact{margin-inline-start:10px;background:transparent;border:0;color:#A5B4FC;font:700 14px Heebo,Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
 .rmore{width:100%;border:0;border-top:1px solid var(--line);background:#fff;color:var(--pri);font:600 14.5px Heebo,Arial,sans-serif;padding:13px;cursor:pointer}.rmore:hover{background:var(--slate0)}
 .rcount{color:var(--slate5);font-weight:500}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rshow{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--slate5);font-weight:500}
+.rshow select{font:600 13.5px Heebo,Arial,sans-serif;border:1px solid var(--slate2);border-radius:8px;padding:3px 6px;background:#fff;color:var(--slate9);width:auto;height:auto;margin:0}
 </style>
 </head>
 <body class="locked">
@@ -402,7 +405,10 @@ body.checking #lock{visibility:hidden}
       </label>
     </div>
     <div id="recentWrap" hidden>
-      <div class="h3">ממתינים לקבלה <span id="recentCount" class="rcount"></span></div>
+      <div class="h3 rhead"><span>ממתינים לקבלה <span id="recentCount" class="rcount"></span></span>
+        <label class="rshow">להציג
+          <select id="recentN" aria-label="כמה חשבונות להציג"><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="0">הכל</option></select>
+        </label></div>
       <div class="rows recent" id="recent"></div>
     </div>
   </div>
@@ -542,7 +548,7 @@ body.checking #lock{visibility:hidden}
 
     <h3>שלב 2 — קבלה מחשבון שכ"ט</h3>
     <ol>
-      <li>במסך הבית לוחצים על <b>העלאת חשבון השכ"ט</b> ובוחרים את הקובץ (Word או PDF). אפשר גם לבחור מהרשימה <b>ממתינים לקבלה</b>: החשבונות שהורדו ועוד אין להם קבלה. אחרי שמורידים את הקבלה, החשבון יורד מהרשימה. ה-✕ מסיר חשבון מהרשימה בלי למחוק כלום.</li>
+      <li>במסך הבית לוחצים על <b>העלאת חשבון השכ"ט</b> ובוחרים את הקובץ (Word או PDF). אפשר גם לבחור מהרשימה <b>ממתינים לקבלה</b>: החשבונות שהורדו ועוד אין להם קבלה. אחרי שמורידים את הקבלה, החשבון יורד מהרשימה. כברירת מחדל מוצגים 5; אפשר לבחור להציג 10, 20 או את כולם. ה-✕ מסיר חשבון מהרשימה בלי למחוק כלום.</li>
       <li>התיק, הרכב, הלקוח והסכומים נלקחים מהחשבון.</li>
       <li>צריך לתקן משהו בחשבון? לוחצים <b>עריכת חשבון השכ"ט</b>, מתקנים, מורידים שוב, וממשיכים לקבלה.</li>
       <li>בוחרים את אופן התשלום: שיק, העברה עתידית, העברה או מזומן.</li>
@@ -680,10 +686,10 @@ function keepDoc(d, kabalaNo) {
   list.unshift({ ...keep, ...d, kind: 'heshbon', kabalaNo: kabalaNo || prev.kabalaNo || null, at: Date.now() });
   store.set('docs', list.slice(0, 150));
 }
-let showAll = false;
 function renderRecent() {
   const pending = store.get('docs', []).filter((d) => !d.kabalaNo && !d.hidden);
-  const list = showAll ? pending : pending.slice(0, 5);
+  const N = Number(store.get('recentN', 5)); $('recentN').value = String(N);
+  const list = N ? pending.slice(0, N) : pending;
   $('recentWrap').hidden = !pending.length; const box = $('recent'); box.innerHTML = '';
   $('recentCount').textContent = pending.length > 1 ? '(' + pending.length + ')' : '';
   for (const d of list) {
@@ -704,11 +710,7 @@ function renderRecent() {
     });
     row.append(b, x); box.appendChild(row);
   }
-  if (pending.length > 5) {
-    const m = document.createElement('button'); m.type = 'button'; m.className = 'rmore';
-    m.textContent = showAll ? 'הצגת פחות' : 'הצגת כל ' + pending.length;
-    m.addEventListener('click', () => { showAll = !showAll; renderRecent(); }); box.appendChild(m);
-  }
+  $('recentN').closest('.rshow').hidden = pending.length <= 5;
 }
 
 // ---------- calculs ----------
@@ -959,6 +961,7 @@ function editHeshbon(d) {
   $('hSub').textContent = 'עריכת חשבון קיים — תיק ' + d.tik;
   refresh();
 }
+$('recentN').addEventListener('change', (e) => { store.set('recentN', Number(e.target.value)); renderRecent(); });
 $('editH').addEventListener('click', () => { if (current) editHeshbon(current); });
 let fmt = store.get('fmt', 'pdf') === 'docx' ? 'docx' : 'pdf';
 function setFmt(f) { fmt = f; store.set('fmt', f); document.querySelectorAll('.fmt [data-fmt]').forEach((b) => b.setAttribute('aria-checked', b.dataset.fmt === f)); }
