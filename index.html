@@ -303,6 +303,25 @@ body.checking #lock{visibility:hidden}
 .barend .sep{width:1px;height:20px;background:var(--slate3);margin:0 4px}
 .barend .hbtn.out{color:var(--slate7)!important}.barend .hbtn.out:hover{background:var(--slate1)!important;color:var(--slate9)!important}
 
+.calc{margin-top:12px;border:1px solid var(--slate2);border-radius:14px;background:var(--slate0);padding:10px 14px;font-variant-numeric:tabular-nums}
+.calc .r{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:14.5px;color:var(--slate7)}
+.calc .r b{font-weight:600;color:var(--slate9);direction:ltr;min-width:100px;text-align:right}
+.calc .r.sub{border-top:1px dashed var(--slate3);margin-top:4px;padding-top:7px}
+.calc .r.tot{border-top:1px solid var(--slate3);margin-top:4px;padding-top:8px;font-size:16px;font-weight:800;color:var(--slate9)}
+.calc .r.tot b{font-weight:800;color:var(--pri)}
+@media(max-width:520px){.sect .grid3{grid-template-columns:minmax(0,1fr)}}
+.bill{border:1px solid var(--slate2);border-radius:16px;overflow:hidden;background:#fff;font-variant-numeric:tabular-nums}
+.bill .br{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;margin:0;min-height:48px;box-sizing:border-box}
+.bill .br+.br{border-top:1px solid var(--slate1)}
+.bill .bk{font-size:15.5px;color:var(--slate9);font-weight:500}.bill .bk em{font-style:normal;color:var(--slate5);font-weight:700;margin-inline-end:4px}
+.bill .bv{display:flex;align-items:center;gap:6px;width:150px;flex:none;direction:ltr}
+.bill .bv input{width:100%;margin:0;height:40px;text-align:right;font-size:16px;font-weight:600;padding:0 12px;direction:ltr}
+.bill .bv b{flex:1;text-align:right;font-size:16px;font-weight:600;color:var(--slate9);padding-right:13px}
+.bill .bv i{font-style:normal;color:var(--slate5);font-size:15px;width:14px;text-align:center}
+.bill .br.sub{background:var(--slate0);border-top:1px solid var(--slate3)}
+.bill .br.sub .bk,.bill .br.sub b{font-weight:700}
+.bill .br.tot{background:var(--pri);border-top:0;min-height:56px}
+.bill .br.tot .bk,.bill .br.tot b,.bill .br.tot i{color:#fff;font-weight:800;font-size:18px}
 </style>
 </head>
 <body class="locked">
@@ -392,9 +411,17 @@ body.checking #lock{visibility:hidden}
       </div>
       <label class="f">הסוכן<input id="h_sochen" list="l_sochen" placeholder="מתחילים להקליד…"></label>
       <label class="f">מקום הבדיקה<input id="h_makom" list="l_makom" placeholder="מוסך, עיר"></label>
-      <div class="grid">
-        <label class="f">תאריך הבדיקה<input id="h_bdika" type="date"></label>
-        <label class="f"><span>שכר טרחה (₪) <span class="req">*</span></span><input id="h_schar" inputmode="decimal" value="1000"></label>
+      <label class="f">תאריך הבדיקה<input id="h_bdika" type="date"></label>
+    </div>
+    <div class="sect">
+      <div class="st">הסכום</div>
+      <div class="bill" id="hCalc">
+        <label class="br"><span class="bk">שכר טרחה <span class="req">*</span></span><span class="bv"><input id="h_schar" inputmode="decimal" value="1000" aria-label="שכר טרחה"><i>₪</i></span></label>
+        <label class="br"><span class="bk"><em>+</em> צילומים</span><span class="bv"><input id="h_tzil" inputmode="decimal" value="10" aria-label="צילומים"><i>₪</i></span></label>
+        <label class="br"><span class="bk"><em>+</em> הוצאות משרד</span><span class="bv"><input id="h_hotz" inputmode="decimal" value="150" aria-label="הוצאות משרד"><i>₪</i></span></label>
+        <div class="br sub"><span class="bk">סה"כ לפני מע"מ</span><span class="bv"><b id="c_net"></b><i>₪</i></span></div>
+        <div class="br"><span class="bk"><em>+</em> מע"מ <span id="c_rate"></span>%</span><span class="bv"><b id="c_vat"></b><i>₪</i></span></div>
+        <div class="br tot" aria-live="polite"><span class="bk">סה"כ לתשלום</span><span class="bv"><b id="c_tot"></b><i>₪</i></span></div>
       </div>
     </div>
     <details class="sect">
@@ -404,7 +431,6 @@ body.checking #lock{visibility:hidden}
         <div class="grid"><label class="f">כתובת<input id="h_l2"></label><label class="f">עיר<input id="h_l3"></label></div>
         <div class="grid"><label class="f">תאריך מקרה<input id="h_mikre" type="date"></label><label class="f">תאריך הזמנה<input id="h_hazmana" type="date"></label></div>
         <label class="f">סוג הנזק<input id="h_sug" value="נזקים תאונתיים"></label>
-        <div class="grid"><label class="f">צילומים (₪)<input id="h_tzil" inputmode="decimal" value="10"></label><label class="f">הוצאות משרד (₪)<input id="h_hotz" inputmode="decimal" value="150"></label></div>
       </div>
     </details>
   </div>
@@ -621,6 +647,11 @@ function renderRecent() {
 
 // ---------- calculs ----------
 function totals(schar, tzil, hotz) { const net = schar + tzil + hotz; const vat = Math.round(net * VAT / 100); return { net, vat, total: net + vat, vatRate: VAT }; }
+function drawCalc() {
+  const t = totals(numv('h_schar'), numv('h_tzil'), numv('h_hotz'));
+  $('c_net').textContent = money(t.net); $('c_vat').textContent = money(t.vat); $('c_tot').textContent = money(t.total); $('c_rate').textContent = VAT;
+}
+document.addEventListener('input', (e) => { if (/^h_(schar|tzil|hotz)$/.test(e.target.id)) drawCalc(); });
 function hData() {
   const t = totals(numv('h_schar'), numv('h_tzil'), numv('h_hotz'));
   const mev = $('h_mevutach').value.trim();
@@ -652,6 +683,7 @@ function kData() {
 // ---------- aperçu en direct ----------
 let pending = null;
 function refresh() {
+  try { drawCalc(); } catch (e) {}
   clearTimeout(pending);
   pending = setTimeout(async () => {
     if (view === 'start') return;
@@ -736,7 +768,7 @@ function openNew() {
   $('h_date').value = today(); $('h_bdika').value = today();
   clearHl($('hForm')); fillLists(); $('toKabala').hidden = true; msg('hMsg', ''); msg('permisMsg', '');
   $('hSub').textContent = 'ממלאים את הפרטים ומורידים';
-  show('h');
+  show('h'); drawCalc();
 }
 
 $('h_rechev').addEventListener('blur', () => { $('h_rechev').value = fmtPlate($('h_rechev').value); refresh(); });
