@@ -3,7 +3,7 @@
   const C = { navy: '1C3166', ink: '1A1D24', gray: '5B6475', band: 'EEF2F8', rule: 'C9D2E3' };
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '', creator: '' };
-  const money = (n) => (n == null || n === '' ? '' : Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }));
+  const money = (n) => (n == null || n === '' ? '' : Number(n).toLocaleString('en-US', { maximumFractionDigits: 2, useGrouping: false }));
   const tw = (pt) => Math.round(pt * 20); // points -> twips
 
   function run(text, o = {}) {
@@ -117,7 +117,7 @@
     const rels = (x) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${x}</Relationships>`;
     z.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="${ct}.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${ct}.styles+xml"/><Override PartName="/word/header1.xml" ContentType="${ct}.header+xml"/><Override PartName="/word/footer1.xml" ContentType="${ct}.footer+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`);
     z.file('_rels/.rels', rels('<Relationship Id="rId1" Type="' + R + '/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'));
-    z.file('docProps/core.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${esc(kind === 'kabala' ? 'קבלה ' + d.kabalaNo : 'חשבון שכ"ט ' + d.tik)}</dc:title><dc:creator>${esc(LH().creator || '')}</dc:creator><dc:description>${pack({ ...d, kind })}</dc:description></cp:coreProperties>`);
+    z.file('docProps/core.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${esc(kind === 'kabala' ? 'קבלה ' + d.tik : 'חשבון שכט ' + d.tik)}</dc:title><dc:creator>${esc(LH().creator || '')}</dc:creator><dc:description>${pack({ ...d, kind })}</dc:description></cp:coreProperties>`);
     z.file('word/_rels/document.xml.rels', rels(`<Relationship Id="rIdStyles" Type="${R}/styles" Target="styles.xml"/><Relationship Id="rIdHdr" Type="${R}/header" Target="header1.xml"/><Relationship Id="rIdFtr" Type="${R}/footer" Target="footer1.xml"/>`));
     z.file('word/_rels/footer1.xml.rels', rels(`<Relationship Id="rIdLogo" Type="${R}/image" Target="media/logo.png"/>`));
     z.file('word/styles.xml', STYLES);

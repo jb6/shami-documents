@@ -136,7 +136,7 @@
 
   async function makePdf(kind, d, logoImg) {
     try { await Promise.all(['11px Arimo', 'bold 11px Arimo'].map((f) => document.fonts.load(f, 'אבג Abc 123'))); } catch (e) {}
-    return canvasToPdf(drawPage(kind, d, logoImg), root.DocMake.pack({ ...d, kind }), kind === 'kabala' ? 'קבלה ' + d.kabalaNo + ' תיק ' + d.tik : 'חשבון שכ"ט ' + d.tik);
+    return canvasToPdf(drawPage(kind, d, logoImg), root.DocMake.pack({ ...d, kind }), kind === 'kabala' ? 'קבלה ' + d.tik : 'חשבון שכט ' + d.tik);
   }
   root.Sheet = { makePdf, drawPage };
 })(this);
