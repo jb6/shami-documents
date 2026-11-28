@@ -295,6 +295,14 @@ body.locked #lock{display:flex}
 .barend{display:flex;gap:8px;margin-inline-start:auto}
 .hbtn.out{background:#fff;color:#334155;border:1px solid #E2E8F0}.hbtn.out:hover{background:#F1F5F9;color:#0F172A}
 body.checking #lock{visibility:hidden}
+/* barre : à droite בית ; à gauche les liens utilitaires עזרה | יציאה (comme gov.il, banques) */
+.barend{display:flex;align-items:center;gap:2px;margin-inline-start:auto}
+.barend .hbtn{height:40px;padding:0 10px;border:0!important;background:transparent!important;border-radius:10px;font-weight:600;font-size:14.5px}
+.barend .hbtn.help{color:var(--pri)!important}.barend .hbtn.help:hover{background:var(--pri-soft)!important}
+.barend .hbtn.help .qm{background:var(--pri);color:#fff;width:20px;height:20px;font:800 12.5px/20px Heebo,Arial,sans-serif}
+.barend .sep{width:1px;height:20px;background:var(--slate3);margin:0 4px}
+.barend .hbtn.out{color:var(--slate7)!important}.barend .hbtn.out:hover{background:var(--slate1)!important;color:var(--slate9)!important}
+
 </style>
 </head>
 <body class="locked">
@@ -320,6 +328,7 @@ body.checking #lock{visibility:hidden}
   <button class="hbtn" id="backBtn" type="button" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>בית</button>
   <span class="barend">
     <button class="hbtn help" id="helpBtn" type="button"><span class="qm" aria-hidden="true">?</span>עזרה</button>
+    <span class="sep" aria-hidden="true"></span>
     <button class="hbtn out" id="logoutBtn" type="button" title="יציאה — הקוד יידרש שוב בכניסה הבאה"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg>יציאה</button>
   </span>
 </div></header>
