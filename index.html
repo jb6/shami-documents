@@ -739,7 +739,7 @@ async function shrink(file) {
     return c.toDataURL('image/jpeg', 0.85).split(',')[1];
   } finally { URL.revokeObjectURL(url); }
 }
-function reading(id, on) { const e = $(id); if (on) { e.className = 'msg'; e.innerHTML = '<span class="reading"><span class="spin"></span>מחלץ את הנתונים מהתמונה…</span>'; } }
+function reading(id, on) { const e = $(id); if (on) { e.className = 'msg'; e.innerHTML = '<span class="reading"><span class="spin"></span>' + (id === 'checkMsg' ? 'מחלץ את הנתונים מתמונת השיק…' : 'מחלץ את הנתונים מתמונת הרישיון…') + '</span>'; } }
 async function readPhoto(kind, file, msgId) {
   reading(msgId, true);
   try {
