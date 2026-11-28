@@ -280,7 +280,7 @@ h1.t2 .amp{color:var(--pri)}
 .nowrap{white-space:nowrap;display:inline-block;margin-top:2px}
 
 body.locked>header,body.locked>main,body.locked>.dock,body.locked>footer{visibility:hidden}
-#lock{display:none;position:fixed;inset:0;z-index:50;background:var(--slate0,#F8FAFC);align-items:center;justify-content:center;padding:24px}
+#lock{display:none;flex-direction:column;position:fixed;inset:0;z-index:50;background:var(--slate0,#F8FAFC);align-items:center;justify-content:center;padding:24px}
 body.locked #lock{display:flex}
 .lockbox{width:100%;max-width:340px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 10px 30px rgba(15,23,42,.06)}
 .lockic{display:inline-flex;width:52px;height:52px;border-radius:14px;background:#EEF2FF;color:#4F46E5;align-items:center;justify-content:center;margin-bottom:10px}
@@ -349,6 +349,7 @@ body.checking #lock{visibility:hidden}
 .rhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .rshow{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--slate5);font-weight:500}
 .rshow select{font:600 13.5px Heebo,Arial,sans-serif;border:1px solid var(--slate2);border-radius:8px;padding:3px 6px;background:#fff;color:var(--slate9);width:auto;height:auto;margin:0}
+.lockfoot{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:8px;color:#94A3B8;font-size:12.5px}
 </style>
 </head>
 <body class="locked">
@@ -369,6 +370,7 @@ body.checking #lock{visibility:hidden}
     <button class="lockgo" type="submit">כניסה</button>
     <div class="lockerr" id="lockErr" role="alert"></div>
   </form>
+  <div class="lockfoot"><span dir="ltr">© 2026 Joyce Bessis</span><span aria-hidden="true">·</span><span>גרסה <bdi class="verTxt"></bdi></span></div>
 </div>
 <header class="bar" id="topbar"><div class="in">
   <button class="hbtn" id="backBtn" type="button" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>בית</button>
@@ -416,7 +418,7 @@ body.checking #lock{visibility:hidden}
   <footer class="foot2">
     <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>הקבצים נשארים במכשיר</span>
     <span dir="ltr">© 2026 Joyce Bessis</span>
-    <span class="ver">גרסה <bdi id="appVer">1.0 · 29.11.2026</bdi></span>
+    <span class="ver">גרסה <bdi id="appVer" class="verTxt">1.0 · 29.11.2026</bdi></span>
   </footer>
 </section>
 
@@ -979,6 +981,7 @@ $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help
 <script>
 (function () {
   const KEY = 'yagen.access';
+  try { const v = document.getElementById('appVer').textContent; document.querySelectorAll('#lock .verTxt').forEach((e) => { e.textContent = v; }); } catch (e) {}
   const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
   const hex = (u) => Array.from(u, (x) => x.toString(16).padStart(2, '0')).join('');
   async function open(raw) {
