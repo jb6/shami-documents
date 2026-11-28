@@ -336,6 +336,14 @@ body.checking #lock{visibility:hidden}
 @media(max-width:480px){main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}}
 .zt small{font-weight:400;color:var(--slate5);font-size:.85em}
 .amtnote{display:block;margin-top:6px;font-size:13px;color:#B45309;font-weight:500}
+.rrow{padding:0;gap:0;cursor:default}
+.rrow .ropen{flex:1;display:flex;align-items:center;gap:12px;padding:14px 16px;border:0;background:transparent;text-align:right;cursor:pointer;font:inherit;color:inherit;min-height:64px}
+.rrow .ropen:hover{background:var(--slate0)}
+.rrow .t{min-width:0}.rrow .t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrow .rgo{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;color:var(--pri);background:var(--pri-soft);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.rrow .rx{flex:none;width:44px;align-self:stretch;border:0;border-inline-start:1px solid var(--line);background:transparent;color:var(--slate5);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rrow .rx:hover{background:#FEF2F2;color:#DC2626}
+.toast .tact{margin-inline-start:10px;background:transparent;border:0;color:#A5B4FC;font:700 14px Heebo,Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
 </style>
 </head>
 <body class="locked">
@@ -392,7 +400,7 @@ body.checking #lock{visibility:hidden}
       </label>
     </div>
     <div id="recentWrap" hidden>
-      <div class="h3">חשבונות אחרונים</div>
+      <div class="h3">ממתינים לקבלה</div>
       <div class="rows recent" id="recent"></div>
     </div>
   </div>
@@ -400,6 +408,7 @@ body.checking #lock{visibility:hidden}
   <footer class="foot2">
     <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>הקבצים נשארים במכשיר</span>
     <span dir="ltr">© 2026 Joyce Bessis</span>
+    <span class="ver">גרסה <bdi id="appVer">1.0 · 29.11.2026</bdi></span>
   </footer>
 </section>
 
@@ -531,7 +540,7 @@ body.checking #lock{visibility:hidden}
 
     <h3>שלב 2 — קבלה מחשבון שכ"ט</h3>
     <ol>
-      <li>במסך הבית לוחצים על <b>העלאת חשבון השכ"ט</b> ובוחרים את הקובץ (Word או PDF). אפשר גם לבחור חשבון מהרשימה <b>חשבונות אחרונים</b>.</li>
+      <li>במסך הבית לוחצים על <b>העלאת חשבון השכ"ט</b> ובוחרים את הקובץ (Word או PDF). אפשר גם לבחור מהרשימה <b>ממתינים לקבלה</b>: החשבונות שהורדו ועוד אין להם קבלה. אחרי שמורידים את הקבלה, החשבון יורד מהרשימה. ה-✕ מסיר חשבון מהרשימה בלי למחוק כלום.</li>
       <li>התיק, הרכב, הלקוח והסכומים נלקחים מהחשבון.</li>
       <li>צריך לתקן משהו בחשבון? לוחצים <b>עריכת חשבון השכ"ט</b>, מתקנים, מורידים שוב, וממשיכים לקבלה.</li>
       <li>בוחרים את אופן התשלום: שיק, העברה עתידית, העברה או מזומן.</li>
@@ -562,8 +571,8 @@ body.checking #lock{visibility:hidden}
       <dt>סכום השיק שונה מהחשבון?</dt><dd>מופיעה אזהרה. הקבלה תצא על הסכום שהתקבל בפועל.</dd>
       <dt>האם הקבצים נשלחים לאנשהו?</dt><dd>לא. המסמכים נבנים בתוך הדפדפן. רק תמונות הרישיון והשיק נשלחות לקריאה אוטומטית, ולא נשמרות.</dd>
       <dt>קוד הכניסה</dt><dd>מקלידים פעם אחת בכל מכשיר. כפתור העין מציג את הקוד כדי לבדוק שאין טעות.</dd>
-      <dt>יציאה</dt><dd>הכפתור "יציאה" למעלה נועל את האתר במכשיר הזה. בכניסה הבאה צריך להקליד שוב את הקוד. רשימת החשבונות האחרונים נשמרת.</dd>
-      <dt>רואים גרסה ישנה של האתר?</dt><dd>סוגרים את הלשונית ופותחים מחדש. הגרסה מופיעה בתחתית מסך הבית.</dd>
+      <dt>יציאה</dt><dd>הכפתור "יציאה" למעלה נועל את האתר במכשיר הזה. בכניסה הבאה צריך להקליד שוב את הקוד. רשימת החשבונות שממתינים לקבלה נשמרת.</dd>
+      <dt>רואים גרסה ישנה של האתר?</dt><dd>סוגרים את הלשונית ופותחים מחדש. מספר הגרסה ותאריך העדכון מופיעים בתחתית מסך הבית.</dd>
     </dl>
   </div>
 </dialog>
@@ -606,7 +615,11 @@ const money = DocMake.money;
 const fmtPlate = (s) => { const d = String(s || '').replace(/\D/g, ''); return d.length === 8 ? d.slice(0, 3) + '-' + d.slice(3, 5) + '-' + d.slice(5) : d.length === 7 ? d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5) : String(s || '').trim(); };
 const msg = (id, t, cls) => { const e = $(id); e.textContent = t; e.className = 'msg' + (e.id === 'permisMsg' ? ' banner' : '') + (cls ? ' ' + cls : ''); };
 let toastT;
-const toast = (t, err) => { const e = $('toast'); e.textContent = t; e.className = 'toast' + (err ? ' err' : ''); e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { e.hidden = true; }, 3200); };
+const toast = (t, err, act) => {
+  const e = $('toast'); e.textContent = t; e.className = 'toast' + (err ? ' err' : ''); e.hidden = false; clearTimeout(toastT);
+  if (act) { const u = document.createElement('button'); u.type = 'button'; u.className = 'tact'; u.textContent = act.label; u.addEventListener('click', () => { e.hidden = true; act.run(); }); e.append(' ', u); }
+  toastT = setTimeout(() => { e.hidden = true; }, act ? 6000 : 3200);
+};
 const clearHl = (root) => root.querySelectorAll('.hl,.bad').forEach((x) => x.classList.remove('hl', 'bad'));
 const READER = (window.SHAMI_READER_URL || '').trim();
 
@@ -661,20 +674,30 @@ function remember(k, v) { v = (v || '').trim(); if (!v) return; const a = store.
 function keepDoc(d, kabalaNo) {
   const list = store.get('docs', []).filter((x) => x.tik !== d.tik);
   const prev = store.get('docs', []).find((x) => x.tik === d.tik) || {};
-  list.unshift({ ...prev, ...d, kind: 'heshbon', kabalaNo: kabalaNo || prev.kabalaNo || null, at: Date.now() });
+  const { hidden, ...keep } = prev;
+  list.unshift({ ...keep, ...d, kind: 'heshbon', kabalaNo: kabalaNo || prev.kabalaNo || null, at: Date.now() });
   store.set('docs', list.slice(0, 20));
 }
 function renderRecent() {
-  const list = store.get('docs', []).slice(0, 6);
+  const list = store.get('docs', []).filter((d) => !d.kabalaNo && !d.hidden).slice(0, 5);
   $('recentWrap').hidden = !list.length; const box = $('recent'); box.innerHTML = '';
   for (const d of list) {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'row';
+    const row = document.createElement('div'); row.className = 'row rrow';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ropen';
     const t = document.createElement('span'); t.className = 't';
-    const s1 = document.createElement('b'); s1.textContent = 'תיק ' + d.tik + ' · ' + money(d.total) + ' ₪';
-    const s2 = document.createElement('small'); s2.textContent = [d.lechvod && d.lechvod[0], d.rechev].filter(Boolean).join(' · ');
+    const s1 = document.createElement('b'); s1.textContent = 'תיק ' + d.tik;
+    const s2 = document.createElement('small'); s2.textContent = [money(d.total) + ' ₪', d.lechvod && d.lechvod[0], d.rechev].filter(Boolean).join(' · ');
     t.append(s1, s2);
-    const p = document.createElement('span'); p.className = 'pill ' + (d.kabalaNo ? 'done' : 'wait'); p.textContent = d.kabalaNo ? 'קבלה ' + d.kabalaNo : 'בלי קבלה';
-    b.append(t, p); b.addEventListener('click', () => openKabala(d)); box.appendChild(b);
+    const go = document.createElement('span'); go.className = 'rgo'; go.innerHTML = 'קבלה <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+    b.append(t, go); b.addEventListener('click', () => openKabala(d));
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'rx'; x.setAttribute('aria-label', 'הסרה מהרשימה'); x.title = 'הסרה מהרשימה';
+    x.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    x.addEventListener('click', () => {
+      const all = store.get('docs', []); const k = all.findIndex((z) => z.tik === d.tik); if (k < 0) return;
+      all[k].hidden = true; store.set('docs', all); renderRecent();
+      toast('תיק ' + d.tik + ' הוסר מהרשימה', false, { label: 'ביטול', run: () => { const a2 = store.get('docs', []); const k2 = a2.findIndex((z) => z.tik === d.tik); if (k2 >= 0) { delete a2[k2].hidden; store.set('docs', a2); renderRecent(); } } });
+    });
+    row.append(b, x); box.appendChild(row);
   }
 }
 
