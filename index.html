@@ -899,7 +899,7 @@ async function make(fmt) {
   try {
     await loadLogo();
     const blob = fmt === 'pdf' ? await Sheet.makePdf(kab ? 'kabala' : 'heshbon', d, logoImg) : await DocMake.makeDocx(kab ? 'kabala' : 'heshbon', d, JSZip, logoPng);
-    const name = (kab ? 'kabala-' + d.kabalaNo + '-tik-' + d.tik : 'heshbon-' + d.tik) + (fmt === 'pdf' ? '.pdf' : '.docx');
+    const name = (kab ? 'קבלה ' + d.kabalaNo + ' תיק ' + d.tik : 'חשבון שכט ' + d.tik) + (fmt === 'pdf' ? '.pdf' : '.docx');
     const how = await save(blob, name);
     if (how === 'cancel') { toast('לא נשמר'); return; }
     toast(savedText(how, kab, kab ? 'הקבלה' : 'החשבון'));

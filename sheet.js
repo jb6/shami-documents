@@ -125,7 +125,8 @@
     obj(3, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
     obj(4, () => { push(`<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`); push(img); push('\nendstream'); });
     obj(5, () => push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
-    obj(6, () => push(`<< /Title (${title || ''}) /Producer (Shami) /Keywords (${meta || ''}) >>`));
+    const u16 = (str) => '<FEFF' + Array.from(String(str || '')).map((c) => { const n = c.codePointAt(0); return n > 0xffff ? '003F' : n.toString(16).padStart(4, '0').toUpperCase(); }).join('') + '>';
+    obj(6, () => push(`<< /Title ${u16(title)} /Keywords (${meta || ''}) >>`));
     const xref = len;
     let x = 'xref\n0 7\n0000000000 65535 f \n';
     for (let n = 1; n <= 6; n++) x += String(offs[n]).padStart(10, '0') + ' 00000 n \n';
@@ -135,7 +136,7 @@
 
   async function makePdf(kind, d, logoImg) {
     try { await Promise.all(['11px Arimo', 'bold 11px Arimo'].map((f) => document.fonts.load(f, 'אבג Abc 123'))); } catch (e) {}
-    return canvasToPdf(drawPage(kind, d, logoImg), root.DocMake.pack({ ...d, kind }), kind === 'kabala' ? 'Kabala ' + d.kabalaNo : 'Heshbon ' + d.tik);
+    return canvasToPdf(drawPage(kind, d, logoImg), root.DocMake.pack({ ...d, kind }), kind === 'kabala' ? 'קבלה ' + d.kabalaNo + ' תיק ' + d.tik : 'חשבון שכ"ט ' + d.tik);
   }
   root.Sheet = { makePdf, drawPage };
 })(this);
