@@ -334,6 +334,8 @@ body.checking #lock{visibility:hidden}
 .dock .btn.make{min-width:0;height:46px;padding:0 20px;white-space:nowrap}
 @media(max-width:480px){.dock .in{flex-wrap:wrap;gap:8px 10px}.dock .sum span{white-space:nowrap}.dock .btn.make{flex:1 0 100%;height:48px;justify-content:center}}
 @media(max-width:480px){main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}}
+.zt small{font-weight:400;color:var(--slate5);font-size:.85em}
+.amtnote{display:block;margin-top:6px;font-size:13px;color:#B45309;font-weight:500}
 </style>
 </head>
 <body class="locked">
@@ -430,15 +432,15 @@ body.checking #lock{visibility:hidden}
       <div class="grid3">
         <label class="f"><span>שכר טרחה (₪) <span class="req">*</span></span><input id="h_schar" inputmode="decimal" value="1000"></label>
         <label class="f">צילומים (₪)<input id="h_tzil" inputmode="decimal" value="10"></label>
-        <label class="f">הוצאות (₪)<input id="h_hotz" inputmode="decimal" value="150"></label>
+        <label class="f">הוצאות משרד (₪)<input id="h_hotz" inputmode="decimal" value="150"></label>
       </div>
       <table class="ctab" aria-live="polite">
         <thead><tr><th></th><th>₪</th></tr></thead>
         <tbody>
           <tr><td>שכר טרחה</td><td id="c_s"></td></tr>
           <tr><td>צילומים</td><td id="c_z"></td></tr>
-          <tr><td>הוצאות</td><td id="c_h"></td></tr>
-          <tr class="b"><td>סה"כ חייב במע"מ</td><td id="c_net"></td></tr>
+          <tr><td>הוצאות משרד</td><td id="c_h"></td></tr>
+          <tr class="b"><td>סה"כ ללא מע"מ</td><td id="c_net"></td></tr>
           <tr><td>מע"מ <span id="c_rate"></span>%</td><td id="c_vat"></td></tr>
           <tr class="b"><td>סה"כ לתשלום</td><td id="c_tot"></td></tr>
         </tbody>
@@ -475,17 +477,20 @@ body.checking #lock{visibility:hidden}
           <button type="button" data-pay="cash" aria-pressed="false">מזומן</button>
         </div>
         <div id="checkBox" style="display:flex;flex-direction:column;gap:12px">
-          <label class="zone small"><span class="zi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg></span><span class="ztx"><span class="zt">העלאת צילום השיק</span><span class="zs">ממלא את פרטי השיק לבד · או מקלידים למטה</span></span><input type="file" id="checkFile" accept="image/*,application/pdf"></label>
+          <label class="zone small"><span class="zi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg></span><span class="ztx"><span class="zt">העלאת צילום השיק <small>(לא חובה)</small></span><span class="zs">ממלא את פרטי השיק לבד · או מקלידים למטה</span></span><input type="file" id="checkFile" accept="image/*,application/pdf"></label>
           <div class="msg" id="checkMsg" role="status"></div>
-          <div class="grid3">
+          <div class="grid">
             <label class="f"><span>מס' שיק <span class="req">*</span></span><input id="k_chk" inputmode="numeric"></label>
-            <label class="f">בנק<input id="k_bank" list="l_bank"></label>
+            <label class="f">בנק (מס')<input id="k_bank" list="l_bank" inputmode="numeric" placeholder="10"></label>
+          </div>
+          <div class="grid">
             <label class="f">סניף<input id="k_branch" inputmode="numeric"></label>
+            <label class="f">מס' חשבון<input id="k_acct" inputmode="numeric"></label>
           </div>
         </div>
         <div class="grid">
           <label class="f" id="k_payDateF"><span id="k_payDateL">תאריך פירעון</span><input id="k_payDate" type="date"></label>
-          <label class="f">סכום שהתקבל (₪)<input id="k_amount" inputmode="decimal"></label>
+          <label class="f">סכום שהתקבל (₪)<input id="k_amount" inputmode="decimal"><span class="amtnote" id="amtNote" hidden></span></label>
         </div>
       </div>
 
@@ -516,19 +521,21 @@ body.checking #lock{visibility:hidden}
 
     <h3>שלב 1 — חשבון שכ"ט מרישיון רכב</h3>
     <ol>
-      <li>במסך הבית לוחצים על <b>העלאת רישיון הרכב</b> ובוחרים תמונה או PDF של הרישיון (בטלפון אפשר גם לצלם).</li>
+      <li>במסך הבית לוחצים על <b>העלאת רישיון הרכב</b> ובוחרים תמונה או PDF של הרישיון. בטלפון אפשר גם לצלם ישירות.</li>
       <li>הפרטים מהרישיון מתמלאים לבד ומסומנים <span class="hlx">בצהוב</span>: מספר רישוי, תוצר ודגם, שנת ייצור והמבוטח. בודקים אותם מול הרישיון.</li>
-      <li>משלימים: הסוכן, מקום הבדיקה, תאריך הבדיקה ושכר הטרחה. מספר התיק והתאריך מוצעים לבד, ואפשר לשנות.</li>
+      <li>משלימים: הסוכן, מקום הבדיקה ותאריך הבדיקה. מספר התיק והתאריך מוצעים לבד, ואפשר לשנות.</li>
+      <li>בחלק <b>הסכום</b>: שכר טרחה, צילומים והוצאות. הטבלה מתחת מראה את החישוב: סה"כ ללא מע"מ, מע"מ וסה"כ לתשלום.</li>
       <li>בפס התחתון בוחרים <b>PDF</b> או <b>Word</b> ולוחצים <b>יצירת חשבון שכ"ט</b>. הבחירה נשמרת לפעם הבאה.</li>
-      <li>אחרי ההורדה מופיע הכפתור <b>להכין את הקבלה של התיק</b>.</li>
+      <li>אחרי ההורדה מופיע הכפתור <b>להכין את הקבלה של התיק</b>, שעובר ישר לקבלה.</li>
     </ol>
 
     <h3>שלב 2 — קבלה מחשבון שכ"ט</h3>
     <ol>
       <li>במסך הבית לוחצים על <b>העלאת חשבון השכ"ט</b> ובוחרים את הקובץ (Word או PDF). אפשר גם לבחור חשבון מהרשימה <b>חשבונות אחרונים</b>.</li>
       <li>התיק, הרכב, הלקוח והסכומים נלקחים מהחשבון.</li>
+      <li>צריך לתקן משהו בחשבון? לוחצים <b>עריכת חשבון השכ"ט</b>, מתקנים, מורידים שוב, וממשיכים לקבלה.</li>
       <li>בוחרים את אופן התשלום: שיק, העברה עתידית, העברה או מזומן.</li>
-      <li>בשיק: מעלים צילום של השיק (הפרטים מתמלאים לבד) או מקלידים מס' שיק, בנק וסניף.</li>
+      <li>בשיק: מעלים צילום של השיק (הפרטים מתמלאים לבד) או מקלידים מס' שיק, מס' בנק, סניף, מס' חשבון ותאריך פירעון. הצילום לא חובה. בהעברה: תאריך ההעברה.</li>
       <li>בודקים את מס' הקבלה, בוחרים <b>PDF</b> או <b>Word</b> ולוחצים <b>יצירת קבלה</b>.</li>
     </ol>
 
@@ -549,6 +556,8 @@ body.checking #lock{visibility:hidden}
     <h3>שאלות נפוצות</h3>
     <dl>
       <dt>הפרטים מהרישיון לא התמלאו?</dt><dd>התמונה לא ברורה או חתוכה — מעלים תמונה חדה יותר, או מקלידים ידנית.</dd>
+      <dt>שדה מסומן באדום?</dt><dd>חסר פרט חובה (מסומן ב-<span class="req">*</span>). ממלאים אותו ולוחצים שוב.</dd>
+      <dt>העליתי קבלה במקום חשבון?</dt><dd>מופיעה הודעה. בשלב 2 מעלים את <b>חשבון השכ"ט</b>, לא את הקבלה.</dd>
       <dt>"לא מצאתי בקובץ מס' תיק"?</dt><dd>הקובץ הוא סריקה (תמונה). צריך את קובץ ה-Word או PDF המקורי של החשבון.</dd>
       <dt>סכום השיק שונה מהחשבון?</dt><dd>מופיעה אזהרה. הקבלה תצא על הסכום שהתקבל בפועל.</dd>
       <dt>האם הקבצים נשלחים לאנשהו?</dt><dd>לא. המסמכים נבנים בתוך הדפדפן. רק תמונות הרישיון והשיק נשלחות לקריאה אוטומטית, ולא נשמרות.</dd>
@@ -570,7 +579,7 @@ body.checking #lock{visibility:hidden}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <datalist id="l_sochen"></datalist><datalist id="l_makom"></datalist>
-<datalist id="l_bank"><option value="לאומי"><option value="הפועלים"><option value="דיסקונט"><option value="מזרחי טפחות"><option value="הבינלאומי"><option value="מרכנתיל"><option value="ירושלים"><option value="יהב"><option value="מסד"><option value="ONE ZERO"><option value="דואר"></datalist>
+<datalist id="l_bank"><option value="10" label="לאומי"><option value="12" label="הפועלים"><option value="11" label="דיסקונט"><option value="20" label="מזרחי טפחות"><option value="31" label="הבינלאומי"><option value="17" label="מרכנתיל"><option value="54" label="ירושלים"><option value="04" label="יהב"><option value="46" label="מסד"><option value="18" label="One Zero"><option value="09" label="דואר"></datalist>
 
 <script src="config.js?v=2"></script>
 <script src="lh.enc.js?v=1"></script>
@@ -676,6 +685,12 @@ function drawCalc() {
   $('c_s').textContent = money(z); $('c_z').textContent = money(y); $('c_h').textContent = money(h);
   $('c_net').textContent = money(t.net); $('c_vat').textContent = money(t.vat); $('c_tot').textContent = money(t.total); $('c_rate').textContent = VAT;
 }
+function amtNote() {
+  if (!current) return;
+  const a = numv('k_amount'), n = $('amtNote');
+  if (a && a !== current.total) { n.hidden = false; n.textContent = 'שונה מסכום החשבון (' + money(current.total) + ' ₪). המע"מ בקבלה יחושב מהסכום שהתקבל.'; } else n.hidden = true;
+}
+document.addEventListener('input', (e) => { if (e.target.id === 'k_amount') amtNote(); });
 document.addEventListener('input', (e) => { if (/^h_(schar|tzil|hotz)$/.test(e.target.id)) drawCalc(); });
 function hData() {
   const t = totals(numv('h_schar'), numv('h_tzil'), numv('h_hotz'));
@@ -692,7 +707,8 @@ function hData() {
 let pay = 'check';
 function payLine(amount, pd) {
   const a = money(amount) + ' ₪';
-  if (pay === 'check') return `${a} בשיק מס' ${$('k_chk').value.trim()}` + ($('k_bank').value.trim() ? ` בנק ${$('k_bank').value.trim()}` : '') + ($('k_branch').value.trim() ? ` סניף ${$('k_branch').value.trim()}` : '') + (pd ? ` לתאריך ${pd}` : '');
+  const v = (id) => $(id).value.trim();
+  if (pay === 'check') return `${a} בשיק ${v('k_chk')}` + (v('k_bank') ? ` בנק ${v('k_bank')}` : '') + (v('k_branch') ? ` סניף ${v('k_branch')}` : '') + (v('k_acct') ? ` חשבון ${v('k_acct')}` : '') + (pd ? ` לתאריך ${pd}` : '');
   if (pay === 'future') return `${a} בהעברה עתידית ל- ${pd}`;
   if (pay === 'transfer') return `${a} בהעברה בנקאית בתאריך ${pd}`;
   return `${a} במזומן`;
@@ -775,10 +791,10 @@ async function onCheck(e) {
   const file = e.target.files[0]; e.target.value = ''; if (!file) return;
   if (!READER) { msg('checkMsg', 'הקריאה האוטומטית של השיק עוד לא מחוברת — בינתיים מקלידים כאן.', 'err'); $('k_chk').focus(); return; }
   const f = await readPhoto('check', file, 'checkMsg'); if (!f) return;
-  let n = put('k_l1', f.payer) + put('k_bank', f.bank) + put('k_branch', String(f.branch || '').replace(/\D/g, '')) + put('k_chk', String(f.checkNo || '').replace(/\D/g, ''));
+  let n = put('k_l1', f.payer) + put('k_bank', f.bank) + put('k_branch', String(f.branch || '').replace(/\D/g, '')) + put('k_acct', String(f.account || '').replace(/\D/g, '')) + put('k_chk', String(f.checkNo || '').replace(/\D/g, ''));
   const iso = toISO(f.date); if (iso) { $('k_payDate').value = iso; $('k_payDate').classList.add('hl'); n++; }
   const amt = Number(String(f.amount || '').replace(/[^\d.]/g, ''));
-  if (amt) { n += put('k_amount', amt); }
+  if (amt) { n += put('k_amount', amt); amtNote(); }
   if (amt && current && amt !== current.total) msg('checkMsg', 'שימו לב: סכום השיק (' + money(amt) + ' ₪) שונה מסכום החשבון (' + money(current.total) + ' ₪).', 'err');
   else msg('checkMsg', n ? 'נקרא מהשיק. השדות בצהוב — לבדוק מול השיק.' : 'לא מצאתי פרטים בתמונה. אפשר להעלות תמונה אחרת או להקליד.', n ? 'ok' : 'err');
   refresh();
@@ -853,15 +869,16 @@ function openKabala(d) {
   const L = d.lechvod || [];
   $('k_l1').value = L[0] || ''; $('k_l2').value = L.length > 2 ? L[1] : ''; $('k_l3').value = L.length > 2 ? L[2] : (L[1] || '');
   ['k_l1', 'k_l2', 'k_l3'].forEach((id) => { if ($(id).value) $(id).classList.add('hl'); });
-  $('k_no').value = d.kabalaNo ? d.kabalaNo : String(Number(store.get('lastKabala', 11877)) + 1);
+  $('k_no').value = d.kabalaNo ? d.kabalaNo : String(Number(store.get('lastKabala', 11888)) + 1);
   $('k_date').value = today(); $('k_payDate').value = today();
-  $('k_amount').value = d.total; ['k_chk', 'k_bank', 'k_branch'].forEach((id) => { $(id).value = ''; });
+  $('k_amount').value = d.total; $('amtNote').hidden = true; ['k_chk', 'k_bank', 'k_branch', 'k_acct'].forEach((id) => { $(id).value = ''; });
   msg('kMsg', ''); msg('checkMsg', ''); setPay('check'); show('k');
 }
 function kCheck() {
   const bad = [];
   if (!$('k_no').value.trim()) bad.push(['k_no', 'מס\' קבלה']);
   if (pay === 'check' && !$('k_chk').value.trim()) bad.push(['k_chk', 'מס\' שיק']);
+  if (pay !== 'cash' && !$('k_payDate').value) bad.push(['k_payDate', $('k_payDateL').textContent]);
   if (!$('k_l1').value.trim()) bad.push(['k_l1', 'שם המשלם']);
   bad.forEach(([id]) => $(id).classList.add('bad'));
   if (bad.length) { $(bad[0][0]).focus(); return 'חסר: ' + bad.map((b) => b[1]).join(', '); }
@@ -869,6 +886,10 @@ function kCheck() {
 }
 
 // ---------- téléchargement ----------
+function count(doc, f) {
+  if (!READER) return;
+  try { fetch(READER, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-Access': window.LH_TOKEN || '' }, body: JSON.stringify({ kind: 'count', doc, fmt: f }) }).catch(() => {}); } catch (e) {}
+}
 async function make(fmt) {
   const kab = view === 'k';
   const err = kab ? kCheck() : hCheck();
@@ -882,6 +903,7 @@ async function make(fmt) {
     const how = await save(blob, name);
     if (how === 'cancel') { toast('לא נשמר'); return; }
     toast(savedText(how, kab, kab ? 'הקבלה' : 'החשבון'));
+    count(kab ? 'kabala' : 'heshbon', fmt);
     if (kab) {
       if (Number(d.kabalaNo) > Number(store.get('lastKabala', 0))) store.set('lastKabala', Number(d.kabalaNo));
       keepDoc(current, d.kabalaNo); current.kabalaNo = d.kabalaNo;
