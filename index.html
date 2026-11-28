@@ -328,6 +328,12 @@ body.checking #lock{visibility:hidden}
 .ctab th:first-child,.ctab td:first-child{text-align:right}
 .ctab th:last-child,.ctab td:last-child{text-align:right;width:34%;direction:ltr;padding-left:8px}
 .ctab tr.b td{font-weight:800}.ctab tr:last-child td{border-bottom:0}
+.dock .fmt{display:flex;background:var(--slate1);border:1px solid var(--slate2);border-radius:12px;padding:3px;gap:2px;flex:none}
+.dock .fmt button{border:0;background:transparent;font:700 14px Heebo,Arial,sans-serif;color:var(--slate5);padding:0 14px;height:38px;border-radius:9px;cursor:pointer;direction:ltr}
+.dock .fmt button[aria-checked="true"]{background:#fff;color:var(--pri);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.dock .btn.make{min-width:0;height:46px;padding:0 20px;white-space:nowrap}
+@media(max-width:480px){.dock .in{flex-wrap:wrap;gap:8px 10px}.dock .sum span{white-space:nowrap}.dock .btn.make{flex:1 0 100%;height:48px;justify-content:center}}
+@media(max-width:480px){main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body class="locked">
@@ -513,7 +519,7 @@ body.checking #lock{visibility:hidden}
       <li>במסך הבית לוחצים על <b>העלאת רישיון הרכב</b> ובוחרים תמונה או PDF של הרישיון (בטלפון אפשר גם לצלם).</li>
       <li>הפרטים מהרישיון מתמלאים לבד ומסומנים <span class="hlx">בצהוב</span>: מספר רישוי, תוצר ודגם, שנת ייצור והמבוטח. בודקים אותם מול הרישיון.</li>
       <li>משלימים: הסוכן, מקום הבדיקה, תאריך הבדיקה ושכר הטרחה. מספר התיק והתאריך מוצעים לבד, ואפשר לשנות.</li>
-      <li>בפס התחתון לוחצים <b>PDF</b> או <b>Word</b>.</li>
+      <li>בפס התחתון בוחרים <b>PDF</b> או <b>Word</b> ולוחצים <b>יצירת חשבון שכ"ט</b>. הבחירה נשמרת לפעם הבאה.</li>
       <li>אחרי ההורדה מופיע הכפתור <b>להכין את הקבלה של התיק</b>.</li>
     </ol>
 
@@ -523,7 +529,7 @@ body.checking #lock{visibility:hidden}
       <li>התיק, הרכב, הלקוח והסכומים נלקחים מהחשבון.</li>
       <li>בוחרים את אופן התשלום: שיק, העברה עתידית, העברה או מזומן.</li>
       <li>בשיק: מעלים צילום של השיק (הפרטים מתמלאים לבד) או מקלידים מס' שיק, בנק וסניף.</li>
-      <li>בודקים את מס' הקבלה ולוחצים <b>PDF</b> או <b>Word</b>.</li>
+      <li>בודקים את מס' הקבלה, בוחרים <b>PDF</b> או <b>Word</b> ולוחצים <b>יצירת קבלה</b>.</li>
     </ol>
 
     <h3>שמירת הקבצים</h3>
@@ -555,8 +561,11 @@ body.checking #lock{visibility:hidden}
 
 <div class="dock" id="dock" hidden><div class="in">
   <div class="sum"><span id="dockLabel">סה"כ לתשלום</span><b id="dockTotal">—</b></div>
-  <button class="btn accent" id="dlPdf" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>PDF</button>
-  <button class="btn" id="dlDoc" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Word</button>
+  <div class="fmt" role="radiogroup" aria-label="פורמט הקובץ">
+    <button type="button" role="radio" id="fmtPdf" data-fmt="pdf" aria-checked="true">PDF</button>
+    <button type="button" role="radio" id="fmtDoc" data-fmt="docx" aria-checked="false">Word</button>
+  </div>
+  <button class="btn accent make" id="makeBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 20h16"/></svg><span id="makeLbl">יצירת קבלה</span></button>
 </div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -628,6 +637,7 @@ function show(which) {
   $('start').hidden = which !== 'start'; $('hForm').hidden = which !== 'h'; $('kForm').hidden = which !== 'k';
   $('dock').hidden = which === 'start'; $('backBtn').hidden = which === 'start'; 
   $('dockLabel').textContent = which === 'k' ? 'סה"כ בקבלה' : 'סה"כ לתשלום';
+  $('makeLbl').textContent = which === 'k' ? 'יצירת קבלה' : 'יצירת חשבון שכ"ט';
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (which === 'start') renderRecent();
   refresh();
@@ -864,7 +874,7 @@ async function make(fmt) {
   const err = kab ? kCheck() : hCheck();
   if (err) { toast(err, true); return; }
   const d = kab ? kData() : hData();
-  const btn = fmt === 'pdf' ? $('dlPdf') : $('dlDoc'); btn.disabled = true;
+  const btn = $('makeBtn'); btn.disabled = true;
   try {
     await loadLogo();
     const blob = fmt === 'pdf' ? await Sheet.makePdf(kab ? 'kabala' : 'heshbon', d, logoImg) : await DocMake.makeDocx(kab ? 'kabala' : 'heshbon', d, JSZip, logoPng);
@@ -895,8 +905,11 @@ function editHeshbon(d) {
   refresh();
 }
 $('editH').addEventListener('click', () => { if (current) editHeshbon(current); });
-$('dlPdf').addEventListener('click', () => make('pdf'));
-$('dlDoc').addEventListener('click', () => make('docx'));
+let fmt = store.get('fmt', 'pdf') === 'docx' ? 'docx' : 'pdf';
+function setFmt(f) { fmt = f; store.set('fmt', f); document.querySelectorAll('.fmt [data-fmt]').forEach((b) => b.setAttribute('aria-checked', b.dataset.fmt === f)); }
+document.querySelectorAll('.fmt [data-fmt]').forEach((b) => b.addEventListener('click', () => setFmt(b.dataset.fmt)));
+setFmt(fmt);
+$('makeBtn').addEventListener('click', () => make(fmt));
 $('toKabala').addEventListener('click', () => openKabala(current));
 
 renderRecent();
