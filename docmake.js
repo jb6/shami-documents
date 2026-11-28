@@ -1,0 +1,141 @@
+// Fabrication des documents Word (.docx) — חשבון שכ"ט et קבלה
+(function (root) {
+  const C = { navy: '1C3166', ink: '1A1D24', gray: '5B6475', band: 'EEF2F8', rule: 'C9D2E3' };
+  const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '', creator: '' };
+  const money = (n) => (n == null || n === '' ? '' : Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }));
+  const tw = (pt) => Math.round(pt * 20); // points -> twips
+
+  function run(text, o = {}) {
+    const sz = Math.round((o.size || 11) * 2);
+    return '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' +
+      (o.bold ? '<w:b/><w:bCs/>' : '') + `<w:color w:val="${o.color || C.ink}"/>` +
+      `<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>` + (o.ltr ? '' : '<w:rtl/>') +
+      `</w:rPr><w:t xml:space="preserve">${esc(text)}</w:t></w:r>`;
+  }
+  // align : 'start' = droite en hébreu (gauche en LTR), 'center', 'end' = gauche en hébreu (droite en LTR)
+  // Dans un paragraphe bidi, Word lit jc="left" comme le début de la ligne (la droite).
+  function para(runs, o = {}) {
+    const jc = o.align === 'center' ? 'center' : (o.align === 'end' ? 'right' : 'left');
+    const sp = `<w:spacing w:before="${tw(o.before || 0)}" w:after="${tw(o.after || 0)}" w:line="240" w:lineRule="auto"/>`;
+    const r = (Array.isArray(runs) ? runs : [runs]).join('');
+    return `<w:p><w:pPr>${o.ltr ? '<w:bidi w:val="0"/>' : '<w:bidi/>'}${sp}<w:jc w:val="${jc}"/></w:pPr>${r}</w:p>`;
+  }
+  const P = (text, o = {}) => para(run(text, o), o);
+  const border = (side, color, sz) => `<w:${side} w:val="single" w:sz="${sz}" w:space="0" w:color="${color}"/>`;
+  // cellule : { c: contenu, fill, bottom: couleur du filet, bsz, span, vAlign }
+  function table(cols, rows, o = {}) {
+    const grid = cols.map((w) => `<w:gridCol w:w="${tw(w)}"/>`).join('');
+    const body = rows.map((row) => {
+      let i = 0;
+      return '<w:tr>' + row.map((cell) => {
+        const x = typeof cell === 'string' ? { c: cell } : cell || {};
+        const n = x.span || 1;
+        const wdt = cols.slice(i, i + n).reduce((a, c) => a + c, 0); i += n;
+        const b = x.bottom ? `<w:tcBorders>${border('bottom', x.bottom, x.bsz || 4)}</w:tcBorders>` : '';
+        return `<w:tc><w:tcPr><w:tcW w:w="${tw(wdt)}" w:type="dxa"/>${n > 1 ? `<w:gridSpan w:val="${n}"/>` : ''}${b}${x.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${x.fill}"/>` : ''}<w:vAlign w:val="${x.vAlign || 'center'}"/></w:tcPr>${x.c || P('')}</w:tc>`;
+      }).join('') + '</w:tr>';
+    }).join('');
+    const h = o.pad == null ? 4 : o.pad, v = o.vpad == null ? 2 : o.vpad;
+    return `<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="${tw(cols.reduce((a, b) => a + b, 0))}" w:type="dxa"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="${tw(v)}" w:type="dxa"/><w:left w:w="${tw(h)}" w:type="dxa"/><w:bottom w:w="${tw(v)}" w:type="dxa"/><w:right w:w="${tw(h)}" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="0000"/></w:tblPr><w:tblGrid>${grid}</w:tblGrid>${body}</w:tbl>`;
+  }
+  const W = 499; // largeur utile (pt)
+  const spacer = (pt) => `<w:p><w:pPr><w:bidi/><w:spacing w:before="0" w:after="0" w:line="${tw(pt)}" w:lineRule="exact"/></w:pPr></w:p>`;
+  const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
+  const wrap = (tag, inner) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:${tag} ${NS}>${inner}</w:${tag}>`;
+
+  // ---- en-tête ----
+  function headerXml() {
+    const g = { size: 8.5, color: C.gray };
+    const he = P(LH().heName, { size: 24, bold: true, color: C.navy }) + P(LH().heSub, { size: 12, color: C.navy, after: 4 });
+    const en = P(LH().enName, { size: 18, bold: true, color: C.navy, ltr: true, align: 'start' }) + P(LH().enSub, { size: 11, color: C.navy, ltr: true, after: 4 });
+    const heA = LH().he.map(([c, a, tel], k) => para([run(c + '  ', { ...g, bold: true, color: C.navy }), run(a, g)]) + P(tel, { ...g, after: k ? 0 : 4 })).join('');
+    const L = { ...g, ltr: true };
+    const enA = LH().en.map(([c, a, tel], k) => para([run(c + '  ', { ...L, bold: true, color: C.navy }), run(a, L)], { ltr: true }) + P(tel, { ...L, after: k ? 0 : 4 })).join('');
+    const top = table([W / 2, W / 2], [[{ c: he, bottom: C.navy, bsz: 12, vAlign: 'bottom' }, { c: en, bottom: C.navy, bsz: 12, vAlign: 'bottom' }]], { pad: 0, vpad: 3 });
+    const addr = table([W / 2, W / 2], [[{ c: heA, vAlign: 'top' }, { c: enA, vAlign: 'top' }]], { pad: 0, vpad: 6 });
+    const mail = table([W], [[{ c: P(LH().email, { ...L, align: 'center' }), bottom: C.rule }]], { pad: 0, vpad: 3 });
+    return wrap('hdr', top + addr + mail);
+  }
+  function footerXml() {
+    const g = { size: 8, color: C.gray };
+    const he = P('אגוד שמאי בטוח בישראל', { ...g, bold: true, color: C.navy }) + P('חבר בענפים כלי רכב, אש, אלמנטרי', g);
+    const en = P('THE ISRAEL LOSS ADJUSTERS ASSOCIATION M.L.A.A', { ...g, bold: true, color: C.navy, ltr: true }) + P('Member of Motor Cars & Fire section', { ...g, ltr: true });
+    const E = 34 * 12700;
+    const logo = `<w:p><w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${E}" cy="${E}"/><wp:docPr id="2" name="Logo"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="2" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${E}" cy="${E}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+    const rule = table([W], [[{ c: spacer(2), bottom: C.rule }]], { pad: 0, vpad: 0 });
+    return wrap('ftr', rule + table([210, 244, 45], [[{ c: he }, { c: en }, { c: logo }]], { pad: 0, vpad: 4 }));
+  }
+
+  // ---- corps ----
+  function infoBlock(d) {
+    const L = (d.lechvod || []).filter(Boolean);
+    const to = [P('לכבוד', { size: 9.5, color: C.gray, after: 1 }) + P(L[0] || '', { size: 13, bold: true }), P(L[1] || '', { size: 11 }), P(L[2] || '', { size: 11 })];
+    const kv = [['תאריך', d.date], ['מס\' תיק', d.tik], ['ע.מ.', d.osek || LH().osek]];
+    const rows = kv.map(([k, v], i) => [{ c: to[i], vAlign: i ? 'center' : 'bottom' }, { c: P('') },
+      { c: P(k, { size: 9.5, color: C.gray }), fill: C.band }, { c: P(v, { size: 11, bold: true, align: 'end' }), fill: C.band }]);
+    return table([W - 180, 10, 62, 108], rows, { pad: 7, vpad: 3 });
+  }
+  function titleBand(text, badge) {
+    return table([W - 110, 110], [[{ c: P(text, { size: 16, bold: true, color: C.navy }), fill: C.band }, { c: P(badge || '', { size: 10, bold: true, color: C.navy, align: 'end' }), fill: C.band }]], { pad: 10, vpad: 7 });
+  }
+  function amounts(rows, totalLabel, total) {
+    const tr = [[{ c: P('פירוט', { size: 9.5, bold: true, color: C.gray }), bottom: C.rule }, { c: P('סכום (₪)', { size: 9.5, bold: true, color: C.gray, align: 'end' }), bottom: C.rule }]];
+    rows.forEach(([l, v, sep]) => tr.push([{ c: P(l, { size: 11 }), bottom: sep ? C.rule : null }, { c: P(v, { size: 11, align: 'end' }), bottom: sep ? C.rule : null }]));
+    tr.push([{ c: P(totalLabel, { size: 13, bold: true, color: 'FFFFFF' }), fill: C.navy }, { c: P(total, { size: 13, bold: true, color: 'FFFFFF', align: 'end' }), fill: C.navy }]);
+    return table([W - 140, 140], tr, { pad: 10, vpad: 3 });
+  }
+  function signature() {
+    const s = P('בכבוד רב,', { size: 11, after: 10 }) + P(LH().heName, { size: 12, bold: true, color: C.navy }) + P(LH().heSub, { size: 10, color: C.gray });
+    return spacer(14) + table([W - 160, 160], [[{ c: P('') }, { c: s }]], { pad: 0 });
+  }
+  function bodyHeshbon(d) {
+    const row = (k, v) => [{ c: P(k, { size: 9.5, color: C.gray }), bottom: C.rule }, { c: P(v || '—', { size: 11, bold: true }), bottom: C.rule }];
+    const right = [['המבוטח', d.mevutach], ['הסוכן', d.sochen], ['מקום הבדיקה', d.makom], ['תאריך הבדיקה', d.taarichBdika], ['תאריך הזמנה', d.taarichHazmana]];
+    const left = [['מספר רישוי', d.rechev], ['תוצר ודגם', d.tozeret], ['שנת ייצור', d.shnatYitzur], ['תאריך מקרה', d.taarichMikre], ['סוג הנזק', d.sugNezek]];
+    const grid = [[{ c: P('פרטי התיק', { size: 10, bold: true, color: C.navy }), span: 2 }, { c: P('') }, { c: P('פרטי הרכב והאירוע', { size: 10, bold: true, color: C.navy }), span: 2 }]];
+    for (let i = 0; i < 5; i++) grid.push([...row(...right[i]), { c: P('') }, ...row(...left[i])]);
+    return infoBlock(d) + spacer(20) + titleBand('חשבון שכ"ט מס\' ' + d.tik) + P('א.ג.נ.,', { size: 11, before: 12, after: 8 }) +
+      table([84, 155.5, 20, 84, 155.5], grid, { pad: 3, vpad: 3 }) + spacer(16) +
+      amounts([['שכר טרחה', money(d.schar)], ['צילומים', money(d.tzilumim)], ['הוצאות משרד', money(d.hotzaot), true], ['סה"כ ללא מע"מ', money(d.net)], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ לתשלום', money(d.total) + ' ₪') +
+      P('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', { size: 9.5, color: C.gray, before: 10 }) + signature();
+  }
+  function bodyKabala(d) {
+    const pay = table([W], [[{ c: P('אופן התשלום', { size: 9.5, color: C.gray, after: 3 }) + P(d.payLine || '', { size: 12, bold: true }), fill: C.band }]], { pad: 10, vpad: 8 });
+    return infoBlock(d) + spacer(20) + titleBand('קבלה זמנית מס\' ' + d.kabalaNo, 'מקור') + P('א.ג.נ.,', { size: 11, before: 12, after: 8 }) +
+      table([84, W - 84], [[{ c: P('פרטים', { size: 9.5, color: C.gray }), bottom: C.rule }, { c: P('תיק ' + d.tik + '   ·   רכב ' + (d.rechev || ''), { size: 11, bold: true }), bottom: C.rule }]], { pad: 3, vpad: 4 }) + spacer(18) +
+      amounts([['סה"כ חייב במע"מ', money(d.net)], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ', money(d.total) + ' ₪') + spacer(18) + pay + signature();
+  }
+  const documentXml = (body) => wrap('document', '<w:body>' + body +
+    '<w:sectPr><w:headerReference w:type="default" r:id="rIdHdr"/><w:footerReference w:type="default" r:id="rIdFtr"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="3360" w:right="960" w:bottom="1600" w:left="960" w:header="620" w:footer="440" w:gutter="0"/><w:bidi/></w:sectPr></w:body>');
+  const STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:bidi="he-IL"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:bidi/></w:pPr></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/></w:style></w:styles>';
+
+  async function makeDocx(kind, d, JSZip, logoPng) {
+    const z = new JSZip();
+    const ct = 'application/vnd.openxmlformats-officedocument.wordprocessingml';
+    const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+    const rels = (x) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${x}</Relationships>`;
+    z.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="${ct}.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${ct}.styles+xml"/><Override PartName="/word/header1.xml" ContentType="${ct}.header+xml"/><Override PartName="/word/footer1.xml" ContentType="${ct}.footer+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`);
+    z.file('_rels/.rels', rels('<Relationship Id="rId1" Type="' + R + '/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'));
+    z.file('docProps/core.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${esc(kind === 'kabala' ? 'קבלה ' + d.kabalaNo : 'חשבון שכ"ט ' + d.tik)}</dc:title><dc:creator>${esc(LH().creator || '')}</dc:creator><dc:description>${pack({ ...d, kind })}</dc:description></cp:coreProperties>`);
+    z.file('word/_rels/document.xml.rels', rels(`<Relationship Id="rIdStyles" Type="${R}/styles" Target="styles.xml"/><Relationship Id="rIdHdr" Type="${R}/header" Target="header1.xml"/><Relationship Id="rIdFtr" Type="${R}/footer" Target="footer1.xml"/>`));
+    z.file('word/_rels/footer1.xml.rels', rels(`<Relationship Id="rIdLogo" Type="${R}/image" Target="media/logo.png"/>`));
+    z.file('word/styles.xml', STYLES);
+    z.file('word/header1.xml', headerXml());
+    z.file('word/footer1.xml', footerXml());
+    z.file('word/media/logo.png', logoPng);
+    z.file('word/document.xml', documentXml(kind === 'kabala' ? bodyKabala(d) : bodyHeshbon(d)));
+    return z.generateAsync({ type: typeof window === 'undefined' ? 'nodebuffer' : 'blob', mimeType: ct + '.document' });
+  }
+
+  // données du document, gardées dans le fichier pour pouvoir le relire exactement
+  function pack(d) {
+    const keep = ['kind', 'tik', 'date', 'osek', 'lechvod', 'mevutach', 'taarichMikre', 'sugNezek', 'taarichHazmana', 'sochen', 'makom', 'taarichBdika', 'rechev', 'tozeret', 'shnatYitzur', 'schar', 'tzilumim', 'hotzaot', 'net', 'vat', 'total', 'vatRate', 'kabalaNo'];
+    const o = {}; keep.forEach((k) => { if (d[k] != null) o[k] = d[k]; });
+    const json = JSON.stringify(o);
+    const b64 = typeof Buffer !== 'undefined' ? Buffer.from(json, 'utf8').toString('base64') : btoa(unescape(encodeURIComponent(json)));
+    return 'YAGEN1:' + b64;
+  }
+  const api = { makeDocx, money, pack };
+  if (typeof module !== 'undefined') module.exports = api; else root.DocMake = api;
+})(this);
