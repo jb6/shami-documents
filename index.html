@@ -322,6 +322,12 @@ body.checking #lock{visibility:hidden}
 .bill .br.sub .bk,.bill .br.sub b{font-weight:700}
 .bill .br.tot{background:var(--pri);border-top:0;min-height:56px}
 .bill .br.tot .bk,.bill .br.tot b,.bill .br.tot i{color:#fff;font-weight:800;font-size:18px}
+.ctab{width:100%;margin-top:14px;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15.5px}
+.ctab th{font-weight:500;color:var(--slate5);padding:6px 4px 8px;border-bottom:1px solid var(--slate2)}
+.ctab td{padding:11px 4px;border-bottom:1px solid var(--slate2);color:var(--slate9)}
+.ctab th:first-child,.ctab td:first-child{text-align:right}
+.ctab th:last-child,.ctab td:last-child{text-align:right;width:34%;direction:ltr;padding-left:8px}
+.ctab tr.b td{font-weight:800}.ctab tr:last-child td{border-bottom:0}
 </style>
 </head>
 <body class="locked">
@@ -415,14 +421,22 @@ body.checking #lock{visibility:hidden}
     </div>
     <div class="sect">
       <div class="st">הסכום</div>
-      <div class="bill" id="hCalc">
-        <label class="br"><span class="bk">שכר טרחה <span class="req">*</span></span><span class="bv"><input id="h_schar" inputmode="decimal" value="1000" aria-label="שכר טרחה"><i>₪</i></span></label>
-        <label class="br"><span class="bk"><em>+</em> צילומים</span><span class="bv"><input id="h_tzil" inputmode="decimal" value="10" aria-label="צילומים"><i>₪</i></span></label>
-        <label class="br"><span class="bk"><em>+</em> הוצאות משרד</span><span class="bv"><input id="h_hotz" inputmode="decimal" value="150" aria-label="הוצאות משרד"><i>₪</i></span></label>
-        <div class="br sub"><span class="bk">סה"כ לפני מע"מ</span><span class="bv"><b id="c_net"></b><i>₪</i></span></div>
-        <div class="br"><span class="bk"><em>+</em> מע"מ <span id="c_rate"></span>%</span><span class="bv"><b id="c_vat"></b><i>₪</i></span></div>
-        <div class="br tot" aria-live="polite"><span class="bk">סה"כ לתשלום</span><span class="bv"><b id="c_tot"></b><i>₪</i></span></div>
+      <div class="grid3">
+        <label class="f"><span>שכר טרחה (₪) <span class="req">*</span></span><input id="h_schar" inputmode="decimal" value="1000"></label>
+        <label class="f">צילומים (₪)<input id="h_tzil" inputmode="decimal" value="10"></label>
+        <label class="f">הוצאות (₪)<input id="h_hotz" inputmode="decimal" value="150"></label>
       </div>
+      <table class="ctab" aria-live="polite">
+        <thead><tr><th></th><th>₪</th></tr></thead>
+        <tbody>
+          <tr><td>שכר טרחה</td><td id="c_s"></td></tr>
+          <tr><td>צילומים</td><td id="c_z"></td></tr>
+          <tr><td>הוצאות</td><td id="c_h"></td></tr>
+          <tr class="b"><td>סה"כ חייב במע"מ</td><td id="c_net"></td></tr>
+          <tr><td>מע"מ <span id="c_rate"></span>%</td><td id="c_vat"></td></tr>
+          <tr class="b"><td>סה"כ לתשלום</td><td id="c_tot"></td></tr>
+        </tbody>
+      </table>
     </div>
     <details class="sect">
       <summary>פרטים נוספים<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -648,7 +662,8 @@ function renderRecent() {
 // ---------- calculs ----------
 function totals(schar, tzil, hotz) { const net = schar + tzil + hotz; const vat = Math.round(net * VAT / 100); return { net, vat, total: net + vat, vatRate: VAT }; }
 function drawCalc() {
-  const t = totals(numv('h_schar'), numv('h_tzil'), numv('h_hotz'));
+  const z = numv('h_schar'), y = numv('h_tzil'), h = numv('h_hotz'), t = totals(z, y, h);
+  $('c_s').textContent = money(z); $('c_z').textContent = money(y); $('c_h').textContent = money(h);
   $('c_net').textContent = money(t.net); $('c_vat').textContent = money(t.vat); $('c_tot').textContent = money(t.total); $('c_rate').textContent = VAT;
 }
 document.addEventListener('input', (e) => { if (/^h_(schar|tzil|hotz)$/.test(e.target.id)) drawCalc(); });
