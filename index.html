@@ -344,6 +344,8 @@ body.checking #lock{visibility:hidden}
 .rrow .rx{flex:none;width:44px;align-self:stretch;border:0;border-inline-start:1px solid var(--line);background:transparent;color:var(--slate5);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .rrow .rx:hover{background:#FEF2F2;color:#DC2626}
 .toast .tact{margin-inline-start:10px;background:transparent;border:0;color:#A5B4FC;font:700 14px Heebo,Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+.rmore{width:100%;border:0;border-top:1px solid var(--line);background:#fff;color:var(--pri);font:600 14.5px Heebo,Arial,sans-serif;padding:13px;cursor:pointer}.rmore:hover{background:var(--slate0)}
+.rcount{color:var(--slate5);font-weight:500}
 </style>
 </head>
 <body class="locked">
@@ -400,7 +402,7 @@ body.checking #lock{visibility:hidden}
       </label>
     </div>
     <div id="recentWrap" hidden>
-      <div class="h3">ממתינים לקבלה</div>
+      <div class="h3">ממתינים לקבלה <span id="recentCount" class="rcount"></span></div>
       <div class="rows recent" id="recent"></div>
     </div>
   </div>
@@ -676,11 +678,14 @@ function keepDoc(d, kabalaNo) {
   const prev = store.get('docs', []).find((x) => x.tik === d.tik) || {};
   const { hidden, ...keep } = prev;
   list.unshift({ ...keep, ...d, kind: 'heshbon', kabalaNo: kabalaNo || prev.kabalaNo || null, at: Date.now() });
-  store.set('docs', list.slice(0, 20));
+  store.set('docs', list.slice(0, 150));
 }
+let showAll = false;
 function renderRecent() {
-  const list = store.get('docs', []).filter((d) => !d.kabalaNo && !d.hidden).slice(0, 5);
-  $('recentWrap').hidden = !list.length; const box = $('recent'); box.innerHTML = '';
+  const pending = store.get('docs', []).filter((d) => !d.kabalaNo && !d.hidden);
+  const list = showAll ? pending : pending.slice(0, 5);
+  $('recentWrap').hidden = !pending.length; const box = $('recent'); box.innerHTML = '';
+  $('recentCount').textContent = pending.length > 1 ? '(' + pending.length + ')' : '';
   for (const d of list) {
     const row = document.createElement('div'); row.className = 'row rrow';
     const b = document.createElement('button'); b.type = 'button'; b.className = 'ropen';
@@ -698,6 +703,11 @@ function renderRecent() {
       toast('תיק ' + d.tik + ' הוסר מהרשימה', false, { label: 'ביטול', run: () => { const a2 = store.get('docs', []); const k2 = a2.findIndex((z) => z.tik === d.tik); if (k2 >= 0) { delete a2[k2].hidden; store.set('docs', a2); renderRecent(); } } });
     });
     row.append(b, x); box.appendChild(row);
+  }
+  if (pending.length > 5) {
+    const m = document.createElement('button'); m.type = 'button'; m.className = 'rmore';
+    m.textContent = showAll ? 'הצגת פחות' : 'הצגת כל ' + pending.length;
+    m.addEventListener('click', () => { showAll = !showAll; renderRecent(); }); box.appendChild(m);
   }
 }
 
