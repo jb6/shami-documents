@@ -10,4 +10,3 @@ L'accès est protégé par un code ; les coordonnées de l'en-tête sont chiffr�
 - `sheet.js` — fabrication du PDF
 - `lh.enc.js` — en-tête chiffré
 - `vendor/` — cfb, JSZip, pdf.js
-- `worker/` — fonction Cloudflare qui lit les photos avec Claude (clé d'API côté serveur, accès par jeton)

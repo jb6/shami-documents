@@ -718,7 +718,7 @@ async function drawHero() {
   Sheet.drawPage('heshbon', s, logoImg, 1, $('heroA')); Sheet.drawPage('kabala', s, logoImg, 1, $('heroB'));
 }
 
-// ---------- lecture des photos (Claude, via la fonction en ligne) ----------
+// ---------- extraction des données de l'image (fonction en ligne) ----------
 async function shrink(file) {
   if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
@@ -739,7 +739,7 @@ async function shrink(file) {
     return c.toDataURL('image/jpeg', 0.85).split(',')[1];
   } finally { URL.revokeObjectURL(url); }
 }
-function reading(id, on) { const e = $(id); if (on) { e.className = 'msg'; e.innerHTML = '<span class="reading"><span class="spin"></span>Claude קורא את התמונה…</span>'; } }
+function reading(id, on) { const e = $(id); if (on) { e.className = 'msg'; e.innerHTML = '<span class="reading"><span class="spin"></span>מחלץ את הנתונים מהתמונה…</span>'; } }
 async function readPhoto(kind, file, msgId) {
   reading(msgId, true);
   try {
