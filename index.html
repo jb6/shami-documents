@@ -522,9 +522,10 @@ body.checking #lock{visibility:hidden}
       <div class="sect">
         <div class="st">הקבלה</div>
         <div class="grid">
-          <label class="f"><span>מס' קבלה <span class="req">*</span></span><input id="k_no" inputmode="numeric"><span class="amtnote" id="noNote" hidden></span></label>
+          <label class="f"><span>מס' קבלה <span class="req">*</span></span><input id="k_no" inputmode="numeric"></label>
           <label class="f">תאריך הקבלה<input id="k_date" type="date"></label>
         </div>
+        <span class="amtnote" id="noNote" hidden></span>
       </div>
   </div>
   <div class="msg" id="kMsg" role="status"></div>
@@ -964,7 +965,7 @@ async function make(fmt) {
       // Numéro déjà utilisé : on peut le garder exprès (reçu perdu, correction) sans toucher au compteur.
       if (free && !confirm('מס\' קבלה ' + d.kabalaNo + ' כבר שומש. להשתמש בו בכל זאת?')) {
         $('k_no').value = String(free); $('k_no').classList.add('hl');
-        $('noNote').textContent = 'מספר ' + d.kabalaNo + ' כבר שומש, אז הוכנס המספר הפנוי הבא. לוחצים שוב על "יצירת קבלה".'; $('noNote').hidden = false;
+        $('noNote').textContent = d.kabalaNo + ' כבר שומש — הוכנס ' + free + '. לוחצים שוב על יצירת קבלה.'; $('noNote').hidden = false;
         return;
       }
     }
