@@ -965,7 +965,7 @@ async function make(fmt) {
       // Numéro déjà utilisé : on peut le garder exprès (reçu perdu, correction) sans toucher au compteur.
       if (free && !confirm('מס\' קבלה ' + d.kabalaNo + ' כבר שומש. להשתמש בו בכל זאת?')) {
         $('k_no').value = String(free); $('k_no').classList.add('hl');
-        $('noNote').textContent = d.kabalaNo + ' כבר שומש — הוכנס ' + free + '. לוחצים שוב על יצירת קבלה.'; $('noNote').hidden = false;
+        $('noNote').textContent = d.kabalaNo + ' כבר שומש — הוכנס ' + free + '. לוחצים שוב.'; $('noNote').hidden = false;
         return;
       }
     }
