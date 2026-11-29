@@ -240,6 +240,42 @@ label.f{font-size:13px;color:#374151}
 #help p{margin:0}#help ol,#help ul{margin:0;padding-inline-start:20px}#help li{margin:3px 0}
 #help dl{margin:0}#help dt{font-weight:600;margin-top:10px}#help dd{margin:2px 0 0;color:#4B5563}
 .hlx{background:var(--hl);border:1px solid var(--hlb);border-radius:4px;padding:0 4px}
+#help .hb{padding:4px 20px 24px}
+#help .lead{font-size:15.5px;color:#374151;margin:12px 0 14px}
+#help .hflow{display:flex;align-items:stretch;gap:8px;margin-bottom:16px}
+#help .hstep{flex:1;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #E3E6EB;border-radius:12px;background:#FAFBFC;color:inherit;text-decoration:none}
+#help .hstep:hover{border-color:var(--pri,#4F46E5);background:var(--pri-soft,#EEF2FF)}
+#help .hstep b{display:block;font-size:15px}#help .hstep small{display:block;font-size:12.5px;color:#6B7280;line-height:1.3}
+#help .harr{align-self:center;color:#9CA3AF;font-weight:700}
+#help .hn{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pri,#4F46E5);color:#fff;font:800 13px/1 Heebo,Arial,sans-serif}
+#help .hnew{background:var(--okb,#EAF6EF);border:1px solid #C9E7D5;border-radius:12px;padding:10px 14px 12px;margin-bottom:6px}
+#help .hnt{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:4px}
+#help .hbadge{background:var(--ok,#137A3E);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 8px}
+#help .hnew ul{margin:0;padding-inline-start:18px}#help .hnew li{margin:2px 0;font-size:14.5px}
+#help .hnew a,#help .hsec a{color:var(--pri,#4F46E5)}
+#help .hsec{border-top:1px solid #EDEFF2;margin-top:18px;padding-top:4px;scroll-margin-top:64px}
+#help .hsec h3{display:flex;align-items:center;gap:10px;font-size:16px;margin:14px 0 10px}
+#help .hsteps{list-style:none;counter-reset:s;padding:0;margin:0}
+#help .hsteps li{counter-increment:s;position:relative;padding:6px 34px 6px 0;margin:0;border-bottom:1px dashed #EEF0F3}
+#help .hsteps li:last-child{border-bottom:0}
+#help .hsteps li::before{content:counter(s);position:absolute;right:0;top:7px;width:22px;height:22px;border-radius:50%;background:#F1F3F6;color:#374151;font:700 12px/22px Heebo,Arial,sans-serif;text-align:center}
+#help .hnote{margin-top:8px;font-size:14px;color:#4B5563;background:#F8FAFC;border-radius:10px;padding:8px 12px}
+#help .hcards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#help .hcard{border:1px solid #E3E6EB;border-radius:12px;padding:10px 12px;background:#fff}
+#help .hcard>b{display:block;margin-bottom:2px;color:var(--pri,#4F46E5)}#help .hcard>span{font-size:14px;color:#374151;line-height:1.55}
+#help .hcard q{font-weight:600}
+@media(max-width:520px){#help .hcards{grid-template-columns:1fr}#help .hflow{flex-direction:column}#help .harr{transform:rotate(-90deg)}}
+#help .hlegend{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+#help .hlegend li{display:flex;align-items:flex-start;gap:10px;margin:0;font-size:14.5px}
+#help .sw{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font:800 13px/1 Heebo,Arial,sans-serif;margin-top:2px}
+#help .sw-ok{background:var(--okb,#EAF6EF);color:var(--ok,#137A3E)}#help .sw-err{background:var(--errb,#FDF0EE);color:var(--err,#B42318);border:1px solid var(--err,#B42318)}
+#help .sw-hl{background:var(--hl,#FFF7DB);border:1px solid var(--hlb,#EFD27A)}#help .sw-warn{background:#FFF4E5;color:#B45309}
+#help .hplain{padding-inline-start:18px}#help .hplain li{margin:4px 0;font-size:14.5px}
+#help .hfaq details{border:1px solid #E3E6EB;border-radius:10px;margin-bottom:6px;background:#fff}
+#help .hfaq summary{cursor:pointer;padding:9px 12px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px}
+#help .hfaq summary::-webkit-details-marker{display:none}
+#help .hfaq summary::after{content:'+';color:#9CA3AF;font-weight:700}#help .hfaq details[open] summary::after{content:'–'}
+#help .hfaq p{padding:0 12px 10px;margin:0;color:#4B5563;font-size:14.5px}
 
 .bar{position:sticky;top:0;z-index:7;background:#fff;border-bottom:1px solid #E3E6EB;padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
 .bar .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:44px}
@@ -425,7 +461,7 @@ body.checking #lock{visibility:hidden}
   <footer class="foot2">
     <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>הקבצים נשארים במכשיר</span>
     <span dir="ltr">© 2026 Joyce Bessis</span>
-    <span class="ver">גרסה <bdi id="appVer" class="verTxt">1.0 · 29.11.2026</bdi></span>
+    <span class="ver">גרסה <bdi id="appVer" class="verTxt">1.1 · 29.11.2026</bdi></span>
   </footer>
 </section>
 
@@ -542,55 +578,92 @@ body.checking #lock{visibility:hidden}
 <dialog id="help" aria-labelledby="helpT">
   <div class="hd"><h2 id="helpT">מדריך למשתמש</h2><button class="x" id="helpClose" type="button" aria-label="סגירה">✕</button></div>
   <div class="hb">
-    <h3>מה הכלי עושה</h3>
-    <p>מכין שני מסמכים של המשרד, על נייר המכתבים: <b>חשבון שכ"ט</b> ו<b>קבלה</b>. כל מסמך יוצא ב-PDF או ב-Word.</p>
+    <p class="lead">הכלי מכין את שני המסמכים של המשרד על נייר המכתבים: <b>חשבון שכ"ט</b> ו<b>קבלה</b>, ב-PDF או ב-Word.</p>
 
-    <h3>שלב 1 — חשבון שכ"ט מרישיון רכב</h3>
-    <ol>
-      <li>במסך הבית לוחצים על <b>העלאת רישיון הרכב</b> ובוחרים תמונה או PDF של הרישיון. בטלפון אפשר גם לצלם ישירות. בלי רישיון, לוחצים על <b>או ממלאים ידנית</b>.</li>
-      <li>הפרטים מהרישיון מתמלאים לבד ומסומנים <span class="hlx">בצהוב</span>: מספר רישוי, תוצר ודגם, שנת ייצור והמבוטח. בודקים אותם מול הרישיון.</li>
-      <li>משלימים: הסוכן, מקום הבדיקה ותאריך הבדיקה. מספר התיק והתאריך מוצעים לבד, ואפשר לשנות.</li>
-      <li>בחלק <b>הסכום</b>: שכר טרחה, צילומים והוצאות. הטבלה מתחת מראה את החישוב: סה"כ ללא מע"מ, מע"מ וסה"כ לתשלום.</li>
-      <li>בפס התחתון בוחרים <b>PDF</b> או <b>Word</b> ולוחצים <b>יצירת חשבון שכ"ט</b>. הבחירה נשמרת לפעם הבאה.</li>
-      <li>אחרי ההורדה מופיע הכפתור <b>להכין את הקבלה של התיק</b>, שעובר ישר לקבלה.</li>
-    </ol>
+    <div class="hflow">
+      <a href="#hs1" class="hstep"><span class="hn">1</span><span><b>חשבון שכ"ט</b><small>מרישיון רכב או ידנית</small></span></a>
+      <span class="harr" aria-hidden="true">←</span>
+      <a href="#hs2" class="hstep"><span class="hn">2</span><span><b>קבלה</b><small>מחשבון השכ"ט</small></span></a>
+    </div>
 
-    <h3>שלב 2 — קבלה מחשבון שכ"ט</h3>
-    <ol>
-      <li>במסך הבית לוחצים על <b>העלאת חשבון השכ"ט</b> ובוחרים את הקובץ (Word או PDF). אפשר גם לבחור מהרשימה <b>ממתינים לקבלה</b>: החשבונות שהורדו ועוד אין להם קבלה. אחרי שמורידים את הקבלה, החשבון יורד מהרשימה. כברירת מחדל מוצגים 5; אפשר לבחור להציג 10, 20 או את כולם. ה-✕ מסיר חשבון מהרשימה בלי למחוק כלום.</li>
-      <li>התיק, הרכב, הלקוח והסכומים נלקחים מהחשבון.</li>
-      <li>צריך לתקן משהו בחשבון? לוחצים <b>עריכת חשבון השכ"ט</b>, מתקנים, מורידים שוב, וממשיכים לקבלה.</li>
-      <li>בוחרים את אופן התשלום: שיק, העברה עתידית, העברה או מזומן.</li>
-      <li>בשיק: מעלים צילום של השיק (הפרטים מתמלאים לבד) או מקלידים מס' שיק, מס' בנק, סניף, מס' חשבון ותאריך פירעון. הצילום לא חובה. בהעברה: תאריך ההעברה.</li>
-      <li>בודקים את מס' הקבלה, בוחרים <b>PDF</b> או <b>Word</b> ולוחצים <b>יצירת קבלה</b>.</li>
-    </ol>
+    <div class="hnew">
+      <div class="hnt"><span class="hbadge">חדש</span> מה השתנה</div>
+      <ul>
+        <li><b>מספור קבלות משותף</b> לכל הטלפונים והמחשבים במשרד. <a href="#hs3">פרטים</a></li>
+        <li><b>חשבון שכ"ט בלי רישיון</b>: הקישור <b>או ממלאים ידנית</b> במסך הבית.</li>
+        <li><b>הודעות בפס התחתון</b>, ליד כפתור היצירה.</li>
+        <li><b>סכומים עם פסיק</b>: 1,369 ₪ במקום 1369.</li>
+      </ul>
+    </div>
 
-    <h3>שמירת הקבצים</h3>
-    <ul>
-      <li><b>במחשב</b> (Chrome / Edge): נפתח חלון "שמירה בשם" לבחירת התיקייה.</li>
-      <li><b>בטלפון</b>: נפתח תפריט השיתוף — "שמירה בקבצים", או שליחה בוואטסאפ ובמייל.</li>
-      <li><b>Safari במק</b>: כדי לבחור תיקייה בכל פעם — Safari ← הגדרות ← כללי ← "מיקום הורדת קבצים" ← "שאל עבור כל הורדה".</li>
-      <li><b>Firefox</b>: הגדרות ← כללי ← "קבצים ויישומים" ← לסמן "לשאול תמיד היכן לשמור קבצים".</li>
-    </ul>
+    <section class="hsec" id="hs1">
+      <h3><span class="hn">1</span>חשבון שכ"ט</h3>
+      <ol class="hsteps">
+        <li>במסך הבית: <b>העלאת רישיון הרכב</b> (תמונה או PDF, בטלפון אפשר לצלם). אין רישיון? <b>או ממלאים ידנית, בלי רישיון</b>.</li>
+        <li>פרטי הרישיון מתמלאים לבד ומסומנים <span class="hlx">בצהוב</span>. בודקים אותם מול הרישיון.</li>
+        <li>משלימים את הסוכן, מקום הבדיקה ותאריך הבדיקה. מס' התיק והתאריך מוצעים לבד.</li>
+        <li>ב<b>סכום</b>: שכר טרחה, צילומים והוצאות. המע"מ והסה"כ מחושבים לבד.</li>
+        <li>בפס התחתון: בוחרים <b>PDF</b> או <b>Word</b> ← <b>יצירת חשבון שכ"ט</b>.</li>
+        <li>אחר כך: <b>להכין את הקבלה של התיק</b> עובר ישר לשלב 2.</li>
+      </ol>
+    </section>
 
-    <h3>מספור</h3>
-    <ul>
-      <li>מספר הקבלה הבא מוצע אוטומטית (ממשיך מהקבלה האחרונה). בפעם הראשונה בכל מכשיר — לבדוק ולתקן אם צריך.</li>
-      <li>המספור נשמר בכל מכשיר בנפרד.</li>
-    </ul>
+    <section class="hsec" id="hs2">
+      <h3><span class="hn">2</span>קבלה</h3>
+      <ol class="hsteps">
+        <li>במסך הבית: <b>העלאת חשבון השכ"ט</b> (Word או PDF), או בוחרים מהרשימה <b>ממתינים לקבלה</b>.</li>
+        <li>התיק, הרכב, הלקוח והסכומים נלקחים מהחשבון. לתיקון: <b>עריכת חשבון השכ"ט</b>.</li>
+        <li>בוחרים אופן תשלום: <b>שיק</b>, <b>העברה עתידית</b>, <b>העברה</b> או <b>מזומן</b>.</li>
+        <li>בשיק: מעלים צילום (לא חובה, הפרטים מתמלאים לבד) או מקלידים מס' שיק, בנק, סניף וחשבון.</li>
+        <li>בודקים את <b>מס' הקבלה</b> ← <b>PDF</b> או <b>Word</b> ← <b>יצירת קבלה</b>.</li>
+      </ol>
+      <p class="hnote">ברשימה <b>ממתינים לקבלה</b> מופיעים החשבונות שהורדו ועוד אין להם קבלה. ה-✕ מסיר חשבון מהרשימה בלי למחוק כלום.</p>
+    </section>
 
-    <h3>שאלות נפוצות</h3>
-    <dl>
-      <dt>הפרטים מהרישיון לא התמלאו?</dt><dd>התמונה לא ברורה או חתוכה — מעלים תמונה חדה יותר, או מקלידים ידנית.</dd>
-      <dt>שדה מסומן באדום?</dt><dd>חסר פרט חובה (מסומן ב-<span class="req">*</span>). ממלאים אותו ולוחצים שוב.</dd>
-      <dt>העליתי קבלה במקום חשבון?</dt><dd>מופיעה הודעה. בשלב 2 מעלים את <b>חשבון השכ"ט</b>, לא את הקבלה.</dd>
-      <dt>"לא מצאתי בקובץ מס' תיק"?</dt><dd>הקובץ הוא סריקה (תמונה). צריך את קובץ ה-Word או PDF המקורי של החשבון.</dd>
-      <dt>סכום השיק שונה מהחשבון?</dt><dd>מופיעה אזהרה. הקבלה תצא על הסכום שהתקבל בפועל.</dd>
-      <dt>האם הקבצים נשלחים לאנשהו?</dt><dd>לא. המסמכים נבנים בתוך הדפדפן. רק תמונות הרישיון והשיק נשלחות לקריאה אוטומטית, ולא נשמרות.</dd>
-      <dt>קוד הכניסה</dt><dd>מקלידים פעם אחת בכל מכשיר. כפתור העין מציג את הקוד כדי לבדוק שאין טעות.</dd>
-      <dt>יציאה</dt><dd>הכפתור "יציאה" למעלה נועל את האתר במכשיר הזה. בכניסה הבאה צריך להקליד שוב את הקוד. רשימת החשבונות שממתינים לקבלה נשמרת.</dd>
-      <dt>רואים גרסה ישנה של האתר?</dt><dd>סוגרים את הלשונית ופותחים מחדש. מספר הגרסה ותאריך העדכון מופיעים בתחתית מסך הבית.</dd>
-    </dl>
+    <section class="hsec" id="hs3">
+      <h3><span class="hn">#</span>מספר הקבלה</h3>
+      <div class="hcards">
+        <div class="hcard"><b>מתמלא לבד</b><span>הכלי מציע את המספר הבא, משותף לכל המכשירים במשרד. לא משנה מי מוציא את הקבלה וממאיזה מכשיר.</span></div>
+        <div class="hcard"><b>בקבלה הראשונה</b><span>בודקים שהמספר נכון. אם לא, מקלידים את הנכון פעם אחת, ומשם המספור ממשיך לבד.</span></div>
+        <div class="hcard"><b>מספר שכבר שומש</b><span>נשאלים <q>להשתמש בו בכל זאת?</q><br><b>אישור</b>: הקבלה יוצאת עם המספר הזה (למשל קבלה שאבדה), והמספור לא משתנה.<br><b>ביטול</b>: מוכנס המספר הפנוי הבא, ולוחצים שוב.</span></div>
+        <div class="hcard"><b>הורדה חוזרת</b><span>אותה קבלה ב-Word ואחר כך ב-PDF לא תופסת מספר חדש.</span></div>
+      </div>
+    </section>
+
+    <section class="hsec">
+      <h3>מה אומרים הצבעים</h3>
+      <ul class="hlegend">
+        <li><span class="sw sw-ok">✓</span><span><b>ירוק בפס התחתון</b>: הקובץ נשמר.</span></li>
+        <li><span class="sw sw-err">!</span><span><b>אדום</b>: חסר פרט חובה (<span class="req">*</span>). השדה מסומן, וההודעה נעלמת כשמתחילים למלא.</span></li>
+        <li><span class="sw sw-hl"></span><span><b>צהוב</b>: מולא לבד מתמונה או מהחשבון. לבדוק.</span></li>
+        <li><span class="sw sw-warn">!</span><span><b>כתום</b>: שימו לב, למשל סכום ששונה מהחשבון או מספר קבלה שכבר שומש.</span></li>
+      </ul>
+    </section>
+
+    <section class="hsec">
+      <h3>שמירת הקבצים</h3>
+      <ul class="hplain">
+        <li><b>במחשב</b> (Chrome / Edge): נפתח חלון "שמירה בשם" לבחירת התיקייה.</li>
+        <li><b>בטלפון</b>: נפתח תפריט השיתוף: "שמירה בקבצים", וואטסאפ או מייל.</li>
+        <li><b>Safari במק</b>: Safari ← הגדרות ← כללי ← "מיקום הורדת קבצים" ← "שאל עבור כל הורדה".</li>
+        <li><b>Firefox</b>: הגדרות ← כללי ← "קבצים ויישומים" ← "לשאול תמיד היכן לשמור קבצים".</li>
+      </ul>
+    </section>
+
+    <section class="hsec">
+      <h3>שאלות נפוצות</h3>
+      <div class="hfaq">
+        <details><summary>הפרטים מהרישיון לא התמלאו?</summary><p>התמונה לא ברורה או חתוכה. מעלים תמונה חדה יותר, או מקלידים ידנית.</p></details>
+        <details><summary>אין לי תמונה של הרישיון</summary><p>במסך הבית לוחצים <b>או ממלאים ידנית, בלי רישיון</b>, וממלאים את הפרטים.</p></details>
+        <details><summary>העליתי קבלה במקום חשבון?</summary><p>מופיעה הודעה. בשלב 2 מעלים את <b>חשבון השכ"ט</b>, לא את הקבלה.</p></details>
+        <details><summary>"לא מצאתי בקובץ מס' תיק"?</summary><p>הקובץ הוא סריקה (תמונה). צריך את קובץ ה-Word או ה-PDF המקורי של החשבון.</p></details>
+        <details><summary>סכום השיק שונה מהחשבון?</summary><p>מופיעה אזהרה. הקבלה יוצאת על הסכום שהתקבל בפועל.</p></details>
+        <details><summary>האם הקבצים נשלחים לאנשהו?</summary><p>לא. המסמכים נבנים בתוך הדפדפן. רק תמונות הרישיון והשיק נשלחות לקריאה אוטומטית, ולא נשמרות. למספור נשמר רק מספר הקבלה האחרון.</p></details>
+        <details><summary>קוד הכניסה</summary><p>מקלידים פעם אחת בכל מכשיר. כפתור העין מציג את הקוד כדי לבדוק שאין טעות.</p></details>
+        <details><summary>יציאה</summary><p>"יציאה" למעלה נועל את האתר במכשיר הזה. בכניסה הבאה מקלידים שוב את הקוד. רשימת הממתינים לקבלה נשמרת.</p></details>
+        <details><summary>רואים גרסה ישנה של האתר?</summary><p>סוגרים את הלשונית ופותחים מחדש. מספר הגרסה מופיע בתחתית מסך הבית.</p></details>
+      </div>
+    </section>
   </div>
 </dialog>
 
