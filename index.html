@@ -907,6 +907,7 @@ function openKabala(d) {
   $('k_l1').value = L[0] || ''; $('k_l2').value = L.length > 2 ? L[1] : ''; $('k_l3').value = L.length > 2 ? L[2] : (L[1] || '');
   ['k_l1', 'k_l2', 'k_l3'].forEach((id) => { if ($(id).value) $(id).classList.add('hl'); });
   $('k_no').value = d.kabalaNo ? d.kabalaNo : String(Number(store.get('lastKabala', 11888)) + 1);
+  if (!d.kabalaNo) peekKabala();
   $('k_date').value = today(); $('k_payDate').value = today();
   $('k_amount').value = d.total; $('amtNote').hidden = true; ['k_chk', 'k_bank', 'k_branch', 'k_acct'].forEach((id) => { $(id).value = ''; });
   msg('kMsg', ''); msg('checkMsg', ''); setPay('check'); show('k');
@@ -922,6 +923,27 @@ function kCheck() {
   return '';
 }
 
+// ---------- numéro de קבלה partagé entre tous les appareils ----------
+function kabalaCall(body) {
+  return fetch(READER, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Access': window.LH_TOKEN || '' }, body: JSON.stringify({ kind: 'kabala', ...body }) })
+    .then((r) => r.json()).catch(() => ({}));
+}
+async function peekKabala() {
+  if (!READER) return;
+  const before = $('k_no').value;
+  const j = await kabalaCall({ op: 'peek' });
+  if (!j.ok || !Number(j.last)) return;
+  store.set('lastKabala', Math.max(Number(j.last), Number(store.get('lastKabala', 0))));
+  const next = String(Math.max(Number(j.last) + 1, Number(before) || 0));
+  if ($('k_no').value === before && next !== before) $('k_no').value = next;
+}
+// Réserve le numéro avant de fabriquer le fichier. Renvoie le prochain libre s'il est déjà pris.
+async function takeKabala(no) {
+  if (!READER) return 0;
+  const j = await kabalaCall({ op: 'take', no: Number(no) });
+  return j.taken && Number(j.last) ? Number(j.last) + 1 : 0;
+}
+
 // ---------- téléchargement ----------
 function count(doc, f) {
   if (!READER) return;
@@ -934,6 +956,14 @@ async function make(fmt) {
   const d = kab ? kData() : hData();
   const btn = $('makeBtn'); btn.disabled = true;
   try {
+    if (kab && String(current && current.kabalaNo) !== String(d.kabalaNo)) {
+      const free = await takeKabala(d.kabalaNo);
+      if (free) {
+        $('k_no').value = String(free); $('k_no').classList.add('hl'); store.set('lastKabala', free - 1);
+        toast('מס\' קבלה ' + d.kabalaNo + ' כבר בשימוש. עודכן ל-' + free + ' — לחצו שוב להורדה.', true);
+        return;
+      }
+    }
     await loadLogo();
     const blob = fmt === 'pdf' ? await Sheet.makePdf(kab ? 'kabala' : 'heshbon', d, logoImg) : await DocMake.makeDocx(kab ? 'kabala' : 'heshbon', d, JSZip, logoPng);
     const name = (kab ? 'קבלה ' : 'חשבון שכט ') + d.tik + (fmt === 'pdf' ? '.pdf' : '.docx');
