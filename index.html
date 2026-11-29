@@ -958,9 +958,11 @@ async function make(fmt) {
   try {
     if (kab && String(current && current.kabalaNo) !== String(d.kabalaNo)) {
       const free = await takeKabala(d.kabalaNo);
-      if (free) {
-        $('k_no').value = String(free); $('k_no').classList.add('hl'); store.set('lastKabala', free - 1);
-        toast('מס\' קבלה ' + d.kabalaNo + ' כבר בשימוש. עודכן ל-' + free + ' — לחצו שוב להורדה.', true);
+      store.set('lastKabala', Math.max(free - 1, Number(store.get('lastKabala', 0))));
+      // Numéro déjà utilisé : on peut le garder exprès (reçu perdu, correction) sans toucher au compteur.
+      if (free && !confirm('מס\' קבלה ' + d.kabalaNo + ' כבר שומש. להשתמש בו בכל זאת?')) {
+        $('k_no').value = String(free); $('k_no').classList.add('hl');
+        toast('עודכן למספר הפנוי הבא: ' + free + '. לחצו שוב להורדה.');
         return;
       }
     }
