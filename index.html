@@ -522,7 +522,7 @@ body.checking #lock{visibility:hidden}
       <div class="sect">
         <div class="st">הקבלה</div>
         <div class="grid">
-          <label class="f"><span>מס' קבלה <span class="req">*</span></span><input id="k_no" inputmode="numeric"></label>
+          <label class="f"><span>מס' קבלה <span class="req">*</span></span><input id="k_no" inputmode="numeric"><span class="amtnote" id="noNote" hidden></span></label>
           <label class="f">תאריך הקבלה<input id="k_date" type="date"></label>
         </div>
       </div>
@@ -907,6 +907,7 @@ function openKabala(d) {
   $('k_l1').value = L[0] || ''; $('k_l2').value = L.length > 2 ? L[1] : ''; $('k_l3').value = L.length > 2 ? L[2] : (L[1] || '');
   ['k_l1', 'k_l2', 'k_l3'].forEach((id) => { if ($(id).value) $(id).classList.add('hl'); });
   $('k_no').value = d.kabalaNo ? d.kabalaNo : String(Number(store.get('lastKabala', 11888)) + 1);
+  $('noNote').hidden = true;
   if (!d.kabalaNo) peekKabala();
   $('k_date').value = today(); $('k_payDate').value = today();
   $('k_amount').value = d.total; $('amtNote').hidden = true; ['k_chk', 'k_bank', 'k_branch', 'k_acct'].forEach((id) => { $(id).value = ''; });
@@ -924,6 +925,7 @@ function kCheck() {
 }
 
 // ---------- numéro de קבלה partagé entre tous les appareils ----------
+$('k_no').addEventListener('input', () => { $('noNote').hidden = true; });
 function kabalaCall(body) {
   return fetch(READER, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Access': window.LH_TOKEN || '' }, body: JSON.stringify({ kind: 'kabala', ...body }) })
     .then((r) => r.json()).catch(() => ({}));
@@ -962,7 +964,7 @@ async function make(fmt) {
       // Numéro déjà utilisé : on peut le garder exprès (reçu perdu, correction) sans toucher au compteur.
       if (free && !confirm('מס\' קבלה ' + d.kabalaNo + ' כבר שומש. להשתמש בו בכל זאת?')) {
         $('k_no').value = String(free); $('k_no').classList.add('hl');
-        toast('עודכן למספר הפנוי הבא: ' + free + '. לחצו שוב להורדה.');
+        $('noNote').textContent = 'מספר ' + d.kabalaNo + ' כבר שומש, אז הוכנס המספר הפנוי הבא. לוחצים שוב על "יצירת קבלה".'; $('noNote').hidden = false;
         return;
       }
     }
