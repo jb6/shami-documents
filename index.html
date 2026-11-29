@@ -128,6 +128,10 @@ details summary svg{transition:transform .2s}details[open] summary svg{transform
 .dock .sum{flex:1;display:flex;flex-direction:column;line-height:1.15}
 .dock .sum span{font-size:12px;color:var(--mute)}.dock .sum b{font-size:22px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dock .btn{min-width:96px}
+.dock .in{flex-wrap:wrap}
+.dock .dmsg{flex:1 0 100%;order:-1;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;line-height:1.35;color:var(--ok)}
+.dock .dmsg.err{color:var(--err)}
+.dock .dmsg svg{flex:none}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:500;z-index:7;box-shadow:var(--sh);max-width:calc(100% - 36px);text-align:center}
 .toast.err{background:var(--err)}
 
@@ -154,6 +158,8 @@ body{background:radial-gradient(60% 40% at 85% -5%,#E8EEFF 0%,rgba(232,238,255,0
 .zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .zone:focus-within{outline:3px solid rgba(106,123,255,.35);outline-offset:3px}
 .zi{width:56px;height:56px;border-radius:50%;background:#fff;color:#3E57E6;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px -8px rgba(62,87,230,.6);margin-bottom:4px}
+.manual{align-self:flex-start;background:none;border:0;padding:2px 0;margin-top:-4px;color:var(--pri,#4F46E5);font:600 14px Heebo,Arial,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.manual:hover{color:var(--pri2,#4338CA)}
 .zt{font-size:17px;font-weight:700}.zs{font-size:14px;color:var(--mute)}
 .chips{display:flex;gap:6px;margin-top:6px}.chips span{font-size:11px;font-weight:700;color:#4A58A8;background:#E6EAFF;border-radius:999px;padding:3px 8px;letter-spacing:.02em}
 .link{width:2px;height:26px;margin:0 auto;background:repeating-linear-gradient(#C6CEE6 0 5px,transparent 5px 10px)}
@@ -397,6 +403,7 @@ body.checking #lock{visibility:hidden}
         <span class="ztx"><span class="zt">העלאת רישיון הרכב</span><span class="zs">הפרטים מתמלאים אוטומטית, ואפשר לערוך · JPG · PNG · PDF</span></span>
         <input type="file" id="permisStartFile" accept="image/*,application/pdf">
       </label>
+      <button type="button" class="manual" id="manualNew">או ממלאים ידנית, בלי רישיון</button>
     </div>
     <div class="stepc">
       <div class="sh"><span class="num">2</span><b>חשבון שכ"ט <span class="arr">←</span> קבלה</b></div>
@@ -540,7 +547,7 @@ body.checking #lock{visibility:hidden}
 
     <h3>שלב 1 — חשבון שכ"ט מרישיון רכב</h3>
     <ol>
-      <li>במסך הבית לוחצים על <b>העלאת רישיון הרכב</b> ובוחרים תמונה או PDF של הרישיון. בטלפון אפשר גם לצלם ישירות.</li>
+      <li>במסך הבית לוחצים על <b>העלאת רישיון הרכב</b> ובוחרים תמונה או PDF של הרישיון. בטלפון אפשר גם לצלם ישירות. בלי רישיון, לוחצים על <b>או ממלאים ידנית</b>.</li>
       <li>הפרטים מהרישיון מתמלאים לבד ומסומנים <span class="hlx">בצהוב</span>: מספר רישוי, תוצר ודגם, שנת ייצור והמבוטח. בודקים אותם מול הרישיון.</li>
       <li>משלימים: הסוכן, מקום הבדיקה ותאריך הבדיקה. מספר התיק והתאריך מוצעים לבד, ואפשר לשנות.</li>
       <li>בחלק <b>הסכום</b>: שכר טרחה, צילומים והוצאות. הטבלה מתחת מראה את החישוב: סה"כ ללא מע"מ, מע"מ וסה"כ לתשלום.</li>
@@ -588,6 +595,7 @@ body.checking #lock{visibility:hidden}
 </dialog>
 
 <div class="dock" id="dock" hidden><div class="in">
+  <div class="dmsg" id="dockMsg" role="status" hidden></div>
   <div class="sum"><span id="dockLabel">סה"כ לתשלום</span><b id="dockTotal">—</b></div>
   <div class="fmt" role="radiogroup" aria-label="פורמט הקובץ">
     <button type="button" role="radio" id="fmtPdf" data-fmt="pdf" aria-checked="true">PDF</button>
@@ -606,7 +614,7 @@ body.checking #lock{visibility:hidden}
 <script src="vendor/jszip.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="docread.js"></script>
-<script src="docmake.js"></script>
+<script src="docmake.js?v=2"></script>
 <script src="sheet.js"></script>
 <script>
 {
@@ -625,7 +633,17 @@ const money = DocMake.money;
 const fmtPlate = (s) => { const d = String(s || '').replace(/\D/g, ''); return d.length === 8 ? d.slice(0, 3) + '-' + d.slice(3, 5) + '-' + d.slice(5) : d.length === 7 ? d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5) : String(s || '').trim(); };
 const msg = (id, t, cls) => { const e = $(id); e.textContent = t; e.className = 'msg' + (e.id === 'permisMsg' ? ' banner' : '') + (cls ? ' ' + cls : ''); };
 let toastT;
+const OK_ICO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ERR_ICO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>';
+let dockT;
+const dockMsg = (t, err) => {
+  const e = $('dockMsg'); clearTimeout(dockT);
+  if (!t) { e.hidden = true; return; }
+  e.className = 'dmsg' + (err ? ' err' : ''); e.innerHTML = err ? ERR_ICO : OK_ICO; e.append(t); e.hidden = false;
+  if (!err) dockT = setTimeout(() => { e.hidden = true; }, 5000);
+};
 const toast = (t, err, act) => {
+  if (!act && !$('dock').hidden) { dockMsg(t, err); return; }
   const e = $('toast'); e.textContent = t; e.className = 'toast' + (err ? ' err' : ''); e.hidden = false; clearTimeout(toastT);
   if (act) { const u = document.createElement('button'); u.type = 'button'; u.className = 'tact'; u.textContent = act.label; u.addEventListener('click', () => { e.hidden = true; act.run(); }); e.append(' ', u); }
   toastT = setTimeout(() => { e.hidden = true; }, act ? 6000 : 3200);
@@ -667,6 +685,7 @@ const savedText = (how, fem, what) => how === 'shared' ? what + (fem ? ' מוכ�
 function show(which) {
   view = which;
   $('start').hidden = which !== 'start'; $('hForm').hidden = which !== 'h'; $('kForm').hidden = which !== 'k';
+  dockMsg('');
   $('dock').hidden = which === 'start'; $('backBtn').hidden = which === 'start'; 
   $('dockLabel').textContent = which === 'k' ? 'סה"כ בקבלה' : 'סה"כ לתשלום';
   $('makeLbl').textContent = which === 'k' ? 'יצירת קבלה' : 'יצירת חשבון שכ"ט';
@@ -674,6 +693,7 @@ function show(which) {
   if (which === 'start') renderRecent();
   refresh();
 }
+$('manualNew').addEventListener('click', () => { msg('startMsg', ''); openNew(); $('h_rechev').focus(); });
 $('backBtn').addEventListener('click', () => { msg('startMsg', ''); show('start'); });
 
 // ---------- mémoire de l'appareil ----------
@@ -774,7 +794,7 @@ function refresh() {
     for (const id of kind === 'kabala' ? ['kPrev', 'kPrevM'] : ['hPrev', 'hPrevM']) if ($(id)) Sheet.drawPage(kind, d, logoImg, sc, $(id));
   }, 120);
 }
-document.addEventListener('input', (e) => { if (e.target.matches('input,select')) { e.target.classList.remove('bad'); refresh(); } });
+document.addEventListener('input', (e) => { if (e.target.matches('input,select')) { e.target.classList.remove('bad'); if ($('dockMsg').classList.contains('err')) dockMsg(''); refresh(); } });
 async function drawHero() {
   try { await loadLogo(); await document.fonts.ready; } catch (e) {}
   const s = { tik: '627835', date: '28/11/2026', lechvod: ['קרן קיימת לישראל', 'ד.נ. שמשון 1', 'אשתאול'], rechev: '732-08-704', mevutach: 'קרן קיימת לישראל', tozeret: 'טויוטה היילקס', shnatYitzur: '2026', sochen: '—', makom: 'מוסך פרטוש, עכו', taarichBdika: '29/10/2026', taarichMikre: '13/10/2026', sugNezek: 'נזקים תאונתיים', taarichHazmana: '29/10/2026', schar: 1000, tzilumim: 10, hotzaot: 150, net: 1160, vat: 209, total: 1369, vatRate: 18, kabalaNo: '11878', payLine: '1,369 ₪ בשיק מס\' 0048213 בנק לאומי סניף 912' };
@@ -846,7 +866,7 @@ function openNew() {
   $('h_date').value = today(); $('h_bdika').value = today();
   clearHl($('hForm')); fillLists(); $('toKabala').hidden = true; msg('hMsg', ''); msg('permisMsg', '');
   $('hSub').textContent = 'ממלאים את הפרטים ומורידים';
-  show('h'); drawCalc();
+  show('h'); refresh();
 }
 
 $('h_rechev').addEventListener('blur', () => { $('h_rechev').value = fmtPlate($('h_rechev').value); refresh(); });

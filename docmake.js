@@ -3,7 +3,7 @@
   const C = { navy: '1C3166', ink: '1A1D24', gray: '5B6475', band: 'EEF2F8', rule: 'C9D2E3' };
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '', creator: '' };
-  const money = (n) => (n == null || n === '' ? '' : Number(n).toLocaleString('en-US', { maximumFractionDigits: 2, useGrouping: false }));
+  const money = (n) => (n == null || n === '' ? '' : Number(n).toLocaleString('en-US', { maximumFractionDigits: 2, useGrouping: true }));
   const tw = (pt) => Math.round(pt * 20); // points -> twips
 
   function run(text, o = {}) {
