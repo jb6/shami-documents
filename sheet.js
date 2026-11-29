@@ -69,7 +69,7 @@
         if (sep) hline(X0, R, y + 7); y += sep ? 24 : 19;
       });
       rect(X0, y - 13, R - X0, 25, C.navy);
-      t(totalLabel, R - 10, y + 4, { size: 13, bold: true, color: '#fff' }); t(total, XN, y + 4, { size: 13, bold: true, color: '#fff', en: true, align: 'right' });
+      t(totalLabel, R - 10, y + 4, { size: 13, bold: true, color: '#fff' }); t(total, XN, y + 4, { size: 13, bold: true, color: '#fff' }); // RTL : le ₪ se place à gauche du montant
       return y + 12;
     };
     const signature = (y) => {
