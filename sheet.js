@@ -59,13 +59,18 @@
     t('א.ג.נ.,', R, 314, { size: 11 });
 
     const amounts = (y0, rows, totalLabel, total) => {
-      t('פירוט', R - 10, y0, { size: 9.5, bold: true, color: C.gray }); t('סכום (₪)', L + 10, y0, { size: 9.5, bold: true, color: C.gray, align: 'left' });
-      hline(L, R, y0 + 6);
+      // bloc compact, aligné à droite ; montants alignés sur les unités, juste à gauche des libellés
+      const X0 = R - 310, XN = X0 + 105;
+      t('פירוט', R - 10, y0, { size: 9.5, bold: true, color: C.gray }); t('סכום (₪)', XN, y0, { size: 9.5, bold: true, color: C.gray });
+      hline(X0, R, y0 + 6);
       let y = y0 + 23;
-      rows.forEach(([l, v, sep]) => { t(l, R - 10, y, { size: 11 }); t(v, L + 10, y, { size: 11, align: 'left' }); if (sep) hline(L, R, y + 6); y += sep ? 23 : 18; });
-      rect(L, y - 13, R - L, 23, C.navy);
-      t(totalLabel, R - 10, y + 3, { size: 13, bold: true, color: '#fff' }); t(total, L + 10, y + 3, { size: 13, bold: true, color: '#fff', align: 'left' });
-      return y + 10;
+      rows.forEach(([l, v, sep, b]) => {
+        t(l, R - 10, y, { size: 11, bold: !!b }); t(v, XN, y, { size: 11, bold: !!b, en: true, align: 'right' });
+        if (sep) hline(X0, R, y + 7); y += sep ? 24 : 19;
+      });
+      rect(X0, y - 13, R - X0, 25, C.navy);
+      t(totalLabel, R - 10, y + 4, { size: 13, bold: true, color: '#fff' }); t(total, XN, y + 4, { size: 13, bold: true, color: '#fff', en: true, align: 'right' });
+      return y + 12;
     };
     const signature = (y) => {
       t('בכבוד רב,', L + 160, y, { size: 11 });
@@ -77,7 +82,7 @@
       t('פרטים', R - 3, 338, { size: 9.5, color: C.gray });
       t('תיק ' + d.tik + '   ·   רכב ' + (d.rechev || ''), R - 87, 338, { size: 11, bold: true });
       hline(L, R, 345);
-      const y = amounts(374, [['סה"כ חייב במע"מ', money(d.net)], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ', money(d.total) + ' ₪');
+      const y = amounts(374, [['סה"כ חייב במע"מ', money(d.net), false, true], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ', money(d.total) + ' ₪');
       rect(L, y + 14, R - L, 48, C.band);
       t('אופן התשלום', R - 10, y + 32, { size: 9.5, color: C.gray });
       t(d.payLine || '', R - 10, y + 51, { size: 12, bold: true });
@@ -95,7 +100,7 @@
           hline(x0, x0 - cw, y + 7);
         }
       }
-      const y = amounts(476, [['שכר טרחה', money(d.schar)], ['צילומים', money(d.tzilumim)], ['הוצאות משרד', money(d.hotzaot), true], ['סה"כ ללא מע"מ', money(d.net)], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ לתשלום', money(d.total) + ' ₪');
+      const y = amounts(476, [['שכר טרחה', money(d.schar)], ['צילומים', money(d.tzilumim)], ['הוצאות משרד', money(d.hotzaot), true], ['סה"כ ללא מע"מ', money(d.net), false, true], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ לתשלום', money(d.total) + ' ₪');
       t('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', R, y + 18, { size: 9.5, color: C.gray });
       signature(y + 58);
     }

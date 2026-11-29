@@ -37,7 +37,7 @@
       }).join('') + '</w:tr>';
     }).join('');
     const h = o.pad == null ? 4 : o.pad, v = o.vpad == null ? 2 : o.vpad;
-    return `<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="${tw(cols.reduce((a, b) => a + b, 0))}" w:type="dxa"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="${tw(v)}" w:type="dxa"/><w:left w:w="${tw(h)}" w:type="dxa"/><w:bottom w:w="${tw(v)}" w:type="dxa"/><w:right w:w="${tw(h)}" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="0000"/></w:tblPr><w:tblGrid>${grid}</w:tblGrid>${body}</w:tbl>`;
+    return `<w:tbl><w:tblPr><w:bidiVisual/>${o.jc ? `<w:jc w:val="${o.jc}"/>` : ''}<w:tblW w:w="${tw(cols.reduce((a, b) => a + b, 0))}" w:type="dxa"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="${tw(v)}" w:type="dxa"/><w:left w:w="${tw(h)}" w:type="dxa"/><w:bottom w:w="${tw(v)}" w:type="dxa"/><w:right w:w="${tw(h)}" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="0000"/></w:tblPr><w:tblGrid>${grid}</w:tblGrid>${body}</w:tbl>`;
   }
   const W = 499; // largeur utile (pt)
   const spacer = (pt) => `<w:p><w:pPr><w:bidi/><w:spacing w:before="0" w:after="0" w:line="${tw(pt)}" w:lineRule="exact"/></w:pPr></w:p>`;
@@ -80,10 +80,12 @@
     return table([W - 110, 110], [[{ c: P(text, { size: 16, bold: true, color: C.navy }), fill: C.band }, { c: P(badge || '', { size: 10, bold: true, color: C.navy, align: 'end' }), fill: C.band }]], { pad: 10, vpad: 7 });
   }
   function amounts(rows, totalLabel, total) {
-    const tr = [[{ c: P('פירוט', { size: 9.5, bold: true, color: C.gray }), bottom: C.rule }, { c: P('סכום (₪)', { size: 9.5, bold: true, color: C.gray, align: 'end' }), bottom: C.rule }]];
-    rows.forEach(([l, v, sep]) => tr.push([{ c: P(l, { size: 11 }), bottom: sep ? C.rule : null }, { c: P(v, { size: 11, align: 'end' }), bottom: sep ? C.rule : null }]));
-    tr.push([{ c: P(totalLabel, { size: 13, bold: true, color: 'FFFFFF' }), fill: C.navy }, { c: P(total, { size: 13, bold: true, color: 'FFFFFF', align: 'end' }), fill: C.navy }]);
-    return table([W - 140, 140], tr, { pad: 10, vpad: 3 });
+    // bloc compact à droite (début de ligne) ; une colonne vide à gauche garde l'alignement dans tous les Word
+    const gap = { c: P('') };
+    const tr = [[{ c: P('פירוט', { size: 9.5, bold: true, color: C.gray }), bottom: C.rule }, { c: P('סכום (₪)', { size: 9.5, bold: true, color: C.gray }), bottom: C.rule }, gap]];
+    rows.forEach(([l, v, sep, b]) => tr.push([{ c: P(l, { size: 11, bold: !!b }), bottom: sep ? C.rule : null }, { c: P(v, { size: 11, bold: !!b }), bottom: sep ? C.rule : null }, gap]));
+    tr.push([{ c: P(totalLabel, { size: 13, bold: true, color: 'FFFFFF' }), fill: C.navy }, { c: P(total, { size: 13, bold: true, color: 'FFFFFF' }), fill: C.navy }, gap]);
+    return table([205, 105, W - 310], tr, { pad: 10, vpad: 3 });
   }
   function signature() {
     const s = P('בכבוד רב,', { size: 11, after: 10 }) + P(LH().heName, { size: 12, bold: true, color: C.navy }) + P(LH().heSub, { size: 10, color: C.gray });
@@ -97,14 +99,14 @@
     for (let i = 0; i < 5; i++) grid.push([...row(...right[i]), { c: P('') }, ...row(...left[i])]);
     return infoBlock(d) + spacer(20) + titleBand('חשבון שכ"ט מס\' ' + d.tik) + P('א.ג.נ.,', { size: 11, before: 12, after: 8 }) +
       table([84, 155.5, 20, 84, 155.5], grid, { pad: 3, vpad: 3 }) + spacer(16) +
-      amounts([['שכר טרחה', money(d.schar)], ['צילומים', money(d.tzilumim)], ['הוצאות משרד', money(d.hotzaot), true], ['סה"כ ללא מע"מ', money(d.net)], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ לתשלום', money(d.total) + ' ₪') +
+      amounts([['שכר טרחה', money(d.schar)], ['צילומים', money(d.tzilumim)], ['הוצאות משרד', money(d.hotzaot), true], ['סה"כ ללא מע"מ', money(d.net), false, true], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ לתשלום', money(d.total) + ' ₪') +
       P('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', { size: 9.5, color: C.gray, before: 10 }) + signature();
   }
   function bodyKabala(d) {
     const pay = table([W], [[{ c: P('אופן התשלום', { size: 9.5, color: C.gray, after: 3 }) + P(d.payLine || '', { size: 12, bold: true }), fill: C.band }]], { pad: 10, vpad: 8 });
     return infoBlock(d) + spacer(20) + titleBand('קבלה זמנית מס\' ' + d.kabalaNo, 'מקור') + P('א.ג.נ.,', { size: 11, before: 12, after: 8 }) +
       table([84, W - 84], [[{ c: P('פרטים', { size: 9.5, color: C.gray }), bottom: C.rule }, { c: P('תיק ' + d.tik + '   ·   רכב ' + (d.rechev || ''), { size: 11, bold: true }), bottom: C.rule }]], { pad: 3, vpad: 4 }) + spacer(18) +
-      amounts([['סה"כ חייב במע"מ', money(d.net)], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ', money(d.total) + ' ₪') + spacer(18) + pay + signature();
+      amounts([['סה"כ חייב במע"מ', money(d.net), false, true], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ', money(d.total) + ' ₪') + spacer(18) + pay + signature();
   }
   const documentXml = (body) => wrap('document', '<w:body>' + body +
     '<w:sectPr><w:headerReference w:type="default" r:id="rIdHdr"/><w:footerReference w:type="default" r:id="rIdFtr"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="3360" w:right="960" w:bottom="1600" w:left="960" w:header="620" w:footer="440" w:gutter="0"/><w:bidi/></w:sectPr></w:body>');
