@@ -93,10 +93,10 @@
   }
   function bodyHeshbon(d) {
     const row = (k, v) => [{ c: P(k, { size: 9.5, color: C.gray }), bottom: C.rule }, { c: P(v || '—', { size: 11, bold: true }), bottom: C.rule }];
-    const right = [['המבוטח', d.mevutach], ['הסוכן', d.sochen], ['מקום הבדיקה', d.makom], ['תאריך הבדיקה', d.taarichBdika], ['תאריך הזמנה', d.taarichHazmana]];
-    const left = [['מספר רישוי', d.rechev], ['תוצר ודגם', d.tozeret], ['שנת ייצור', d.shnatYitzur], ['תאריך מקרה', d.taarichMikre], ['סוג הנזק', d.sugNezek]];
+    const right = [['המבוטח', d.mevutach], ['הסוכן', d.sochen], ['מקום הבדיקה', d.makom], ['תאריך הבדיקה', d.taarichBdika], ['תאריך הזמנה', d.taarichHazmana || 'אין']];
+    const left = [['מספר רישוי', d.rechev], ['תוצר ודגם', d.tozeret], ['שנת ייצור', d.shnatYitzur], ['סוג הנזק', d.sugNezek]];
     const grid = [[{ c: P('פרטי התיק', { size: 10, bold: true, color: C.navy }), span: 2 }, { c: P('') }, { c: P('פרטי הרכב והאירוע', { size: 10, bold: true, color: C.navy }), span: 2 }]];
-    for (let i = 0; i < 5; i++) grid.push([...row(...right[i]), { c: P('') }, ...row(...left[i])]);
+    right.forEach((r, i) => grid.push([...row(...r), { c: P('') }, ...(left[i] ? row(...left[i]) : [{ c: P('') }, { c: P('') }])]));
     return infoBlock(d) + spacer(20) + titleBand('חשבון שכ"ט מס\' ' + d.tik) + P('א.ג.נ.,', { size: 11, before: 12, after: 8 }) +
       table([84, 155.5, 20, 84, 155.5], grid, { pad: 3, vpad: 3 }) + spacer(16) +
       amounts([['שכר טרחה', money(d.schar)], ['צילומים', money(d.tzilumim)], ['הוצאות משרד', money(d.hotzaot), true], ['סה"כ ללא מע"מ', money(d.net), false, true], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ לתשלום', money(d.total) + ' ₪') +

@@ -462,7 +462,7 @@ body.checking #lock{visibility:hidden}
   <footer class="foot2">
     <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>הקבצים נשארים במכשיר</span>
     <span dir="ltr">© 2026 Joyce Bessis</span>
-    <span class="ver">גרסה <bdi id="appVer" class="verTxt">1.1 · 29.11.2026</bdi></span>
+    <span class="ver">גרסה <bdi id="appVer" class="verTxt">1.2 · 22.12.2026</bdi></span>
   </footer>
 </section>
 
@@ -481,6 +481,11 @@ body.checking #lock{visibility:hidden}
       <label class="f"><span>המבוטח <span class="req">*</span></span><input id="h_mevutach" placeholder="שם בעל הרכב / המבוטח"></label>
     </div>
     <div class="sect">
+      <div class="st">לכבוד</div>
+      <label class="f">שם (אם שונה מהמבוטח)<input id="h_l1"></label>
+      <div class="grid"><label class="f">כתובת<input id="h_l2" placeholder="רחוב ומספר"></label><label class="f">עיר<input id="h_l3"></label></div>
+    </div>
+    <div class="sect">
       <div class="st">התיק והבדיקה</div>
       <div class="grid">
         <label class="f"><span>מס' תיק <span class="req">*</span></span><input id="h_tik" inputmode="numeric"></label>
@@ -488,7 +493,9 @@ body.checking #lock{visibility:hidden}
       </div>
       <label class="f">הסוכן<input id="h_sochen" list="l_sochen" placeholder="מתחילים להקליד…"></label>
       <label class="f">מקום הבדיקה<input id="h_makom" list="l_makom" placeholder="מוסך, עיר"></label>
-      <label class="f">תאריך הבדיקה<input id="h_bdika" type="date"></label>
+      <div class="grid"><label class="f">תאריך הבדיקה<input id="h_bdika" type="date"></label><label class="f">תאריך הזמנה<input id="h_hazmana" type="date"></label></div>
+      <label class="f">סוג הנזק<input id="h_sug" value="נזקים תאונתיים"></label>
+      <label class="f">ע.מ. (מס' עוסק של המשרד)<input id="h_osek" class="ltr" inputmode="numeric"></label>
     </div>
     <div class="sect">
       <div class="st">הסכום</div>
@@ -497,6 +504,7 @@ body.checking #lock{visibility:hidden}
         <label class="f">צילומים (₪)<input id="h_tzil" inputmode="decimal" value="10"></label>
         <label class="f">הוצאות משרד (₪)<input id="h_hotz" inputmode="decimal" value="150"></label>
       </div>
+      <label class="f">מע"מ (%)<input id="h_vat" inputmode="decimal" value="18"></label>
       <table class="ctab" aria-live="polite">
         <thead><tr><th></th><th>₪</th></tr></thead>
         <tbody>
@@ -509,15 +517,6 @@ body.checking #lock{visibility:hidden}
         </tbody>
       </table>
     </div>
-    <details class="sect">
-      <summary>פרטים נוספים<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <div class="inner">
-        <label class="f">לכבוד (אם שונה מהמבוטח)<input id="h_l1"></label>
-        <div class="grid"><label class="f">כתובת<input id="h_l2"></label><label class="f">עיר<input id="h_l3"></label></div>
-        <div class="grid"><label class="f">תאריך מקרה<input id="h_mikre" type="date"></label><label class="f">תאריך הזמנה<input id="h_hazmana" type="date"></label></div>
-        <label class="f">סוג הנזק<input id="h_sug" value="נזקים תאונתיים"></label>
-      </div>
-    </details>
   </div>
   <div class="msg" id="hMsg" role="status"></div>
   <button class="btn next" id="toKabala" type="button" hidden>החשבון מוכן — להכין את הקבלה של התיק
@@ -590,6 +589,7 @@ body.checking #lock{visibility:hidden}
     <div class="hnew">
       <div class="hnt"><span class="hbadge">חדש</span> מה השתנה</div>
       <ul>
+        <li><b>כל הפרטים בחשבון ניתנים לתיקון</b>: כתובת, תאריכים, ע.מ. ואחוז המע"מ.</li>
         <li><b>מספור קבלות משותף</b> לכל הטלפונים והמחשבים במשרד. <a href="#hs3">פרטים</a></li>
         <li><b>חשבון שכ"ט בלי רישיון</b>: הקישור <b>או ממלאים ידנית</b> במסך הבית.</li>
         <li><b>הודעות בפס התחתון</b>, ליד כפתור היצירה.</li>
@@ -688,8 +688,8 @@ body.checking #lock{visibility:hidden}
 <script src="vendor/jszip.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="docread.js"></script>
-<script src="docmake.js?v=2"></script>
-<script src="sheet.js"></script>
+<script src="docmake.js?v=3"></script>
+<script src="sheet.js?v=3"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -810,11 +810,12 @@ function renderRecent() {
 }
 
 // ---------- calculs ----------
-function totals(schar, tzil, hotz) { const net = schar + tzil + hotz; const vat = Math.round(net * VAT / 100); return { net, vat, total: net + vat, vatRate: VAT }; }
+function vatRate() { const v = String($('h_vat').value).trim(); return v === '' ? VAT : numv('h_vat'); }
+function totals(schar, tzil, hotz) { const rate = vatRate(), net = schar + tzil + hotz, vat = Math.round(net * rate / 100); return { net, vat, total: net + vat, vatRate: rate }; }
 function drawCalc() {
   const z = numv('h_schar'), y = numv('h_tzil'), h = numv('h_hotz'), t = totals(z, y, h);
   $('c_s').textContent = money(z); $('c_z').textContent = money(y); $('c_h').textContent = money(h);
-  $('c_net').textContent = money(t.net); $('c_vat').textContent = money(t.vat); $('c_tot').textContent = money(t.total); $('c_rate').textContent = VAT;
+  $('c_net').textContent = money(t.net); $('c_vat').textContent = money(t.vat); $('c_tot').textContent = money(t.total); $('c_rate').textContent = t.vatRate;
 }
 function amtNote() {
   if (!current) return;
@@ -822,14 +823,14 @@ function amtNote() {
   if (a && a !== current.total) { n.hidden = false; n.textContent = 'שונה מסכום החשבון (' + money(current.total) + ' ₪). המע"מ בקבלה יחושב מהסכום שהתקבל.'; } else n.hidden = true;
 }
 document.addEventListener('input', (e) => { if (e.target.id === 'k_amount') amtNote(); });
-document.addEventListener('input', (e) => { if (/^h_(schar|tzil|hotz)$/.test(e.target.id)) drawCalc(); });
+document.addEventListener('input', (e) => { if (/^h_(schar|tzil|hotz|vat)$/.test(e.target.id)) drawCalc(); });
 function hData() {
   const t = totals(numv('h_schar'), numv('h_tzil'), numv('h_hotz'));
   const mev = $('h_mevutach').value.trim();
   return {
-    kind: 'heshbon', tik: $('h_tik').value.trim(), date: toIL($('h_date').value), osek: (window.LH || {}).osek || '',
+    kind: 'heshbon', tik: $('h_tik').value.trim(), date: toIL($('h_date').value), osek: $('h_osek').value.trim() || (window.LH || {}).osek || '',
     lechvod: [$('h_l1').value.trim() || mev, $('h_l2').value.trim(), $('h_l3').value.trim()].filter(Boolean),
-    mevutach: mev, taarichMikre: toIL($('h_mikre').value), sugNezek: $('h_sug').value.trim(), taarichHazmana: toIL($('h_hazmana').value),
+    mevutach: mev, sugNezek: $('h_sug').value.trim(), taarichHazmana: toIL($('h_hazmana').value),
     sochen: $('h_sochen').value.trim(), makom: $('h_makom').value.trim(), taarichBdika: toIL($('h_bdika').value),
     rechev: fmtPlate($('h_rechev').value), tozeret: $('h_tozeret').value.trim(), shnatYitzur: $('h_shana').value.trim(),
     schar: numv('h_schar'), tzilumim: numv('h_tzil'), hotzaot: numv('h_hotz'), ...t,
@@ -847,7 +848,7 @@ function payLine(amount, pd) {
 function kData() {
   const d = current; const amount = numv('k_amount') || d.total;
   let net = d.net, vat = d.vat, total = d.total;
-  if (amount !== d.total) { total = amount; net = Math.round(amount / (1 + (d.vatRate || VAT) / 100)); vat = total - net; }
+  if (amount !== d.total) { total = amount; net = Math.round(amount / (1 + (d.vatRate == null ? VAT : d.vatRate) / 100)); vat = total - net; }
   return { ...d, kind: 'kabala', date: toIL($('k_date').value), kabalaNo: $('k_no').value.trim(),
     lechvod: [$('k_l1').value.trim(), $('k_l2').value.trim(), $('k_l3').value.trim()].filter(Boolean), net, vat, total, payLine: payLine(amount, toIL($('k_payDate').value)) };
 }
@@ -912,7 +913,7 @@ async function onPermis(file) {
   if (!file) return;
   if (!READER) { msg('permisMsg', 'הקריאה האוטומטית של הרישיון עוד לא מחוברת — בינתיים מקלידים את פרטי הרכב.', 'err'); $('h_rechev').focus(); return; }
   const f = await readPhoto('permis', file, 'permisMsg'); if (!f) return;
-  const n = put('h_rechev', fmtPlate(f.rechev)) + put('h_tozeret', f.tozeret) + put('h_shana', f.shana) + put('h_mevutach', f.baalim);
+  const n = put('h_rechev', fmtPlate(f.rechev)) + put('h_tozeret', f.tozeret) + put('h_shana', f.shana) + put('h_mevutach', f.baalim) + put('h_l2', f.ktovet) + put('h_l3', f.ir);
   msg('permisMsg', n ? 'נקרא מהרישיון. השדות בצהוב — לבדוק מול הרישיון.' : 'לא מצאתי פרטים בתמונה. אפשר להעלות תמונה אחרת או להקליד.', n ? 'ok' : 'err');
   
   refresh();
@@ -935,9 +936,10 @@ async function onCheck(e) {
 // ---------- חשבון חדש ----------
 function openNew() {
   const last = store.get('lastTik', null);
-  ['h_rechev', 'h_tozeret', 'h_shana', 'h_mevutach', 'h_l1', 'h_l2', 'h_l3', 'h_mikre', 'h_hazmana', 'h_sochen', 'h_makom'].forEach((id) => { $(id).value = ''; });
+  ['h_rechev', 'h_tozeret', 'h_shana', 'h_mevutach', 'h_l1', 'h_l2', 'h_l3', 'h_hazmana', 'h_sochen', 'h_makom'].forEach((id) => { $(id).value = ''; });
   $('h_tik').value = last ? String(Number(last) + 1) : '';
   $('h_date').value = today(); $('h_bdika').value = today();
+  $('h_osek').value = (window.LH || {}).osek || ''; $('h_vat').value = VAT; $('h_sug').value = 'נזקים תאונתיים';
   clearHl($('hForm')); fillLists(); $('toKabala').hidden = true; msg('hMsg', ''); msg('permisMsg', '');
   $('hSub').textContent = 'ממלאים את הפרטים ומורידים';
   show('h'); refresh();
@@ -964,7 +966,7 @@ async function readFile(f) {
     if (d.kind === 'kabala') { msg('startMsg', 'זה קובץ של קבלה, לא של חשבון שכ"ט.', 'err'); return; }
     if (!d.tik || !d.total) { msg('startMsg', 'לא מצאתי בקובץ מס\' תיק וסכום לתשלום. אם זה PDF סרוק (תמונה), צריך את קובץ ה-Word או PDF רגיל.', 'err'); return; }
     if (!d.net) d.net = Math.round(d.total / (1 + VAT / 100));
-    if (!d.vatRate) d.vatRate = VAT;
+    if (d.vatRate == null) d.vatRate = VAT;
     if (d.vat == null) d.vat = d.total - d.net;
     msg('startMsg', ''); openKabala(d);
   } catch (err) { console.error(err); msg('startMsg', 'לא הצלחתי לקרוא את הקובץ. צריך קובץ Word או PDF של חשבון שכ"ט.', 'err'); }
@@ -1085,7 +1087,7 @@ function editHeshbon(d) {
   const set = (id, v) => { if (v != null && v !== '') $(id).value = v; };
   set('h_tik', d.tik); set('h_date', toISO(d.date)); set('h_rechev', d.rechev); set('h_tozeret', d.tozeret); set('h_shana', d.shnatYitzur);
   set('h_mevutach', d.mevutach || (d.lechvod || [])[0]); set('h_sochen', d.sochen); set('h_makom', d.makom); set('h_bdika', toISO(d.taarichBdika));
-  set('h_mikre', toISO(d.taarichMikre)); set('h_hazmana', toISO(d.taarichHazmana)); set('h_sug', d.sugNezek);
+  set('h_hazmana', toISO(d.taarichHazmana)); set('h_sug', d.sugNezek); set('h_osek', d.osek); set('h_vat', d.vatRate);
   if (d.schar) set('h_schar', d.schar); if (d.tzilumim != null) set('h_tzil', d.tzilumim); if (d.hotzaot != null) set('h_hotz', d.hotzaot);
   const L = d.lechvod || []; if (L[0] && L[0] !== d.mevutach) set('h_l1', L[0]); set('h_l2', L.length > 2 ? L[1] : ''); set('h_l3', L.length > 2 ? L[2] : (L[1] || ''));
   $('hSub').textContent = 'עריכת חשבון קיים — תיק ' + d.tik;
@@ -1117,6 +1119,8 @@ $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help
     const key = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['decrypt']);
     const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(E.i) }, key, b64(E.c));
     window.LH = JSON.parse(new TextDecoder().decode(pt));
+    // Un seul bureau sur le papier à en-tête : le premier de la liste.
+    window.LH.he = window.LH.he.slice(0, 1); window.LH.en = window.LH.en.slice(0, 1);
     window.LH_TOKEN = hex(bits.slice(32));
     document.body.classList.remove('locked');
   }

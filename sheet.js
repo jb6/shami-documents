@@ -37,8 +37,9 @@
     const enL = (lab, txt, y) => { const w = t(lab, L, y, { ...g8, bold: true, color: C.navy, en: true }); t(txt, L + w + 6, y, { ...g8, en: true }); };
     LH().he.forEach(([c, a, tel], k) => { heL(c, a, 94 + 25 * k); t(tel, R, 105 + 25 * k, g8); });
     LH().en.forEach(([c, a, tel], k) => { enL(c, a, 94 + 25 * k); t(tel, L, 105 + 25 * k, { ...g8, en: true }); });
-    t(LH().email, W / 2, 143, { ...g8, en: true, align: 'center' });
-    hline(L, R, 149);
+    const yMail = 93 + 25 * Math.max(LH().he.length, LH().en.length, 1);
+    t(LH().email, W / 2, yMail, { ...g8, en: true, align: 'center' });
+    hline(L, R, yMail + 6);
 
     // ---- destinataire + date / dossier ----
     const A = (d.lechvod || []).filter(Boolean);
@@ -91,11 +92,13 @@
       const cw = 239.5, rc = R, lc = R - cw - 20;
       t('פרטי התיק', rc - 3, 338, { size: 10, bold: true, color: C.navy });
       t('פרטי הרכב והאירוע', lc - 3, 338, { size: 10, bold: true, color: C.navy });
-      const right = [['המבוטח', d.mevutach], ['הסוכן', d.sochen], ['מקום הבדיקה', d.makom], ['תאריך הבדיקה', d.taarichBdika], ['תאריך הזמנה', d.taarichHazmana]];
-      const left = [['מספר רישוי', d.rechev], ['תוצר ודגם', d.tozeret], ['שנת ייצור', d.shnatYitzur], ['תאריך מקרה', d.taarichMikre], ['סוג הנזק', d.sugNezek]];
+      const right = [['המבוטח', d.mevutach], ['הסוכן', d.sochen], ['מקום הבדיקה', d.makom], ['תאריך הבדיקה', d.taarichBdika], ['תאריך הזמנה', d.taarichHazmana || 'אין']];
+      const left = [['מספר רישוי', d.rechev], ['תוצר ודגם', d.tozeret], ['שנת ייצור', d.shnatYitzur], ['סוג הנזק', d.sugNezek]];
       for (let i = 0; i < 5; i++) {
         const y = 359 + i * 21;
-        for (const [x0, [k, v]] of [[rc, right[i]], [lc, left[i]]]) {
+        for (const [x0, pair] of [[rc, right[i]], [lc, left[i]]]) {
+          if (!pair) continue;
+          const [k, v] = pair;
           t(k, x0 - 3, y, { size: 9.5, color: C.gray }); t(v || '—', x0 - 87, y, { size: 11, bold: true });
           hline(x0, x0 - cw, y + 7);
         }
