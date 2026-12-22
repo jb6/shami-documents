@@ -1192,6 +1192,10 @@ $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help
     window.LH = JSON.parse(new TextDecoder().decode(pt));
     // Un seul bureau sur le papier à en-tête : le premier de la liste.
     window.LH.he = window.LH.he.slice(0, 1); window.LH.en = window.LH.en.slice(0, 1);
+  // Boîte postale et code postal : l'anglais reprend ceux de la ligne en hébreu
+  { const h = window.LH.he[0], e = window.LH.en[0]; const po = h && h[1].match(/ת["״]ד\s*(\d+)/), zip = h && h[1].match(/מיקוד\s*(\d+)/);
+    if (e && po) e[1] = e[1].replace(/(P\.?O\.?B\.?\s*)\d+/i, '$1' + po[1]);
+    if (e && zip) e[1] = e[1].replace(/(ZIP\s*)\d+/i, '$1' + zip[1]); }
     window.LH_TOKEN = hex(bits.slice(32));
     document.body.classList.remove('locked');
   }
