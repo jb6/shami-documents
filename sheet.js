@@ -1,9 +1,9 @@
 // PDF des documents : la page A4 est dessinée sur un canvas (le navigateur gère l'hébreu), puis mise dans un PDF
 (function (root) {
   const W = 595.28, H = 841.89, SCALE = 4; // points, ~288 dpi
-  const C = { navy: '#152A55', ink: '#14171F', gray: '#4A5263', rule: '#AEB7C6', link: '#1D4ED8' };
-  const FONT = 'Arimo, Arial, "Helvetica Neue", sans-serif';
-  const SERIF = '"Frank Ruhl Libre", FrankRuehl, "Times New Roman", serif'; // nom et métier du cabinet
+  const C = { navy: '#2C5AA0', ink: '#1B2230', gray: '#4F5968', rule: '#C3CDDB', tint: '#EEF3FA', link: '#2C5AA0' };
+  const FONT = '"Frank Ruhl Libre", FrankRuehl, "Times New Roman", serif'; // une seule police dans tout le document
+  const M = 10; // marge intérieure des lignes et des bandes
   const L = 50, R = 545;
 
   const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '' };
@@ -17,8 +17,8 @@
     // max : largeur disponible ; un texte trop long est légèrement réduit pour ne rien recouvrir
     const t = (s, x, y, o = {}) => {
       s = String(s == null ? '' : s);
-      let z = o.size || 11;
-      const font = () => { g.font = `${o.bold ? 'bold ' : o.serif ? '500 ' : ''}${z}px ${o.serif ? SERIF : FONT}`; };
+      let z = (o.size || 11) * (o.serif || o.size >= 16 ? 1 : 1.1); // cette police paraît plus petite à taille égale
+      const font = () => { g.font = `${o.bold ? 'bold ' : o.serif ? '500 ' : ''}${z}px ${FONT}`; };
       font();
       if (o.max) while (z > 6 && g.measureText(s).width > o.max) { z -= 0.25; font(); }
       g.fillStyle = o.color || C.ink;
@@ -28,12 +28,12 @@
     };
     // valeur sur une ligne, ou sur deux si elle est vraiment trop longue
     const val = (s, x, y, max) => {
-      s = String(s || '—'); g.font = `bold 9px ${FONT}`;
+      s = String(s || '—'); g.font = `bold 10px ${FONT}`;
       if (g.measureText(s).width <= max) return t(s, x, y, { size: 10.5, bold: true, max });
       const w = s.split(' '); let a = '';
       while (w.length > 1 && g.measureText((a + ' ' + w[0]).trim()).width <= max) a = (a + ' ' + w.shift()).trim();
       if (!a) return t(s, x, y, { size: 9, bold: true, max });
-      t(a, x, y - 5.6, { size: 9, bold: true, max }); t(w.join(' '), x, y + 3.6, { size: 9, bold: true, max });
+      t(a, x, y - 4.4, { size: 8.2, bold: true, max }); t(w.join(' '), x, y + 4.2, { size: 8.2, bold: true, max });
     };
     const rect = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
     const hline = (x1, x2, y, col, w) => rect(x1, y, x2 - x1, w || 0.6, col || C.rule);
@@ -59,7 +59,7 @@
     LH().en.slice(0, 2).forEach((o, i) => office(o, L, i, true));
     // adresse e-mail : présentée comme un lien (et cliquable dans le PDF)
     if (LH().email) {
-      g.font = `9px ${FONT}`; const lab = 'E-mail: ', a = g.measureText(lab).width, b = g.measureText(LH().email).width, x0 = W / 2 - (a + b) / 2;
+      g.font = `9.9px ${FONT}`; const lab = 'E-mail: ', a = g.measureText(lab).width, b = g.measureText(LH().email).width, x0 = W / 2 - (a + b) / 2;
       t(lab, x0, my, { ...gray(9), en: true }); t(LH().email, x0 + a, my, { size: 9, color: C.link, en: true });
       hline(x0 + a, x0 + a + b, my + 1.7, C.link, 0.5);
       c.mailBox = [x0 + a, my - 9.5, x0 + a + b, my + 3.5];
@@ -76,22 +76,22 @@
     // ---- destinataire + date / dossier ----
     const A = (d.lechvod || []).filter(Boolean);
     let y = 226;
-    hline(L, R, y, C.navy, 1);
-    t('לכבוד', R, y + 18, gray(9));
-    t(A[0] || '', R, y + 35, { size: 13.5, bold: true, max: 236 });
-    t(A.slice(1).join(', '), R, y + 51, { size: 10.5, max: 236 });
-    vline(R - 248, y + 8, y + 58);
+    rect(L, y, R - L, 66, C.tint);
+    t('לכבוד', R - M, y + 19, gray(9));
+    t(A[0] || '', R - M, y + 36, { size: 13.5, bold: true, max: 226 });
+    t(A.slice(1).join(', '), R - M, y + 53, { size: 10.5, max: 226 });
+    vline(R - 254, y + 10, y + 56);
     [['תאריך', d.date], ['מס\' תיק', d.tik], ['ע.מ.', d.osek || LH().osek]].forEach(([k, v], i) => {
-      t(k, R - 262, y + 18 + i * 17, gray(9.5)); t(v, R - 344, y + 18 + i * 17, { size: 11, bold: true, max: 150 }); // mêmes colonnes que « פרטי הרכב »
+      t(k, R - 262 - M, y + 19 + i * 17, gray(9.5)); t(v, R - 344 - M, y + 19 + i * 17, { size: 11, bold: true, max: 138 }); // mêmes colonnes que « פרטי הרכב »
     });
-    y += 66; hline(L, R, y);
+    y += 66;
 
     // ---- détails ----
     if (kab) {
       y += 24;
       const w = (R - L) / 3;
       [['תיק', d.tik], ['רכב', d.rechev], ['תוצר ודגם', d.tozeret]].forEach(([k, v], i) => {
-        const x = R - i * w - (i ? 14 : 0);
+        const x = R - i * w - (i ? 14 : M);
         t(k, x, y, gray(9)); t(v || '—', x, y + 16, { size: 11.5, bold: true, max: w - 24 });
         if (i) vline(R - i * w, y - 9, y + 19);
       });
@@ -99,15 +99,15 @@
     } else {
       const x2 = R - 262;
       y += 24;
-      t('פרטי התיק', R, y, { size: 10.5, bold: true, color: C.navy });
-      t('פרטי הרכב', x2, y, { size: 10.5, bold: true, color: C.navy });
+      t('פרטי התיק', R - M, y, { size: 11.5, bold: true, color: C.navy });
+      t('פרטי הרכב', x2 - M, y, { size: 11.5, bold: true, color: C.navy });
       const right = [['המבוטח', d.mevutach], ['הסוכן', d.sochen], ['מקום הבדיקה', d.makom], ['תאריך הבדיקה', d.taarichBdika]];
       const left = [['מספר רישוי', d.rechev], ['תוצר ודגם', d.tozeret], ['שנת ייצור', d.shnatYitzur], ['סוג הנזק', d.sugNezek]];
-      y += 7;
+      y += 7; hline(R - 238, R, y, C.navy, 0.9); hline(x2 - 233, x2, y, C.navy, 0.9);
       right.forEach((r, i) => {
         for (const [x, pair, w] of [[R, r, 238], [x2, left[i], 233]]) {
           if (!pair) continue;
-          t(pair[0], x, y + 14, gray(9.5)); val(pair[1], x - 82, y + 14, w - 82);
+          t(pair[0], x - M, y + 14, gray(9.5)); val(pair[1], x - 82 - M, y + 14, w - 84 - M);
           hline(x - w, x, y + 20.5);
         }
         y += 20.5;
@@ -119,23 +119,23 @@
     const XN = L + 108;
     const rows = kab ? [['סה"כ חייב במע"מ', d.net], ['מע"מ ' + d.vatRate + '%', d.vat]]
       : [['שכר טרחה', d.schar], ['צילומים', d.tzilumim], ['הוצאות משרד', d.hotzaot], ['סה"כ ללא מע"מ', d.net, true], ['מע"מ ' + d.vatRate + '%', d.vat]];
-    t('פירוט', R, y, { ...gray(9.5), bold: true }); t('סכום (₪)', XN, y, { ...gray(9.5), bold: true });
-    y += 7; hline(L, R, y, C.navy, 1);
+    t('פירוט', R - M, y, { size: 11.5, bold: true, color: C.navy }); t('סכום (₪)', XN, y, { size: 11.5, bold: true, color: C.navy });
+    y += 7; hline(L, R, y, C.navy, 0.9);
     rows.forEach(([k, v, b]) => {
-      t(k, R, y + 15.5, { size: 11, bold: b }); t(money(v), XN, y + 15.5, { size: 11, bold: b, en: true, align: 'right' });
+      t(k, R - M, y + 15.5, { size: 11, bold: b }); t(money(v), XN, y + 15.5, { size: 11, bold: b, en: true, align: 'right' });
       y += 22; hline(L, R, y);
     });
     rect(L, y + 6, R - L, 32, C.navy);
-    t(kab ? 'סה"כ' : 'סה"כ לתשלום', R - 12, y + 27, { size: 14, bold: true, color: '#fff' });
+    t(kab ? 'סה"כ' : 'סה"כ לתשלום', R - M, y + 27, { size: 14, bold: true, color: '#fff' });
     t(money(d.total) + ' ₪', XN, y + 27.5, { size: 16, bold: true, color: '#fff', max: 98 }); // RTL : le ₪ se place à gauche du montant
     y += 38;
     if (kab) {
-      t('אופן התשלום', R, y + 27, gray(9));
-      t(d.payLine || '', R, y + 44, { size: 12, bold: true, max: R - L });
+      t('אופן התשלום', R - M, y + 27, gray(9));
+      t(d.payLine || '', R - M, y + 44, { size: 12, bold: true, max: R - L - 2 * M });
       y += 55; hline(L, R, y);
     } else {
       y += 17;
-      t('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', R, y, gray(9.5));
+      t('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', R - M, y, gray(9.5));
     }
 
     // ---- signature ----
@@ -178,7 +178,7 @@
     return new Blob(parts, { type: 'application/pdf' });
   }
 
-  const fonts = async () => { try { await Promise.all(['11px Arimo', 'bold 11px Arimo', '500 14px "Frank Ruhl Libre"', 'bold 14px "Frank Ruhl Libre"'].map((f) => document.fonts.load(f, 'אבג Abc 123'))); } catch (e) {} };
+  const fonts = async () => { try { await Promise.all(['', '500 ', 'bold '].map((w) => w + '14px "Frank Ruhl Libre"').map((f) => document.fonts.load(f, 'אבג Abc 123'))); } catch (e) {} };
   async function makePdf(kind, d, logoImg) {
     await fonts();
     return canvasToPdf(drawPage(kind, d, logoImg), root.DocMake.pack({ ...d, kind }), kind === 'kabala' ? 'קבלה ' + d.tik : 'חשבון שכט ' + d.tik);
