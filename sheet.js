@@ -141,8 +141,8 @@
     // ---- signature ----
     const sy = Math.max(y + 78, kab ? 652 : 0);
     t('בכבוד רב,', L + 170, sy - 34, { size: 10.5 });
-    t(LH().heName, L + 148, sy - 14, { serif: true, size: 14, bold: true, color: C.navy });
-    t(LH().heSub, L + 148, sy, { ...gray(11), serif: true });
+    t(LH().heName, L + 112, sy + 2, { serif: true, size: 14, bold: true, color: C.navy });
+    t(LH().heSub, L + 112, sy + 16.5, { ...gray(11), serif: true, bold: true });
 
     // ---- pied de page ----
     hline(L, R, 784, C.navy, 1);

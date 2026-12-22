@@ -94,9 +94,9 @@
     return table([W - N, N], tr, { pad: 0, vpad: 3.6 }) + spacer(6) + table([W - N, N], bar, { pad: 0, vpad: 7 });
   }
   function signature(gap) {
-    const s = P('בכבוד רב,', { size: 10.5, after: 4 });
-    const n = P(LH().heName, { font: SERIF, size: 13.5, bold: true, color: C.navy }) + P(LH().heSub, { font: SERIF, size: 10.5, color: C.gray });
-    return spacer(gap) + table([W - 170, 22, 148], [[{ c: P('') }, { c: s, span: 2 }], [{ c: P('') }, { c: P('') }, { c: n }]], { pad: 0, vpad: 0 }) + spacer(1);
+    const s = P('בכבוד רב,', { size: 10.5, after: 18 });
+    const n = P(LH().heName, { font: SERIF, size: 13.5, bold: true, color: C.navy }) + P(LH().heSub, { font: SERIF, size: 10.5, bold: true, color: C.gray });
+    return spacer(gap) + table([W - 170, 58, 112], [[{ c: P('') }, { c: s, span: 2 }], [{ c: P('') }, { c: P('') }, { c: n }]], { pad: 0, vpad: 0 }) + spacer(1);
   }
   function bodyHeshbon(d) {
     const row = (k, v) => [{ c: P(k, { size: 9.5, color: C.gray, ind: 10 }), bottom: C.rule }, { c: P(v || '—', { size: 10.5, bold: true, ind: 10 }), bottom: C.rule }];
