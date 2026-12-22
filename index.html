@@ -505,7 +505,7 @@ body.short .ctab{display:none}
   <footer class="foot2">
     <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>הקבצים נשארים במכשיר</span>
     <span dir="ltr">© 2026 Joyce Bessis</span>
-    <span class="ver">גרסה <bdi id="appVer" class="verTxt">1.2 · 22.12.2026</bdi></span>
+    <span class="ver">גרסה <bdi id="appVer" class="verTxt">1.2 · 23.12.2026</bdi></span>
   </footer>
 </section>
 
@@ -735,8 +735,8 @@ body.short .ctab{display:none}
 <script src="vendor/jszip.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="docread.js?v=5"></script>
-<script src="docmake.js?v=8"></script>
-<script src="sheet.js?v=8"></script>
+<script src="docmake.js?v=9"></script>
+<script src="sheet.js?v=9"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -1190,6 +1190,8 @@ $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help
     const key = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['decrypt']);
     const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(E.i) }, key, b64(E.c));
     window.LH = JSON.parse(new TextDecoder().decode(pt));
+    // v2 : lignes déjà mises en forme, un ou plusieurs bureaux. Sinon, ancien format : un seul bureau, à remettre en forme.
+    if (window.LH.v !== 2) {
     // Un seul bureau sur le papier à en-tête : le premier de la liste.
     window.LH.he = window.LH.he.slice(0, 1); window.LH.en = window.LH.en.slice(0, 1);
   // Boîte postale et code postal : l'anglais reprend ceux de la ligne en hébreu
@@ -1200,6 +1202,7 @@ $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help
   { const h = window.LH.he[0], e = window.LH.en[0]; const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1).toLowerCase();
     if (h) window.LH.he[0] = ['', h[1].replace(/מיקוד\s*(\d+)/, h[0] + ' $1'), h[2].replace(/טל['׳]?\s*:?\s*/, "טל': ").replace(/פקס['׳]?\s*:?\s*/, 'פקס: ').replace(/\s*·\s*/, '  |  ')];
     if (e) window.LH.en[0] = ['', e[1].replace(/P\.?O\.?B\.?\s*/i, 'P.O.B. ').replace(/ZIP\s*(\d+)/i, cap(e[0]) + ' $1'), e[2].replace(/Tel\s*:?\s*/i, 'Tel: ').replace(/Fax\s*:?\s*/i, 'Fax: ').replace(/\s*·\s*/, '  |  ')]; }
+    }
     window.LH_TOKEN = hex(bits.slice(32));
     document.body.classList.remove('locked');
   }

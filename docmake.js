@@ -51,15 +51,16 @@
   // ---- en-tête ----
   function headerXml() {
     const g = { size: 9, color: C.gray }, l = { ...g, ltr: true };
-    const he = LH().he[0] || ['', '', ''], en = LH().en[0] || ['', '', ''];
+    const offices = (list, st) => list.slice(0, 2).map((o, i) => P([o[0], o[1]].filter(Boolean).join(' · '), { ...st, before: i ? 4 : 0 }) + P(o[2], { ...st, before: list.length > 1 ? 1 : 3 })).join('') || P('');
+    const two = LH().he.length > 1, va = two ? 'center' : 'bottom';
     const names = table([W / 2, W / 2], [[
       { c: P(LH().heName, { size: 27, bold: true, color: C.navy }) + P(LH().heSub, { size: 11.5, color: C.gray }), vAlign: 'bottom' },
       { c: P(LH().enName, { size: 20, bold: true, color: C.navy, ltr: true }) + P(LH().enSub, { size: 10.5, color: C.gray, ltr: true }), vAlign: 'bottom' }]], { pad: 0, vpad: 2 });
-    const addr = table([184, 131, W - 315], [[
-      { c: P([he[0], he[1]].filter(Boolean).join(' · '), g) + P(he[2], { ...g, before: 3 }), vAlign: 'bottom' },
-      { c: para([run('E-mail: ', l), `<w:hyperlink r:id="rIdMail">${run(LH().email, { ...l, color: C.link, u: true })}</w:hyperlink>`], { ltr: true, align: 'center' }), vAlign: 'bottom' },
-      { c: P([en[0], en[1]].filter(Boolean).join(' · '), l) + P(en[2], { ...l, before: 3 }), vAlign: 'bottom' }]], { pad: 0, vpad: 5 });
-    return wrap('hdr', rule(10, C.navy, 32, 'top') + names + rule(7, C.navy, 12) + addr + spacer(2));
+    const addr = table(two ? [187, 125, 187] : [184, 131, W - 315], [[
+      { c: offices(LH().he, g), vAlign: va },
+      { c: para([run('E-mail: ', l), `<w:hyperlink r:id="rIdMail">${run(LH().email, { ...l, color: C.link, u: true })}</w:hyperlink>`], { ltr: true, align: 'center' }), vAlign: va },
+      { c: offices(LH().en, l), vAlign: va }]], { pad: 0, vpad: 5 });
+    return wrap('hdr', rule(10, C.navy, 32, 'top') + names + rule(7, C.navy, 12) + addr + spacer(two ? 10 : 2));
   }
   function footerXml() {
     const g = { size: 8, color: C.gray };
@@ -72,10 +73,10 @@
 
   // ---- corps ----
   function titleBlock(text, no, badge) {
-    const h = P(text, { size: 25, bold: true, color: C.navy }) + P('מס\' ' + (no || ''), { size: 13, bold: true, before: 1 });
+    const h = P(text, { size: 23, bold: true, color: C.navy, align: 'center' }) + P('מס\' ' + (no || ''), { size: 13, bold: true, before: 1, align: 'center' });
     const box = `<w:pBdr>${['top', 'left', 'bottom', 'right'].map((q) => `<w:${q} w:val="single" w:sz="8" w:space="3" w:color="${C.navy}"/>`).join('')}</w:pBdr>`;
     const stamp = badge ? P(badge, { size: 11, bold: true, color: C.navy, align: 'center' }).replace('<w:pPr>', '<w:pPr>' + box).replace('<w:jc ', '<w:ind w:left="100" w:right="100"/><w:jc ') : P('');
-    return table([W - 60, 60], [[{ c: h }, { c: stamp }]], { pad: 0, vpad: 0 }) + rule(14, C.navy, 8);
+    return table([60, W - 120, 60], [[{ c: P('') }, { c: h }, { c: stamp }]], { pad: 0, vpad: 0 }) + rule(14, C.navy, 8);
   }
   function infoBlock(d) {
     const L = (d.lechvod || []).filter(Boolean);

@@ -48,20 +48,25 @@
     t(LH().enName, L, 57, { size: 20, bold: true, color: C.navy, en: true });
     t(LH().enSub, L, 75, { ...gray(10.5), en: true });
     hline(L, R, 88, C.navy, 1.4);
-    const he = LH().he[0], en = LH().en[0];
-    if (he) { t([he[0], he[1]].filter(Boolean).join(' · '), R, 104, { ...gray(9), max: 240 }); t(he[2], R, 117.5, { ...gray(9), max: 180 }); }
-    if (en) { t([en[0], en[1]].filter(Boolean).join(' · '), L, 104, { ...gray(9), en: true, max: 240 }); t(en[2], L, 117.5, { ...gray(9), en: true, max: 180 }); }
+    // un bloc de deux lignes par bureau (adresse, puis téléphones), l'hébreu à droite et l'anglais à gauche
+    const two = LH().he.length > 1, y0 = two ? 102.5 : 104, dy = two ? 11 : 13.5, gap = 24.5, my = two ? 120 : 117.5;
+    const office = (o, x, i, en) => {
+      t([o[0], o[1]].filter(Boolean).join(' · '), x, y0 + i * gap, { ...gray(9), en, max: two ? 185 : 240 });
+      t(o[2], x, y0 + dy + i * gap, { ...gray(9), en, max: 180 });
+    };
+    LH().he.slice(0, 2).forEach((o, i) => office(o, R, i, false));
+    LH().en.slice(0, 2).forEach((o, i) => office(o, L, i, true));
     // adresse e-mail : présentée comme un lien (et cliquable dans le PDF)
     if (LH().email) {
       g.font = `9px ${FONT}`; const lab = 'E-mail: ', a = g.measureText(lab).width, b = g.measureText(LH().email).width, x0 = W / 2 - (a + b) / 2;
-      t(lab, x0, 117.5, { ...gray(9), en: true }); t(LH().email, x0 + a, 117.5, { size: 9, color: C.link, en: true });
-      hline(x0 + a, x0 + a + b, 119.2, C.link, 0.5);
-      c.mailBox = [x0 + a, 108, x0 + a + b, 121];
+      t(lab, x0, my, { ...gray(9), en: true }); t(LH().email, x0 + a, my, { size: 9, color: C.link, en: true });
+      hline(x0 + a, x0 + a + b, my + 1.7, C.link, 0.5);
+      c.mailBox = [x0 + a, my - 9.5, x0 + a + b, my + 3.5];
     }
 
     // ---- titre ----
-    t(kab ? 'קבלה זמנית' : 'חשבון שכר טרחה', R, 172, { size: 25, bold: true, color: C.navy });
-    t('מס\' ' + ((kab ? d.kabalaNo : d.tik) || ''), R, 192, { size: 13, bold: true });
+    t(kab ? 'קבלה זמנית' : 'חשבון שכר טרחה', W / 2, 176, { size: 23, bold: true, color: C.navy, align: 'center' });
+    t('מס\' ' + ((kab ? d.kabalaNo : d.tik) || ''), W / 2, 195, { size: 13, bold: true, align: 'center' });
     if (kab) {
       g.strokeStyle = C.navy; g.lineWidth = 1; g.strokeRect(L + 0.5, 154, 54, 21);
       t('מקור', L + 27.5, 168.5, { size: 11, bold: true, color: C.navy, align: 'center' });
