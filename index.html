@@ -735,8 +735,8 @@ body.short .ctab{display:none}
 <script src="vendor/jszip.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="docread.js?v=5"></script>
-<script src="docmake.js?v=5"></script>
-<script src="sheet.js?v=5"></script>
+<script src="docmake.js?v=7"></script>
+<script src="sheet.js?v=7"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -1196,6 +1196,10 @@ $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help
   { const h = window.LH.he[0], e = window.LH.en[0]; const po = h && h[1].match(/ת["״]ד\s*(\d+)/), zip = h && h[1].match(/מיקוד\s*(\d+)/);
     if (e && po) e[1] = e[1].replace(/(P\.?O\.?B\.?\s*)\d+/i, '$1' + po[1]);
     if (e && zip) e[1] = e[1].replace(/(ZIP\s*)\d+/i, '$1' + zip[1]); }
+  // Présentation : rue, boîte postale, ville + code postal ; « Tel: 04-… | Fax: 04-… »
+  { const h = window.LH.he[0], e = window.LH.en[0]; const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1).toLowerCase();
+    if (h) window.LH.he[0] = ['', h[1].replace(/מיקוד\s*(\d+)/, h[0] + ' $1'), h[2].replace(/טל['׳]?\s*:?\s*/, "טל': ").replace(/פקס['׳]?\s*:?\s*/, 'פקס: ').replace(/\s*·\s*/, '  |  ')];
+    if (e) window.LH.en[0] = ['', e[1].replace(/P\.?O\.?B\.?\s*/i, 'P.O.B. ').replace(/ZIP\s*(\d+)/i, cap(e[0]) + ' $1'), e[2].replace(/Tel\s*:?\s*/i, 'Tel: ').replace(/Fax\s*:?\s*/i, 'Fax: ').replace(/\s*·\s*/, '  |  ')]; }
     window.LH_TOKEN = hex(bits.slice(32));
     document.body.classList.remove('locked');
   }

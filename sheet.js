@@ -1,7 +1,7 @@
 // PDF des documents : la page A4 est dessinée sur un canvas (le navigateur gère l'hébreu), puis mise dans un PDF
 (function (root) {
   const W = 595.28, H = 841.89, SCALE = 4; // points, ~288 dpi
-  const C = { navy: '#152A55', ink: '#14171F', gray: '#4A5263', rule: '#AEB7C6' };
+  const C = { navy: '#152A55', ink: '#14171F', gray: '#4A5263', rule: '#AEB7C6', link: '#1D4ED8' };
   const FONT = 'Arimo, Arial, "Helvetica Neue", sans-serif';
   const L = 50, R = 545;
 
@@ -49,9 +49,15 @@
     t(LH().enSub, L, 75, { ...gray(10.5), en: true });
     hline(L, R, 88, C.navy, 1.4);
     const he = LH().he[0], en = LH().en[0];
-    if (he) { t(he[0] + ' · ' + he[1], R, 103, { ...gray(8.5), max: 240 }); t(he[2], R, 115, { ...gray(8.5), max: 180 }); }
-    if (en) { t(en[0] + ' · ' + en[1], L, 103, { ...gray(8.5), en: true, max: 240 }); t(en[2], L, 115, { ...gray(8.5), en: true, max: 180 }); }
-    t(LH().email, W / 2, 115, { ...gray(8.5), en: true, align: 'center' });
+    if (he) { t([he[0], he[1]].filter(Boolean).join(' · '), R, 104, { ...gray(9), max: 240 }); t(he[2], R, 117.5, { ...gray(9), max: 180 }); }
+    if (en) { t([en[0], en[1]].filter(Boolean).join(' · '), L, 104, { ...gray(9), en: true, max: 240 }); t(en[2], L, 117.5, { ...gray(9), en: true, max: 180 }); }
+    // adresse e-mail : présentée comme un lien (et cliquable dans le PDF)
+    if (LH().email) {
+      g.font = `9px ${FONT}`; const lab = 'E-mail: ', a = g.measureText(lab).width, b = g.measureText(LH().email).width, x0 = W / 2 - (a + b) / 2;
+      t(lab, x0, 117.5, { ...gray(9), en: true }); t(LH().email, x0 + a, 117.5, { size: 9, color: C.link, en: true });
+      hline(x0 + a, x0 + a + b, 119.2, C.link, 0.5);
+      c.mailBox = [x0 + a, 108, x0 + a + b, 121];
+    }
 
     // ---- titre ----
     t(kab ? 'קבלה זמנית' : 'חשבון שכר טרחה', R, 172, { size: 25, bold: true, color: C.navy });
@@ -138,7 +144,7 @@
     if (logoImg) g.drawImage(logoImg, L, 791, 32, 32);
     t('THE ISRAEL LOSS ADJUSTERS ASSOCIATION M.L.A.A', L + 41, 804, { size: 7.8, bold: true, color: C.navy, en: true });
     t('Member of Motor Cars & Fire section', L + 41, 815, { ...gray(7.8), en: true });
-    t('אגוד שמאי בטוח בישראל', R, 804, { size: 7.8, bold: true, color: C.navy });
+    t('אגוד שמאי ביטוח בישראל', R, 804, { size: 7.8, bold: true, color: C.navy });
     t('חבר בענפים כלי רכב, אש, אלמנטרי', R, 815, gray(7.8));
     return c;
   }
@@ -155,7 +161,7 @@
     const content = `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
     obj(1, () => push('<< /Type /Catalog /Pages 2 0 R >>'));
     obj(2, () => push('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
-    obj(3, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+    obj(3, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R${canvas.mailBox ? ` /Annots [<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [${canvas.mailBox[0].toFixed(1)} ${(H - canvas.mailBox[3]).toFixed(1)} ${canvas.mailBox[2].toFixed(1)} ${(H - canvas.mailBox[1]).toFixed(1)}] /A << /S /URI /URI (mailto:${String(LH().email).replace(/[()\\]/g, '')}) >> >>]` : ''} >>`));
     obj(4, () => { push(`<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`); push(img); push('\nendstream'); });
     obj(5, () => push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
     const u16 = (str) => '<FEFF' + Array.from(String(str || '')).map((c) => { const n = c.codePointAt(0); return n > 0xffff ? '003F' : n.toString(16).padStart(4, '0').toUpperCase(); }).join('') + '>';
