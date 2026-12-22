@@ -52,7 +52,7 @@
   // ---- en-tête ----
   function headerXml() {
     const g = { size: 9, color: C.gray }, l = { ...g, ltr: true };
-    const offices = (list, st) => list.slice(0, 2).map((o, i) => P([o[0], o[1]].filter(Boolean).join(' · '), { ...st, before: i ? 4 : 0 }) + P(o[2], { ...st, before: list.length > 1 ? 1 : 3 })).join('') || P('');
+    const offices = (list, st) => list.slice(0, 2).map((o, i) => P([o[0], o[1]].filter(Boolean).join(' · '), { ...st, before: i ? 12 : 0 }) + P(o[2], { ...st, before: list.length > 1 ? 1 : 3 })).join('') || P('');
     const two = LH().he.length > 1, va = two ? 'center' : 'bottom';
     const names = table([W / 2, W / 2], [[
       { c: P(LH().heName, { font: SERIF, size: 29, bold: true, color: C.navy }) + P(LH().heSub, { font: SERIF, size: 13, color: C.gray }), vAlign: 'bottom' },
@@ -96,7 +96,7 @@
   function signature(gap) {
     const s = P('בכבוד רב,', { size: 10.5, after: 4 });
     const n = P(LH().heName, { font: SERIF, size: 13.5, bold: true, color: C.navy }) + P(LH().heSub, { font: SERIF, size: 10.5, color: C.gray });
-    return spacer(gap) + table([W - 170, 170], [[{ c: P('') }, { c: s + n }]], { pad: 0, vpad: 0 }) + spacer(1);
+    return spacer(gap) + table([W - 170, 22, 148], [[{ c: P('') }, { c: s, span: 2 }], [{ c: P('') }, { c: P('') }, { c: n }]], { pad: 0, vpad: 0 }) + spacer(1);
   }
   function bodyHeshbon(d) {
     const row = (k, v) => [{ c: P(k, { size: 9.5, color: C.gray }), bottom: C.rule }, { c: P(v || '—', { size: 10.5, bold: true }), bottom: C.rule }];

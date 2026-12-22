@@ -50,7 +50,7 @@
     t(LH().enSub, L, 75, { ...gray(12), serif: true, en: true });
     hline(L, R, 88, C.navy, 1.4);
     // un bloc de deux lignes par bureau (adresse, puis téléphones), l'hébreu à droite et l'anglais à gauche
-    const two = LH().he.length > 1, y0 = two ? 102.5 : 104, dy = two ? 11 : 13.5, gap = 24.5, my = two ? 120 : 117.5;
+    const two = LH().he.length > 1, y0 = two ? 102.5 : 104, dy = two ? 11 : 13.5, gap = 33, my = two ? 124.5 : 117.5;
     const office = (o, x, i, en) => {
       t([o[0], o[1]].filter(Boolean).join(' · '), x, y0 + i * gap, { ...gray(9), en, max: two ? 185 : 240 });
       t(o[2], x, y0 + dy + i * gap, { ...gray(9), en, max: 180 });
@@ -66,16 +66,16 @@
     }
 
     // ---- titre ----
-    t(kab ? 'קבלה זמנית' : 'חשבון שכ"ט', W / 2, 176, { size: 22, bold: true, color: C.navy, align: 'center' });
-    t('מס\' ' + ((kab ? d.kabalaNo : d.tik) || ''), W / 2, 195, { size: 13, bold: true, align: 'center' });
+    t(kab ? 'קבלה זמנית' : 'חשבון שכ"ט', W / 2, 188, { size: 22, bold: true, color: C.navy, align: 'center' });
+    t('מס\' ' + ((kab ? d.kabalaNo : d.tik) || ''), W / 2, 207, { size: 13, bold: true, align: 'center' });
     if (kab) {
-      g.strokeStyle = C.navy; g.lineWidth = 1; g.strokeRect(L + 0.5, 154, 54, 21);
-      t('מקור', L + 27.5, 168.5, { size: 11, bold: true, color: C.navy, align: 'center' });
+      g.strokeStyle = C.navy; g.lineWidth = 1; g.strokeRect(L + 0.5, 170, 54, 21);
+      t('מקור', L + 27.5, 184.5, { size: 11, bold: true, color: C.navy, align: 'center' });
     }
 
     // ---- destinataire + date / dossier ----
     const A = (d.lechvod || []).filter(Boolean);
-    let y = 214;
+    let y = 226;
     hline(L, R, y, C.navy, 1);
     t('לכבוד', R, y + 18, gray(9));
     t(A[0] || '', R, y + 35, { size: 13.5, bold: true, max: 275 });
@@ -139,10 +139,10 @@
     }
 
     // ---- signature ----
-    const sy = Math.max(y + 78, kab ? 640 : 0);
+    const sy = Math.max(y + 78, kab ? 652 : 0);
     t('בכבוד רב,', L + 170, sy - 34, { size: 10.5 });
-    t(LH().heName, L + 170, sy - 14, { serif: true, size: 14, bold: true, color: C.navy });
-    t(LH().heSub, L + 170, sy, { ...gray(11), serif: true });
+    t(LH().heName, L + 148, sy - 14, { serif: true, size: 14, bold: true, color: C.navy });
+    t(LH().heSub, L + 148, sy, { ...gray(11), serif: true });
 
     // ---- pied de page ----
     hline(L, R, 784, C.navy, 1);
