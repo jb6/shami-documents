@@ -8,7 +8,7 @@
 <title>חשבון וקבלה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Arimo:wght@400;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sobre, précis, silencieux — un outil de cabinet.
    IDEA: le document lui-même est la vedette : on le voit se remplir en direct, comme une feuille qui sort de l'imprimante.
@@ -735,8 +735,8 @@ body.short .ctab{display:none}
 <script src="vendor/jszip.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="docread.js?v=5"></script>
-<script src="docmake.js?v=11"></script>
-<script src="sheet.js?v=11"></script>
+<script src="docmake.js?v=12"></script>
+<script src="sheet.js?v=12"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -910,6 +910,7 @@ function refresh() {
   pending = setTimeout(async () => {
     if (view === 'start') return;
     try { await loadLogo(); } catch (e) {}
+    await Sheet.fonts();
     const kind = view === 'k' ? 'kabala' : 'heshbon';
     const d = kind === 'kabala' ? (current ? kData() : null) : hData();
     if (!d) return;
@@ -921,7 +922,7 @@ function refresh() {
 }
 document.addEventListener('input', (e) => { if (e.target.matches('input,select')) { e.target.classList.remove('bad'); if ($('dockMsg').classList.contains('err')) dockMsg(''); refresh(); } });
 async function drawHero() {
-  try { await loadLogo(); await document.fonts.ready; } catch (e) {}
+  try { await loadLogo(); await Sheet.fonts(); } catch (e) {}
   const s = { tik: '627835', date: '28/11/2026', lechvod: ['קרן קיימת לישראל', 'ד.נ. שמשון 1', 'אשתאול'], rechev: '732-08-704', mevutach: 'קרן קיימת לישראל', tozeret: 'טויוטה היילקס', shnatYitzur: '2026', sochen: '—', makom: 'מוסך פרטוש, עכו', taarichBdika: '29/10/2026', taarichMikre: '13/10/2026', sugNezek: 'נזקים תאונתיים', taarichHazmana: '29/10/2026', schar: 1000, tzilumim: 10, hotzaot: 150, net: 1160, vat: 209, total: 1369, vatRate: 18, kabalaNo: '11878', payLine: '1,369 ₪ בשיק מס\' 0048213 בנק לאומי סניף 912' };
   Sheet.drawPage('heshbon', s, logoImg, 1, $('heroA')); Sheet.drawPage('kabala', s, logoImg, 1, $('heroB'));
 }

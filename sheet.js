@@ -3,6 +3,7 @@
   const W = 595.28, H = 841.89, SCALE = 4; // points, ~288 dpi
   const C = { navy: '#152A55', ink: '#14171F', gray: '#4A5263', rule: '#AEB7C6', link: '#1D4ED8' };
   const FONT = 'Arimo, Arial, "Helvetica Neue", sans-serif';
+  const SERIF = '"Frank Ruhl Libre", FrankRuehl, "Times New Roman", serif'; // nom et métier du cabinet
   const L = 50, R = 545;
 
   const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '' };
@@ -17,7 +18,7 @@
     const t = (s, x, y, o = {}) => {
       s = String(s == null ? '' : s);
       let z = o.size || 11;
-      const font = () => { g.font = `${o.bold ? 'bold ' : ''}${z}px ${FONT}`; };
+      const font = () => { g.font = `${o.bold ? 'bold ' : o.serif ? '500 ' : ''}${z}px ${o.serif ? SERIF : FONT}`; };
       font();
       if (o.max) while (z > 6 && g.measureText(s).width > o.max) { z -= 0.25; font(); }
       g.fillStyle = o.color || C.ink;
@@ -43,10 +44,10 @@
 
     // ---- en-tête ----
     rect(0, 0, W, 7, C.navy);
-    t(LH().heName, R, 58, { size: 27, bold: true, color: C.navy });
-    t(LH().heSub, R, 75, gray(11.5));
-    t(LH().enName, L, 57, { size: 20, bold: true, color: C.navy, en: true });
-    t(LH().enSub, L, 75, { ...gray(10.5), en: true });
+    t(LH().heName, R, 58, { serif: true, size: 31, bold: true, color: C.navy });
+    t(LH().heSub, R, 75.5, { ...gray(14), serif: true });
+    t(LH().enName, L, 57, { serif: true, size: 22, bold: true, color: C.navy, en: true });
+    t(LH().enSub, L, 75, { ...gray(12), serif: true, en: true });
     hline(L, R, 88, C.navy, 1.4);
     // un bloc de deux lignes par bureau (adresse, puis téléphones), l'hébreu à droite et l'anglais à gauche
     const two = LH().he.length > 1, y0 = two ? 102.5 : 104, dy = two ? 11 : 13.5, gap = 24.5, my = two ? 120 : 117.5;
@@ -140,8 +141,8 @@
     // ---- signature ----
     const sy = Math.max(y + 78, kab ? 640 : 0);
     t('בכבוד רב,', L + 170, sy - 34, { size: 10.5 });
-    t(LH().heName, L + 170, sy - 14, { size: 12.5, bold: true, color: C.navy });
-    t(LH().heSub, L + 170, sy, gray(9.5));
+    t(LH().heName, L + 170, sy - 14, { serif: true, size: 14, bold: true, color: C.navy });
+    t(LH().heSub, L + 170, sy, { ...gray(11), serif: true });
 
     // ---- pied de page ----
     hline(L, R, 784, C.navy, 1);
@@ -177,9 +178,10 @@
     return new Blob(parts, { type: 'application/pdf' });
   }
 
+  const fonts = async () => { try { await Promise.all(['11px Arimo', 'bold 11px Arimo', '500 14px "Frank Ruhl Libre"', 'bold 14px "Frank Ruhl Libre"'].map((f) => document.fonts.load(f, 'אבג Abc 123'))); } catch (e) {} };
   async function makePdf(kind, d, logoImg) {
-    try { await Promise.all(['11px Arimo', 'bold 11px Arimo'].map((f) => document.fonts.load(f, 'אבג Abc 123'))); } catch (e) {}
+    await fonts();
     return canvasToPdf(drawPage(kind, d, logoImg), root.DocMake.pack({ ...d, kind }), kind === 'kabala' ? 'קבלה ' + d.tik : 'חשבון שכט ' + d.tik);
   }
-  root.Sheet = { makePdf, drawPage };
+  root.Sheet = { makePdf, drawPage, fonts };
 })(this);

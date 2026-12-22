@@ -4,11 +4,12 @@
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '', creator: '' };
   const money = (n) => (n == null || n === '' ? '' : Number(n).toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2, useGrouping: true }));
+  const SERIF = 'Times New Roman'; // nom du cabinet : présente sur tous les ordinateurs, avec l'hébreu
   const tw = (pt) => Math.round(pt * 20); // points -> twips
 
   function run(text, o = {}) {
     const sz = Math.round((o.size || 11) * 2);
-    return '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' +
+    return `<w:r><w:rPr><w:rFonts w:ascii="${o.font || 'Arial'}" w:hAnsi="${o.font || 'Arial'}" w:cs="${o.font || 'Arial'}"/>` +
       (o.bold ? '<w:b/><w:bCs/>' : '') + `<w:color w:val="${o.color || C.ink}"/>` +
       `<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>` + (o.u ? '<w:u w:val="single"/>' : '') + (o.ltr ? '' : '<w:rtl/>') +
       `</w:rPr><w:t xml:space="preserve">${esc(text)}</w:t></w:r>`;
@@ -54,8 +55,8 @@
     const offices = (list, st) => list.slice(0, 2).map((o, i) => P([o[0], o[1]].filter(Boolean).join(' · '), { ...st, before: i ? 4 : 0 }) + P(o[2], { ...st, before: list.length > 1 ? 1 : 3 })).join('') || P('');
     const two = LH().he.length > 1, va = two ? 'center' : 'bottom';
     const names = table([W / 2, W / 2], [[
-      { c: P(LH().heName, { size: 27, bold: true, color: C.navy }) + P(LH().heSub, { size: 11.5, color: C.gray }), vAlign: 'bottom' },
-      { c: P(LH().enName, { size: 20, bold: true, color: C.navy, ltr: true }) + P(LH().enSub, { size: 10.5, color: C.gray, ltr: true }), vAlign: 'bottom' }]], { pad: 0, vpad: 2 });
+      { c: P(LH().heName, { font: SERIF, size: 29, bold: true, color: C.navy }) + P(LH().heSub, { font: SERIF, size: 13, color: C.gray }), vAlign: 'bottom' },
+      { c: P(LH().enName, { font: SERIF, size: 21, bold: true, color: C.navy, ltr: true }) + P(LH().enSub, { font: SERIF, size: 11.5, color: C.gray, ltr: true }), vAlign: 'bottom' }]], { pad: 0, vpad: 2 });
     const addr = table(two ? [187, 125, 187] : [184, 131, W - 315], [[
       { c: offices(LH().he, g), vAlign: va },
       { c: para([run('E-mail: ', l), `<w:hyperlink r:id="rIdMail">${run(LH().email, { ...l, color: C.link, u: true })}</w:hyperlink>`], { ltr: true, align: 'center' }), vAlign: va },
@@ -94,7 +95,7 @@
   }
   function signature(gap) {
     const s = P('בכבוד רב,', { size: 10.5, after: 4 });
-    const n = P(LH().heName, { size: 12.5, bold: true, color: C.navy }) + P(LH().heSub, { size: 9.5, color: C.gray });
+    const n = P(LH().heName, { font: SERIF, size: 13.5, bold: true, color: C.navy }) + P(LH().heSub, { font: SERIF, size: 10.5, color: C.gray });
     return spacer(gap) + table([W - 170, 170], [[{ c: P('') }, { c: s + n }]], { pad: 0, vpad: 0 }) + spacer(1);
   }
   function bodyHeshbon(d) {
