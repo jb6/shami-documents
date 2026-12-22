@@ -1,7 +1,7 @@
 // PDF des documents : la page A4 est dessinée sur un canvas (le navigateur gère l'hébreu), puis mise dans un PDF
 (function (root) {
   const W = 595.28, H = 841.89, SCALE = 4; // points, ~288 dpi
-  const C = { navy: '#2C5AA0', ink: '#1B2230', gray: '#4F5968', rule: '#C3CDDB', tint: '#EEF3FA', link: '#2C5AA0' };
+  const C = { navy: '#2C5AA0', ink: '#1B2230', gray: '#3D4656', rule: '#9DAABD', tint: '#EEF3FA', link: '#2C5AA0' };
   const FONT = '"Frank Ruhl Libre", FrankRuehl, "Times New Roman", serif'; // une seule police dans tout le document
   const M = 10; // marge intérieure des lignes et des bandes
   const L = 50, R = 545;
@@ -125,9 +125,9 @@
       t(k, R - M, y + 15.5, { size: 11, bold: b }); t(money(v), XN, y + 15.5, { size: 11, bold: b, en: true, align: 'right' });
       y += 22; hline(L, R, y);
     });
-    rect(L, y + 6, R - L, 32, C.navy);
-    t(kab ? 'סה"כ' : 'סה"כ לתשלום', R - M, y + 27, { size: 14, bold: true, color: '#fff' });
-    t(money(d.total) + ' ₪', XN, y + 27.5, { size: 16, bold: true, color: '#fff', max: 98 }); // RTL : le ₪ se place à gauche du montant
+    rect(L, y + 6, R - L, 32, C.tint); hline(L, R, y + 6, C.navy, 1.6); hline(L, R, y + 36.4, C.navy, 1.6); // texte foncé sur fond clair : net aussi en noir et blanc
+    t(kab ? 'סה"כ' : 'סה"כ לתשלום', R - M, y + 27, { size: 15, bold: true });
+    t(money(d.total) + ' ₪', XN, y + 27.5, { size: 17, bold: true, max: 104 }); // RTL : le ₪ se place à gauche du montant
     y += 38;
     if (kab) {
       t('אופן התשלום', R - M, y + 27, gray(9));
@@ -141,8 +141,8 @@
     // ---- signature ----
     const sy = Math.max(y + 78, kab ? 652 : 0);
     t('בכבוד רב,', L + 170, sy - 34, { size: 10.5 });
-    t(LH().heName, L + 112, sy + 2, { serif: true, size: 14, bold: true, color: C.navy });
-    t(LH().heSub, L + 112, sy + 16.5, { ...gray(11), serif: true, bold: true });
+    t(LH().heName, L + 136, sy - 8, { serif: true, size: 14, bold: true, color: C.navy });
+    t(LH().heSub, L + 136, sy + 6.5, { ...gray(11), serif: true, bold: true });
 
     // ---- pied de page ----
     hline(L, R, 784, C.navy, 1);

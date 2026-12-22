@@ -1,6 +1,6 @@
 // Fabrication des documents Word (.docx) — חשבון שכ"ט et קבלה
 (function (root) {
-  const C = { navy: '2C5AA0', ink: '1B2230', gray: '4F5968', rule: 'C3CDDB', tint: 'EEF3FA', link: '2C5AA0' };
+  const C = { navy: '2C5AA0', ink: '1B2230', gray: '3D4656', rule: '9DAABD', tint: 'EEF3FA', link: '2C5AA0' };
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '', creator: '' };
   const money = (n) => (n == null || n === '' ? '' : Number(n).toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2, useGrouping: true }));
@@ -33,7 +33,7 @@
         const x = typeof cell === 'string' ? { c: cell } : cell || {};
         const n = x.span || 1;
         const wdt = cols.slice(i, i + n).reduce((a, c) => a + c, 0); i += n;
-        const b = x.box ? `<w:tcBorders>${['top', 'left', 'bottom', 'right'].map((q) => border(q, x.box, 8)).join('')}</w:tcBorders>`
+        const b = x.bar ? `<w:tcBorders>${border('top', x.bar, 12)}${border('bottom', x.bar, 12)}</w:tcBorders>` : x.box ? `<w:tcBorders>${['top', 'left', 'bottom', 'right'].map((q) => border(q, x.box, 8)).join('')}</w:tcBorders>`
           : x.bottom || x.side ? `<w:tcBorders>${x.side ? border('left', x.side, 4) : ''}${x.bottom ? border('bottom', x.bottom, x.bsz || 4) : ''}</w:tcBorders>` : '';
         return `<w:tc><w:tcPr><w:tcW w:w="${tw(wdt)}" w:type="dxa"/>${n > 1 ? `<w:gridSpan w:val="${n}"/>` : ''}${b}${x.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${x.fill}"/>` : ''}<w:vAlign w:val="${x.vAlign || 'center'}"/></w:tcPr>${x.c || P('')}</w:tc>`;
       }).join('') + '</w:tr>';
@@ -90,13 +90,13 @@
     const N = 108, line = { bottom: C.rule };
     const tr = [[{ c: P('פירוט', { size: 11.5, bold: true, color: C.navy, ind: 10 }), bottom: C.navy, bsz: 8 }, { c: P('סכום (₪)', { size: 11.5, bold: true, color: C.navy }), bottom: C.navy, bsz: 8 }]];
     rows.forEach(([l, v, b]) => tr.push([{ c: P(l, { size: 11, bold: !!b, ind: 10 }), ...line }, { c: P(v, { size: 11, bold: !!b }), ...line }]));
-    const bar = [[{ c: P(totalLabel, { size: 14, bold: true, color: 'FFFFFF', ind: 10 }), fill: C.navy }, { c: P(total, { size: 16, bold: true, color: 'FFFFFF' }), fill: C.navy }]];
+    const bar = [[{ c: P(totalLabel, { size: 15, bold: true, ind: 10 }), fill: C.tint, bar: C.navy }, { c: P(total, { size: 17, bold: true }), fill: C.tint, bar: C.navy }]];
     return table([W - N, N], tr, { pad: 0, vpad: 3.6 }) + spacer(6) + table([W - N, N], bar, { pad: 0, vpad: 7 });
   }
   function signature(gap) {
-    const s = P('בכבוד רב,', { size: 10.5, after: 18 });
+    const s = P('בכבוד רב,', { size: 10.5, after: 9 });
     const n = P(LH().heName, { font: SERIF, size: 13.5, bold: true, color: C.navy }) + P(LH().heSub, { font: SERIF, size: 10.5, bold: true, color: C.gray });
-    return spacer(gap) + table([W - 170, 58, 112], [[{ c: P('') }, { c: s, span: 2 }], [{ c: P('') }, { c: P('') }, { c: n }]], { pad: 0, vpad: 0 }) + spacer(1);
+    return spacer(gap) + table([W - 170, 34, 136], [[{ c: P('') }, { c: s, span: 2 }], [{ c: P('') }, { c: P('') }, { c: n }]], { pad: 0, vpad: 0 }) + spacer(1);
   }
   function bodyHeshbon(d) {
     const row = (k, v) => [{ c: P(k, { size: 9.5, color: C.gray, ind: 10 }), bottom: C.rule }, { c: P(v || '—', { size: 10.5, bold: true, ind: 10 }), bottom: C.rule }];
