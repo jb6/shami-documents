@@ -1,7 +1,7 @@
 // PDF des documents : la page A4 est dessinée sur un canvas (le navigateur gère l'hébreu), puis mise dans un PDF
 (function (root) {
   const W = 595.28, H = 841.89, SCALE = 4; // points, ~288 dpi
-  const C = { navy: '#2C5AA0', ink: '#1B2230', gray: '#3D4656', rule: '#9DAABD', tint: '#EEF3FA', link: '#2C5AA0' };
+  const C = { navy: '#2C5AA0', ink: '#1A1A1A', gray: '#444444', rule: '#B4B4B4', dark: '#6E6E6E', tint: '#F4F4F4' };
   const FONT = '"Frank Ruhl Libre", FrankRuehl, "Times New Roman", serif'; // une seule police dans tout le document
   const M = 10; // marge intérieure des lignes et des bandes
   const L = 50, R = 545;
@@ -59,8 +59,8 @@
     // adresse e-mail : présentée comme un lien (et cliquable dans le PDF)
     if (LH().email) {
       g.font = `9.9px ${FONT}`; const lab = 'E-mail: ', a = g.measureText(lab).width, b = g.measureText(LH().email).width, x0 = W / 2 - (a + b) / 2;
-      t(lab, x0, my, { ...gray(9), en: true }); t(LH().email, x0 + a, my, { size: 9, color: C.link, en: true });
-      hline(x0 + a, x0 + a + b, my + 1.7, C.link, 0.5);
+      t(lab, x0, my, { ...gray(9), en: true }); t(LH().email, x0 + a, my, { size: 9, color: C.gray, en: true });
+      hline(x0 + a, x0 + a + b, my + 1.7, C.gray, 0.5);
       c.mailBox = [x0 + a, my - 9.5, x0 + a + b, my + 3.5];
     }
 
@@ -68,8 +68,8 @@
     t(kab ? 'קבלה זמנית' : 'חשבון שכ"ט', W / 2, 188, { size: 22, bold: true, color: C.navy, align: 'center' });
     t('מס\' ' + ((kab ? d.kabalaNo : d.tik) || ''), W / 2, 207, { size: 13, bold: true, align: 'center' });
     if (kab) {
-      g.strokeStyle = C.navy; g.lineWidth = 1; g.strokeRect(L + 0.5, 170, 54, 21);
-      t('מקור', L + 27.5, 184.5, { size: 11, bold: true, color: C.navy, align: 'center' });
+      g.strokeStyle = C.dark; g.lineWidth = 1; g.strokeRect(L + 0.5, 170, 54, 21);
+      t('מקור', L + 27.5, 184.5, { size: 11, bold: true, color: C.ink, align: 'center' });
     }
 
     // ---- destinataire + date / dossier ----
@@ -98,11 +98,11 @@
     } else {
       const x2 = R - 262;
       y += 24;
-      t('פרטי התיק', R - M, y, { size: 11.5, bold: true, color: C.navy });
-      t('פרטי הרכב', x2 - M, y, { size: 11.5, bold: true, color: C.navy });
+      t('פרטי התיק', R - M, y, { size: 11.5, bold: true, color: C.ink });
+      t('פרטי הרכב', x2 - M, y, { size: 11.5, bold: true, color: C.ink });
       const right = [['המבוטח', d.mevutach], ['הסוכן', d.sochen], ['מקום הבדיקה', d.makom], ['תאריך הבדיקה', d.taarichBdika]];
       const left = [['מספר רישוי', d.rechev], ['תוצר ודגם', d.tozeret], ['שנת ייצור', d.shnatYitzur], ['סוג הנזק', d.sugNezek]];
-      y += 7; hline(R - 238, R, y, C.navy, 0.9); hline(x2 - 233, x2, y, C.navy, 0.9);
+      y += 7; hline(R - 238, R, y, C.dark, 0.9); hline(x2 - 233, x2, y, C.dark, 0.9);
       right.forEach((r, i) => {
         for (const [x, pair, w] of [[R, r, 238], [x2, left[i], 233]]) {
           if (!pair) continue;
@@ -118,8 +118,8 @@
     const XN = L + 108;
     const rows = kab ? [['סה"כ חייב במע"מ', d.net], ['מע"מ ' + d.vatRate + '%', d.vat]]
       : [['שכר טרחה', d.schar], ['צילומים', d.tzilumim], ['הוצאות משרד', d.hotzaot], ['סה"כ ללא מע"מ', d.net, true], ['מע"מ ' + d.vatRate + '%', d.vat]];
-    t('פירוט', R - M, y, { size: 11.5, bold: true, color: C.navy }); t('סכום (₪)', XN, y, { size: 11.5, bold: true, color: C.navy });
-    y += 7; hline(L, R, y, C.navy, 0.9);
+    t('פירוט', R - M, y, { size: 11.5, bold: true, color: C.ink }); t('סכום (₪)', XN, y, { size: 11.5, bold: true, color: C.ink });
+    y += 7; hline(L, R, y, C.dark, 0.9);
     rows.forEach(([k, v, b]) => {
       t(k, R - M, y + 15.5, { size: 11, bold: b }); t(money(v), XN, y + 15.5, { size: 11, bold: b, en: true, align: 'right' });
       y += 22; hline(L, R, y);
@@ -140,15 +140,15 @@
     // ---- signature ----
     const sy = Math.max(y + 78, kab ? 652 : 0);
     t('בכבוד רב,', L + 170, sy - 34, { size: 10.5 });
-    t(LH().heName, L + 136, sy - 8, { serif: true, size: 14, bold: true, color: C.navy });
+    t(LH().heName, L + 136, sy - 8, { serif: true, size: 14, bold: true, color: C.ink });
     t(LH().heSub, L + 136, sy + 6.5, { ...gray(11), serif: true, bold: true });
 
     // ---- pied de page ----
-    hline(L, R, 784, C.navy, 1);
+    hline(L, R, 784, C.dark, 1);
     if (logoImg) g.drawImage(logoImg, L, 791, 32, 32);
-    t('ISRAEL ADJUSTERS ASSOCIATION', L + 41, 804, { size: 7.8, bold: true, color: C.navy, en: true });
+    t('ISRAEL ADJUSTERS ASSOCIATION', L + 41, 804, { size: 7.8, bold: true, color: C.ink, en: true });
     t('Member of Motor Cars & Fire section', L + 41, 815, { ...gray(7.8), en: true });
-    t('איגוד השמאים בישראל', R, 804, { size: 7.8, bold: true, color: C.navy });
+    t('איגוד השמאים בישראל', R, 804, { size: 7.8, bold: true, color: C.ink });
     t('חבר בענפים כלי רכב, אש, אלמנטרי', R, 815, gray(7.8));
     return c;
   }

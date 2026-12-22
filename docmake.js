@@ -1,6 +1,6 @@
 // Fabrication des documents Word (.docx) — חשבון שכ"ט et קבלה
 (function (root) {
-  const C = { navy: '2C5AA0', ink: '1B2230', gray: '3D4656', rule: '9DAABD', tint: 'EEF3FA', link: '2C5AA0' };
+  const C = { navy: '2C5AA0', ink: '1A1A1A', gray: '444444', rule: 'B4B4B4', dark: '6E6E6E', tint: 'F4F4F4' };
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '', creator: '' };
   const money = (n) => (n == null || n === '' ? '' : Number(n).toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2, useGrouping: true }));
@@ -59,24 +59,24 @@
       { c: P(LH().enName, { font: SERIF, size: 21, bold: true, color: C.navy, ltr: true }) + P(LH().enSub, { font: SERIF, size: 11.5, color: C.gray, ltr: true }), vAlign: 'bottom' }]], { pad: 0, vpad: 2 });
     const addr = table(two ? [187, 125, 187] : [184, 131, W - 315], [[
       { c: offices(LH().he, g), vAlign: va },
-      { c: para([run('E-mail: ', l), `<w:hyperlink r:id="rIdMail">${run(LH().email, { ...l, color: C.link, u: true })}</w:hyperlink>`], { ltr: true, align: 'center' }), vAlign: va },
+      { c: para([run('E-mail: ', l), `<w:hyperlink r:id="rIdMail">${run(LH().email, { ...l, color: C.gray, u: true })}</w:hyperlink>`], { ltr: true, align: 'center' }), vAlign: va },
       { c: offices(LH().en, l), vAlign: va }]], { pad: 0, vpad: 5 });
     return wrap('hdr', spacer(6) + names + rule(7, C.navy, 12) + addr + spacer(two ? 10 : 2));
   }
   function footerXml() {
     const g = { size: 8, color: C.gray };
-    const he = P('איגוד השמאים בישראל', { ...g, bold: true, color: C.navy }) + P('חבר בענפים כלי רכב, אש, אלמנטרי', { ...g, before: 2 });
-    const en = P('ISRAEL ADJUSTERS ASSOCIATION', { ...g, bold: true, color: C.navy, ltr: true }) + P('Member of Motor Cars & Fire section', { ...g, ltr: true, before: 2 });
+    const he = P('איגוד השמאים בישראל', { ...g, bold: true, color: C.ink }) + P('חבר בענפים כלי רכב, אש, אלמנטרי', { ...g, before: 2 });
+    const en = P('ISRAEL ADJUSTERS ASSOCIATION', { ...g, bold: true, color: C.ink, ltr: true }) + P('Member of Motor Cars & Fire section', { ...g, ltr: true, before: 2 });
     const E = 34 * 12700;
     const logo = `<w:p><w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${E}" cy="${E}"/><wp:docPr id="2" name="Logo"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="2" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${E}" cy="${E}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
-    return wrap('ftr', rule(2, C.navy, 8) + table([210, 244, 45], [[{ c: he }, { c: en }, { c: logo }]], { pad: 0, vpad: 4 }) + spacer(1));
+    return wrap('ftr', rule(2, C.dark, 8) + table([210, 244, 45], [[{ c: he }, { c: en }, { c: logo }]], { pad: 0, vpad: 4 }) + spacer(1));
   }
 
   // ---- corps ----
   function titleBlock(text, no, badge) {
     const h = P(text, { size: 22, bold: true, color: C.navy, align: 'center' }) + P('מס\' ' + (no || ''), { size: 13, bold: true, before: 1, align: 'center' });
-    const box = `<w:pBdr>${['top', 'left', 'bottom', 'right'].map((q) => `<w:${q} w:val="single" w:sz="8" w:space="3" w:color="${C.navy}"/>`).join('')}</w:pBdr>`;
-    const stamp = badge ? P(badge, { size: 11, bold: true, color: C.navy, align: 'center' }).replace('<w:pPr>', '<w:pPr>' + box).replace('<w:jc ', '<w:ind w:left="100" w:right="100"/><w:jc ') : P('');
+    const box = `<w:pBdr>${['top', 'left', 'bottom', 'right'].map((q) => `<w:${q} w:val="single" w:sz="8" w:space="3" w:color="${C.dark}"/>`).join('')}</w:pBdr>`;
+    const stamp = badge ? P(badge, { size: 11, bold: true, color: C.ink, align: 'center' }).replace('<w:pPr>', '<w:pPr>' + box).replace('<w:jc ', '<w:ind w:left="100" w:right="100"/><w:jc ') : P('');
     return table([60, W - 120, 60], [[{ c: P('') }, { c: h }, { c: stamp }]], { pad: 0, vpad: 0 }) + spacer(12);
   }
   function infoBlock(d) {
@@ -88,21 +88,21 @@
   }
   function amounts(rows, totalLabel, total) {
     const N = 108, line = { bottom: C.rule };
-    const tr = [[{ c: P('פירוט', { size: 11.5, bold: true, color: C.navy, ind: 10 }), bottom: C.navy, bsz: 8 }, { c: P('סכום (₪)', { size: 11.5, bold: true, color: C.navy }), bottom: C.navy, bsz: 8 }]];
+    const tr = [[{ c: P('פירוט', { size: 11.5, bold: true, color: C.ink, ind: 10 }), bottom: C.dark, bsz: 8 }, { c: P('סכום (₪)', { size: 11.5, bold: true, color: C.ink }), bottom: C.dark, bsz: 8 }]];
     rows.forEach(([l, v, b]) => tr.push([{ c: P(l, { size: 11, bold: !!b, ind: 10 }), ...line }, { c: P(v, { size: 11, bold: !!b }), ...line }]));
     const bar = [[{ c: P(totalLabel, { size: 15, bold: true, ind: 10 }), fill: C.tint, bar: C.navy }, { c: P(total, { size: 17, bold: true }), fill: C.tint, bar: C.navy }]];
     return table([W - N, N], tr, { pad: 0, vpad: 3.6 }) + spacer(6) + table([W - N, N], bar, { pad: 0, vpad: 7 });
   }
   function signature(gap) {
     const s = P('בכבוד רב,', { size: 10.5, after: 9 });
-    const n = P(LH().heName, { font: SERIF, size: 13.5, bold: true, color: C.navy }) + P(LH().heSub, { font: SERIF, size: 10.5, bold: true, color: C.gray });
+    const n = P(LH().heName, { font: SERIF, size: 13.5, bold: true, color: C.ink }) + P(LH().heSub, { font: SERIF, size: 10.5, bold: true, color: C.gray });
     return spacer(gap) + table([W - 170, 34, 136], [[{ c: P('') }, { c: s, span: 2 }], [{ c: P('') }, { c: P('') }, { c: n }]], { pad: 0, vpad: 0 }) + spacer(1);
   }
   function bodyHeshbon(d) {
     const row = (k, v) => [{ c: P(k, { size: 9.5, color: C.gray, ind: 10 }), bottom: C.rule }, { c: P(v || '—', { size: 10.5, bold: true, ind: 10 }), bottom: C.rule }];
     const right = [['המבוטח', d.mevutach], ['הסוכן', d.sochen], ['מקום הבדיקה', d.makom], ['תאריך הבדיקה', d.taarichBdika]];
     const left = [['מספר רישוי', d.rechev], ['תוצר ודגם', d.tozeret], ['שנת ייצור', d.shnatYitzur], ['סוג הנזק', d.sugNezek]];
-    const head = (x) => ({ c: P(x, { size: 11.5, bold: true, color: C.navy, ind: 10 }), span: 2, bottom: C.navy, bsz: 8 });
+    const head = (x) => ({ c: P(x, { size: 11.5, bold: true, color: C.ink, ind: 10 }), span: 2, bottom: C.dark, bsz: 8 });
     const grid = [[head('פרטי התיק'), { c: P('') }, head('פרטי הרכב')]];
     right.forEach((q, i) => grid.push([...row(...q), { c: P('') }, ...(left[i] ? row(...left[i]) : [{ c: P('') }, { c: P('') }])]));
     return titleBlock('חשבון שכ"ט', d.tik) + infoBlock(d) + spacer(10) +
