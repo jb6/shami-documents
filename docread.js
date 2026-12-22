@@ -96,12 +96,12 @@
     const lines = text.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
     const r = {};
     let m;
-    if ((m = T.match(/חשבון שכ"ט מס'?\s*:?\s*(\d{4,8})/))) r.tik = m[1];
+    if ((m = T.match(/חשבון (?:שכ"ט|שכר טרחה)\s+מס'?\s*:?\s*(\d{4,8})/))) r.tik = m[1];
     if (!r.tik && (m = T.match(/מס'? תיק\s*:?\s*(\d{4,8})/))) r.tik = m[1];
     if ((m = T.match(/\b(\d{2,3}-\d{2,3}-\d{2,3})\b/))) r.rechev = m[1];
-    if ((m = T.match(/סה"כ ללא מע"מ\s*:?\s*([\d,]+)/))) r.net = num(m[1]);
-    if ((m = T.match(/מע"מ\s*\(?\s*(\d{1,2})\s*%\s*\)?\s*:?\s*([\d,]+)/))) { r.vatRate = Number(m[1]); r.vat = num(m[2]); }
-    if ((m = T.match(/סה"כ לתשלום\s*:?\s*₪?\s*([\d,]+)/))) r.total = num(m[1]);
+    if ((m = T.match(/סה"כ ללא מע"מ\s*:?\s*([\d,]+(?:\.\d+)?)/))) r.net = num(m[1]);
+    if ((m = T.match(/מע"מ\s*\(?\s*(\d{1,2})\s*%\s*\)?\s*:?\s*([\d,]+(?:\.\d+)?)/))) { r.vatRate = Number(m[1]); r.vat = num(m[2]); }
+    if ((m = T.match(/סה"כ לתשלום\s*:?\s*₪?\s*([\d,]+(?:\.\d+)?)/))) r.total = num(m[1]);
     if ((m = T.match(/מס'? ע\.?מ\.?\s*:?\s*(\d{9})/))) r.osek = m[1];
     if ((m = T.match(/תאריך\s*:?\s*(\d{1,2}\/\d{1,2}\/\d{4})/))) r.date = m[1];
     // לכבוד : les lignes qui suivent, jusqu'à א.ג.נ.
@@ -110,20 +110,27 @@
       const addr = [];
       for (let k = i + 1; k < lines.length && addr.length < 4; k++) {
         let l = lines[k];
-        if (/^א\.?ג\.?נ/.test(l)) break;
+        if (/^(א\.?ג\.?נ|פרטי התיק|פרטי הרכב|פירוט|המבוטח|מס'? רישוי|מספר רישוי)/.test(l)) break;
         l = l.replace(/\s*(תאריך|מס'? תיק|מס'? ע\.?מ\.?)\s*:?.*$/, '').trim();
-        if (l) addr.push(l);
+        if (l && !/^(\d{1,2}\/\d{1,2}\/\d{4}|\d{5,9})$/.test(l)) addr.push(l);
       }
       r.lechvod = addr;
     }
-    const F = { mevutach: 'המבוטח', taarichMikre: 'תאריך מקרה', sugNezek: 'סוג הנזק', taarichHazmana: 'תאריך הזמנה', sochen: 'הסוכן', makom: 'מקום הבדיקה', tozeret: 'תוצר וגדם', taarichBdika: 'תאריך הבדיקה', shnatYitzur: 'שנת ייצור' };
+    const F = { mevutach: 'המבוטח', taarichMikre: 'תאריך מקרה', sugNezek: 'סוג הנזק', taarichHazmana: 'תאריך הזמנה', sochen: 'הסוכן', makom: 'מקום הבדיקה', tozeret: 'תוצר ו(?:גדם|דגם)', taarichBdika: 'תאריך הבדיקה', shnatYitzur: 'שנת ייצור' };
     for (const [k, lab] of Object.entries(F)) {
       const mm = text.match(new RegExp(lab + '\\s*:\\s*\\t?\\s*([^\\t\\n]+)'));
       if (mm) { const v = mm[1].trim(); r[k] = /^-+$/.test(v) ? '' : v; }
+      else {
+        // mise en page en tableau : le libellé est seul dans sa cellule, la valeur dans la suivante
+        const c = text.split(/[\t\n]/).map((x) => x.trim()).filter(Boolean);
+        const at = c.findIndex((x) => new RegExp('^' + lab + '$').test(x));
+        const v = at >= 0 ? c[at + 1] || '' : '';
+        if (v && !/^(-+|—|אין)$/.test(v) && !Object.values(F).some((q) => new RegExp('^' + q + '$').test(v)) && !/^(מספר רישוי|פירוט)$/.test(v)) r[k] = v;
+      }
     }
-    if ((m = T.match(/שכר טי?רחה\s*:?\s*([\d,]+)/))) r.schar = num(m[1]);
-    if ((m = T.match(/צילומים\s*:?\s*([\d,]+)/))) r.tzilumim = num(m[1]);
-    if ((m = T.match(/הוצאות משרד\s*:?\s*([\d,]+)/))) r.hotzaot = num(m[1]);
+    if ((m = T.match(/שכר טי?רחה\s*:?\s*([\d,]+(?:\.\d+)?)/))) r.schar = num(m[1]);
+    if ((m = T.match(/צילומים\s*:?\s*([\d,]+(?:\.\d+)?)/))) r.tzilumim = num(m[1]);
+    if ((m = T.match(/הוצאות משרד\s*:?\s*([\d,]+(?:\.\d+)?)/))) r.hotzaot = num(m[1]);
     // montants ligne par ligne (le chiffre peut être avant ou après le libellé)
     const nums = (l) => (l.match(/\d[\d,]*(\.\d+)?/g) || []).map(num).filter((n) => n != null);
     const lineNum = (re, not) => { for (const l of lines) if (re.test(l) && !(not && not.test(l))) { const n = nums(l.replace(/\d{1,2}\s*%/, '')); if (n.length) return Math.max(...n); } return null; };
@@ -132,7 +139,14 @@
     const vat = lineNum(/מע"מ/, /ללא|לפני|חייב|סה"כ/); if (vat != null && r.vat == null) { r.vat = vat; const rm = T.match(/(\d{1,2})\s*%/); if (rm) r.vatRate = Number(rm[1]); }
     if (!r.tik) for (const l of lines) if (/מס'? תיק/.test(l)) { const m2 = l.match(/\b(\d{5,8})\b/); if (m2) { r.tik = m2[1]; break; } }
     if (r.lechvod) r.lechvod = r.lechvod.map((l) => l.replace(/\d{1,2}\/\d{1,2}\/\d{4}/g, '').replace(/מס'?\s*ע\.?\s*מ\.?/g, '').replace(/מס'?\s*תיק/g, '').replace(/תאריך/g, '').replace(/\b\d{9}\b/g, '').replace(/\b\d{5,8}\b/g, '').replace(/[:]/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
-    r.kind = /קבלה/.test(T) && !/חשבון שכ"ט/.test(T) ? 'kabala' : 'heshbon';
+    // nouvelle présentation : nom et adresse sont dans la cellule qui précède « מס' תיק » et « ע.מ. »
+    if (/פרטי התיק/.test(T) && !/א\.ג\.נ/.test(T)) {
+      const c = text.split(/[\t\n]/).map((x) => x.trim()).filter(Boolean);
+      const before = (re) => { const k = c.findIndex((x) => re.test(x)); const v = k > 0 ? c[k - 1] : ''; return /^[\d\/]*$/.test(v) ? '' : v; };
+      const who = before(/^מס'? תיק$/), addr = before(/^ע\.מ\.$/), cut = addr.lastIndexOf(', ');
+      if (who) r.lechvod = [who, ...(cut > 0 ? [addr.slice(0, cut), addr.slice(cut + 2)] : [addr])].filter(Boolean);
+    }
+    r.kind = /קבלה/.test(T) && !/חשבון (?:שכ"ט|שכר טרחה)/.test(T) ? 'kabala' : 'heshbon';
     return r;
   }
 

@@ -462,7 +462,7 @@ body.checking #lock{visibility:hidden}
   <footer class="foot2">
     <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>הקבצים נשארים במכשיר</span>
     <span dir="ltr">© 2026 Joyce Bessis</span>
-    <span class="ver">גרסה <bdi id="appVer" class="verTxt">1.2 · 22.12.2026</bdi></span>
+    <span class="ver">גרסה <bdi id="appVer" class="verTxt">1.3 · 22.12.2026</bdi></span>
   </footer>
 </section>
 
@@ -493,8 +493,7 @@ body.checking #lock{visibility:hidden}
       </div>
       <label class="f">הסוכן<input id="h_sochen" list="l_sochen" placeholder="מתחילים להקליד…"></label>
       <label class="f">מקום הבדיקה<input id="h_makom" list="l_makom" placeholder="מוסך, עיר"></label>
-      <div class="grid"><label class="f">תאריך הבדיקה<input id="h_bdika" type="date"></label><label class="f">תאריך הזמנה<input id="h_hazmana" type="date"></label></div>
-      <label class="f">סוג הנזק<input id="h_sug" value="נזקים תאונתיים"></label>
+      <div class="grid"><label class="f">תאריך הבדיקה<input id="h_bdika" type="date"></label><label class="f">סוג הנזק<input id="h_sug" value="נזקים תאונתיים"></label></div>
       <label class="f">ע.מ. (מס' עוסק של המשרד)<input id="h_osek" class="ltr" inputmode="numeric"></label>
     </div>
     <div class="sect">
@@ -687,9 +686,9 @@ body.checking #lock{visibility:hidden}
 <script src="vendor/cfb.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
-<script src="docread.js"></script>
-<script src="docmake.js?v=3"></script>
-<script src="sheet.js?v=3"></script>
+<script src="docread.js?v=5"></script>
+<script src="docmake.js?v=5"></script>
+<script src="sheet.js?v=5"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -830,7 +829,7 @@ function hData() {
   return {
     kind: 'heshbon', tik: $('h_tik').value.trim(), date: toIL($('h_date').value), osek: $('h_osek').value.trim() || (window.LH || {}).osek || '',
     lechvod: [$('h_l1').value.trim() || mev, $('h_l2').value.trim(), $('h_l3').value.trim()].filter(Boolean),
-    mevutach: mev, sugNezek: $('h_sug').value.trim(), taarichHazmana: toIL($('h_hazmana').value),
+    mevutach: mev, sugNezek: $('h_sug').value.trim(),
     sochen: $('h_sochen').value.trim(), makom: $('h_makom').value.trim(), taarichBdika: toIL($('h_bdika').value),
     rechev: fmtPlate($('h_rechev').value), tozeret: $('h_tozeret').value.trim(), shnatYitzur: $('h_shana').value.trim(),
     schar: numv('h_schar'), tzilumim: numv('h_tzil'), hotzaot: numv('h_hotz'), ...t,
@@ -936,7 +935,7 @@ async function onCheck(e) {
 // ---------- חשבון חדש ----------
 function openNew() {
   const last = store.get('lastTik', null);
-  ['h_rechev', 'h_tozeret', 'h_shana', 'h_mevutach', 'h_l1', 'h_l2', 'h_l3', 'h_hazmana', 'h_sochen', 'h_makom'].forEach((id) => { $(id).value = ''; });
+  ['h_rechev', 'h_tozeret', 'h_shana', 'h_mevutach', 'h_l1', 'h_l2', 'h_l3', 'h_sochen', 'h_makom'].forEach((id) => { $(id).value = ''; });
   $('h_tik').value = last ? String(Number(last) + 1) : '';
   $('h_date').value = today(); $('h_bdika').value = today();
   $('h_osek').value = (window.LH || {}).osek || ''; $('h_vat').value = VAT; $('h_sug').value = 'נזקים תאונתיים';
@@ -1087,7 +1086,7 @@ function editHeshbon(d) {
   const set = (id, v) => { if (v != null && v !== '') $(id).value = v; };
   set('h_tik', d.tik); set('h_date', toISO(d.date)); set('h_rechev', d.rechev); set('h_tozeret', d.tozeret); set('h_shana', d.shnatYitzur);
   set('h_mevutach', d.mevutach || (d.lechvod || [])[0]); set('h_sochen', d.sochen); set('h_makom', d.makom); set('h_bdika', toISO(d.taarichBdika));
-  set('h_hazmana', toISO(d.taarichHazmana)); set('h_sug', d.sugNezek); set('h_osek', d.osek); set('h_vat', d.vatRate);
+  set('h_sug', d.sugNezek); set('h_osek', d.osek); set('h_vat', d.vatRate);
   if (d.schar) set('h_schar', d.schar); if (d.tzilumim != null) set('h_tzil', d.tzilumim); if (d.hotzaot != null) set('h_hotz', d.hotzaot);
   const L = d.lechvod || []; if (L[0] && L[0] !== d.mevutach) set('h_l1', L[0]); set('h_l2', L.length > 2 ? L[1] : ''); set('h_l3', L.length > 2 ? L[2] : (L[1] || ''));
   $('hSub').textContent = 'עריכת חשבון קיים — תיק ' + d.tik;

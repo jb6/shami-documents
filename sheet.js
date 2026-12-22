@@ -1,9 +1,9 @@
 // PDF des documents : la page A4 est dessinée sur un canvas (le navigateur gère l'hébreu), puis mise dans un PDF
 (function (root) {
-  const W = 595.28, H = 841.89, SCALE = 3; // points, ~216 dpi
-  const C = { navy: '#1C3166', ink: '#1A1D24', gray: '#5B6475', band: '#EEF2F8', rule: '#C9D2E3' };
+  const W = 595.28, H = 841.89, SCALE = 4; // points, ~288 dpi
+  const C = { navy: '#152A55', ink: '#14171F', gray: '#4A5263', rule: '#AEB7C6' };
   const FONT = 'Arimo, Arial, "Helvetica Neue", sans-serif';
-  const L = 48, R = 547;
+  const L = 50, R = 545;
 
   const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '' };
   function drawPage(kind, d, logoImg, scale, canvas) {
@@ -13,108 +13,133 @@
     const g = c.getContext('2d');
     g.setTransform(1, 0, 0, 1, 0, 0); g.scale(S, S);
     g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    // max : largeur disponible ; un texte trop long est légèrement réduit pour ne rien recouvrir
     const t = (s, x, y, o = {}) => {
       s = String(s == null ? '' : s);
-      g.font = `${o.bold ? 'bold ' : ''}${o.size || 11}px ${FONT}`;
+      let z = o.size || 11;
+      const font = () => { g.font = `${o.bold ? 'bold ' : ''}${z}px ${FONT}`; };
+      font();
+      if (o.max) while (z > 6 && g.measureText(s).width > o.max) { z -= 0.25; font(); }
       g.fillStyle = o.color || C.ink;
       g.direction = o.en ? 'ltr' : 'rtl';
       g.textAlign = o.align || (o.en ? 'left' : 'right');
       g.fillText(s, x, y);
-      return g.measureText(s).width;
+    };
+    // valeur sur une ligne, ou sur deux si elle est vraiment trop longue
+    const val = (s, x, y, max) => {
+      s = String(s || '—'); g.font = `bold 9px ${FONT}`;
+      if (g.measureText(s).width <= max) return t(s, x, y, { size: 10.5, bold: true, max });
+      const w = s.split(' '); let a = '';
+      while (w.length > 1 && g.measureText((a + ' ' + w[0]).trim()).width <= max) a = (a + ' ' + w.shift()).trim();
+      if (!a) return t(s, x, y, { size: 9, bold: true, max });
+      t(a, x, y - 5.6, { size: 9, bold: true, max }); t(w.join(' '), x, y + 3.6, { size: 9, bold: true, max });
     };
     const rect = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
-    const hline = (x1, x2, y, col, w) => rect(Math.min(x1, x2), y, Math.abs(x2 - x1), w || 0.6, col || C.rule);
+    const hline = (x1, x2, y, col, w) => rect(x1, y, x2 - x1, w || 0.6, col || C.rule);
+    const vline = (x, y1, y2) => rect(x, y1, 0.6, y2 - y1, C.rule);
     const money = root.DocMake.money;
+    const kab = kind === 'kabala';
+    const gray = (size) => ({ size, color: C.gray });
 
     // ---- en-tête ----
-    t(LH().heName, R, 56, { size: 24, bold: true, color: C.navy });
-    t(LH().heSub, R, 72, { size: 12, color: C.navy });
-    t(LH().enName, L, 56, { size: 18, bold: true, color: C.navy, en: true });
-    t(LH().enSub, L, 72, { size: 11, color: C.navy, en: true });
-    hline(L, R, 80, C.navy, 1.2);
-    const g8 = { size: 8.5, color: C.gray };
-    const heL = (lab, txt, y) => { const w = t(lab, R, y, { ...g8, bold: true, color: C.navy }); t(txt, R - w - 6, y, g8); };
-    const enL = (lab, txt, y) => { const w = t(lab, L, y, { ...g8, bold: true, color: C.navy, en: true }); t(txt, L + w + 6, y, { ...g8, en: true }); };
-    LH().he.forEach(([c, a, tel], k) => { heL(c, a, 94 + 25 * k); t(tel, R, 105 + 25 * k, g8); });
-    LH().en.forEach(([c, a, tel], k) => { enL(c, a, 94 + 25 * k); t(tel, L, 105 + 25 * k, { ...g8, en: true }); });
-    const yMail = 93 + 25 * Math.max(LH().he.length, LH().en.length, 1);
-    t(LH().email, W / 2, yMail, { ...g8, en: true, align: 'center' });
-    hline(L, R, yMail + 6);
+    rect(0, 0, W, 7, C.navy);
+    t(LH().heName, R, 58, { size: 27, bold: true, color: C.navy });
+    t(LH().heSub, R, 75, gray(11.5));
+    t(LH().enName, L, 57, { size: 20, bold: true, color: C.navy, en: true });
+    t(LH().enSub, L, 75, { ...gray(10.5), en: true });
+    hline(L, R, 88, C.navy, 1.4);
+    const he = LH().he[0], en = LH().en[0];
+    if (he) { t(he[0] + ' · ' + he[1], R, 103, { ...gray(8.5), max: 240 }); t(he[2], R, 115, { ...gray(8.5), max: 180 }); }
+    if (en) { t(en[0] + ' · ' + en[1], L, 103, { ...gray(8.5), en: true, max: 240 }); t(en[2], L, 115, { ...gray(8.5), en: true, max: 180 }); }
+    t(LH().email, W / 2, 115, { ...gray(8.5), en: true, align: 'center' });
+
+    // ---- titre ----
+    t(kab ? 'קבלה זמנית' : 'חשבון שכר טרחה', R, 172, { size: 25, bold: true, color: C.navy });
+    t('מס\' ' + ((kab ? d.kabalaNo : d.tik) || ''), R, 192, { size: 13, bold: true });
+    if (kab) {
+      g.strokeStyle = C.navy; g.lineWidth = 1; g.strokeRect(L + 0.5, 154, 54, 21);
+      t('מקור', L + 27.5, 168.5, { size: 11, bold: true, color: C.navy, align: 'center' });
+    }
 
     // ---- destinataire + date / dossier ----
     const A = (d.lechvod || []).filter(Boolean);
-    t('לכבוד', R - 7, 180, { size: 9.5, color: C.gray });
-    t(A[0] || '', R - 7, 196, { size: 13, bold: true });
-    t(A[1] || '', R - 7, 215, { size: 11 });
-    t(A[2] || '', R - 7, 233, { size: 11 });
-    rect(L, 172, 170, 70, C.band);
-    [['תאריך', d.date, 192], ['מס\' תיק', d.tik, 213], ['ע.מ.', d.osek || LH().osek, 233]].forEach(([k, v, y]) => {
-      t(k, L + 163, y, { size: 9.5, color: C.gray }); t(v, L + 7, y, { size: 11, bold: true, align: 'left' });
+    let y = 214;
+    hline(L, R, y, C.navy, 1);
+    t('לכבוד', R, y + 18, gray(9));
+    t(A[0] || '', R, y + 35, { size: 13.5, bold: true, max: 275 });
+    t(A.slice(1).join(', '), R, y + 51, { size: 10.5, max: 275 });
+    vline(L + 204, y + 8, y + 58);
+    [['תאריך', d.date], ['מס\' תיק', d.tik], ['ע.מ.', d.osek || LH().osek]].forEach(([k, v], i) => {
+      t(k, L + 190, y + 18 + i * 17, gray(9.5)); t(v, L, y + 18 + i * 17, { size: 11, bold: true, align: 'left' });
     });
+    y += 66; hline(L, R, y);
 
-    // ---- titre ----
-    rect(L, 258, R - L, 32, C.band);
-    const title = kind === 'kabala' ? 'קבלה זמנית מס\' ' + d.kabalaNo : 'חשבון שכ"ט מס\' ' + d.tik;
-    t(title, R - 10, 280, { size: 16, bold: true, color: C.navy });
-    if (kind === 'kabala') t('מקור', L + 10, 279, { size: 10, bold: true, color: C.navy, align: 'left' });
-    t('א.ג.נ.,', R, 314, { size: 11 });
-
-    const amounts = (y0, rows, totalLabel, total) => {
-      // bloc compact, aligné à droite ; montants alignés sur les unités, juste à gauche des libellés
-      const X0 = R - 310, XN = X0 + 105;
-      t('פירוט', R - 10, y0, { size: 9.5, bold: true, color: C.gray }); t('סכום (₪)', XN, y0, { size: 9.5, bold: true, color: C.gray });
-      hline(X0, R, y0 + 6);
-      let y = y0 + 23;
-      rows.forEach(([l, v, sep, b]) => {
-        t(l, R - 10, y, { size: 11, bold: !!b }); t(v, XN, y, { size: 11, bold: !!b, en: true, align: 'right' });
-        if (sep) hline(X0, R, y + 7); y += sep ? 24 : 19;
+    // ---- détails ----
+    if (kab) {
+      y += 24;
+      const w = (R - L) / 3;
+      [['תיק', d.tik], ['רכב', d.rechev], ['תוצר ודגם', d.tozeret]].forEach(([k, v], i) => {
+        const x = R - i * w - (i ? 14 : 0);
+        t(k, x, y, gray(9)); t(v || '—', x, y + 16, { size: 11.5, bold: true, max: w - 24 });
+        if (i) vline(R - i * w, y - 9, y + 19);
       });
-      rect(X0, y - 13, R - X0, 25, C.navy);
-      t(totalLabel, R - 10, y + 4, { size: 13, bold: true, color: '#fff' }); t(total, XN, y + 4, { size: 13, bold: true, color: '#fff' }); // RTL : le ₪ se place à gauche du montant
-      return y + 12;
-    };
-    const signature = (y) => {
-      t('בכבוד רב,', L + 160, y, { size: 11 });
-      t(LH().heName, L + 160, y + 22, { size: 12, bold: true, color: C.navy });
-      t(LH().heSub, L + 160, y + 35, { size: 10, color: C.gray });
-    };
-
-    if (kind === 'kabala') {
-      t('פרטים', R - 3, 338, { size: 9.5, color: C.gray });
-      t('תיק ' + d.tik + '   ·   רכב ' + (d.rechev || ''), R - 87, 338, { size: 11, bold: true });
-      hline(L, R, 345);
-      const y = amounts(374, [['סה"כ חייב במע"מ', money(d.net), false, true], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ', money(d.total) + ' ₪');
-      rect(L, y + 14, R - L, 48, C.band);
-      t('אופן התשלום', R - 10, y + 32, { size: 9.5, color: C.gray });
-      t(d.payLine || '', R - 10, y + 51, { size: 12, bold: true });
-      signature(y + 100);
+      y += 32; hline(L, R, y); y += 28;
     } else {
-      const cw = 239.5, rc = R, lc = R - cw - 20;
-      t('פרטי התיק', rc - 3, 338, { size: 10, bold: true, color: C.navy });
-      t('פרטי הרכב והאירוע', lc - 3, 338, { size: 10, bold: true, color: C.navy });
-      const right = [['המבוטח', d.mevutach], ['הסוכן', d.sochen], ['מקום הבדיקה', d.makom], ['תאריך הבדיקה', d.taarichBdika], ['תאריך הזמנה', d.taarichHazmana || 'אין']];
+      const x2 = R - 262;
+      y += 24;
+      t('פרטי התיק', R, y, { size: 10.5, bold: true, color: C.navy });
+      t('פרטי הרכב', x2, y, { size: 10.5, bold: true, color: C.navy });
+      const right = [['המבוטח', d.mevutach], ['הסוכן', d.sochen], ['מקום הבדיקה', d.makom], ['תאריך הבדיקה', d.taarichBdika]];
       const left = [['מספר רישוי', d.rechev], ['תוצר ודגם', d.tozeret], ['שנת ייצור', d.shnatYitzur], ['סוג הנזק', d.sugNezek]];
-      for (let i = 0; i < 5; i++) {
-        const y = 359 + i * 21;
-        for (const [x0, pair] of [[rc, right[i]], [lc, left[i]]]) {
+      y += 7;
+      right.forEach((r, i) => {
+        for (const [x, pair, w] of [[R, r, 238], [x2, left[i], 233]]) {
           if (!pair) continue;
-          const [k, v] = pair;
-          t(k, x0 - 3, y, { size: 9.5, color: C.gray }); t(v || '—', x0 - 87, y, { size: 11, bold: true });
-          hline(x0, x0 - cw, y + 7);
+          t(pair[0], x, y + 14, gray(9.5)); val(pair[1], x - 82, y + 14, w - 82);
+          hline(x - w, x, y + 20.5);
         }
-      }
-      const y = amounts(476, [['שכר טרחה', money(d.schar)], ['צילומים', money(d.tzilumim)], ['הוצאות משרד', money(d.hotzaot), true], ['סה"כ ללא מע"מ', money(d.net), false, true], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ לתשלום', money(d.total) + ' ₪');
-      t('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', R, y + 18, { size: 9.5, color: C.gray });
-      signature(y + 58);
+        y += 20.5;
+      });
+      y += 26;
     }
 
+    // ---- montants ----
+    const XN = L + 108;
+    const rows = kab ? [['סה"כ חייב במע"מ', d.net], ['מע"מ ' + d.vatRate + '%', d.vat]]
+      : [['שכר טרחה', d.schar], ['צילומים', d.tzilumim], ['הוצאות משרד', d.hotzaot], ['סה"כ ללא מע"מ', d.net, true], ['מע"מ ' + d.vatRate + '%', d.vat]];
+    t('פירוט', R, y, { ...gray(9.5), bold: true }); t('סכום (₪)', XN, y, { ...gray(9.5), bold: true });
+    y += 7; hline(L, R, y, C.navy, 1);
+    rows.forEach(([k, v, b]) => {
+      t(k, R, y + 15.5, { size: 11, bold: b }); t(money(v), XN, y + 15.5, { size: 11, bold: b, en: true, align: 'right' });
+      y += 22; hline(L, R, y);
+    });
+    rect(L, y + 6, R - L, 32, C.navy);
+    t(kab ? 'סה"כ' : 'סה"כ לתשלום', R - 12, y + 27, { size: 14, bold: true, color: '#fff' });
+    t(money(d.total) + ' ₪', XN, y + 27.5, { size: 16, bold: true, color: '#fff', max: 98 }); // RTL : le ₪ se place à gauche du montant
+    y += 38;
+    if (kab) {
+      t('אופן התשלום', R, y + 27, gray(9));
+      t(d.payLine || '', R, y + 44, { size: 12, bold: true, max: R - L });
+      y += 55; hline(L, R, y);
+    } else {
+      y += 17;
+      t('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', R, y, gray(9.5));
+    }
+
+    // ---- signature ----
+    const sy = Math.max(y + 78, kab ? 640 : 0);
+    t('בכבוד רב,', L + 170, sy - 34, { size: 10.5 });
+    hline(L, L + 170, sy + 6, C.ink, 0.7);
+    t(LH().heName, L + 170, sy + 21, { size: 11.5, bold: true, color: C.navy });
+    t(LH().heSub, L + 170, sy + 34, gray(9.5));
+
     // ---- pied de page ----
-    hline(L, R, 790);
-    if (logoImg) g.drawImage(logoImg, L, 796, 34, 34);
-    t('אגוד שמאי בטוח בישראל', R, 808, { size: 8, bold: true, color: C.navy });
-    t('חבר בענפים כלי רכב, אש, אלמנטרי', R, 819, { size: 8, color: C.gray });
-    t('THE ISRAEL LOSS ADJUSTERS ASSOCIATION M.L.A.A', L + 45, 808, { size: 8, bold: true, color: C.navy, en: true });
-    t('Member of Motor Cars & Fire section', L + 45, 819, { size: 8, color: C.gray, en: true });
+    hline(L, R, 784, C.navy, 1);
+    if (logoImg) g.drawImage(logoImg, L, 791, 32, 32);
+    t('THE ISRAEL LOSS ADJUSTERS ASSOCIATION M.L.A.A', L + 41, 804, { size: 7.8, bold: true, color: C.navy, en: true });
+    t('Member of Motor Cars & Fire section', L + 41, 815, { ...gray(7.8), en: true });
+    t('אגוד שמאי בטוח בישראל', R, 804, { size: 7.8, bold: true, color: C.navy });
+    t('חבר בענפים כלי רכב, אש, אלמנטרי', R, 815, gray(7.8));
     return c;
   }
 
