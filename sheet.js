@@ -65,7 +65,7 @@
     }
 
     // ---- titre ----
-    t(kab ? 'קבלה זמנית' : 'חשבון שכר טרחה', W / 2, 176, { size: 23, bold: true, color: C.navy, align: 'center' });
+    t(kab ? 'קבלה זמנית' : 'חשבון שכ"ט', W / 2, 176, { size: 22, bold: true, color: C.navy, align: 'center' });
     t('מס\' ' + ((kab ? d.kabalaNo : d.tik) || ''), W / 2, 195, { size: 13, bold: true, align: 'center' });
     if (kab) {
       g.strokeStyle = C.navy; g.lineWidth = 1; g.strokeRect(L + 0.5, 154, 54, 21);

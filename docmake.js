@@ -73,7 +73,7 @@
 
   // ---- corps ----
   function titleBlock(text, no, badge) {
-    const h = P(text, { size: 23, bold: true, color: C.navy, align: 'center' }) + P('מס\' ' + (no || ''), { size: 13, bold: true, before: 1, align: 'center' });
+    const h = P(text, { size: 22, bold: true, color: C.navy, align: 'center' }) + P('מס\' ' + (no || ''), { size: 13, bold: true, before: 1, align: 'center' });
     const box = `<w:pBdr>${['top', 'left', 'bottom', 'right'].map((q) => `<w:${q} w:val="single" w:sz="8" w:space="3" w:color="${C.navy}"/>`).join('')}</w:pBdr>`;
     const stamp = badge ? P(badge, { size: 11, bold: true, color: C.navy, align: 'center' }).replace('<w:pPr>', '<w:pPr>' + box).replace('<w:jc ', '<w:ind w:left="100" w:right="100"/><w:jc ') : P('');
     return table([60, W - 120, 60], [[{ c: P('') }, { c: h }, { c: stamp }]], { pad: 0, vpad: 0 }) + rule(14, C.navy, 8);
@@ -104,7 +104,7 @@
     const head = (x) => ({ c: P(x, { size: 10.5, bold: true, color: C.navy }), span: 2 });
     const grid = [[head('פרטי התיק'), { c: P('') }, head('פרטי הרכב')]];
     right.forEach((q, i) => grid.push([...row(...q), { c: P('') }, ...(left[i] ? row(...left[i]) : [{ c: P('') }, { c: P('') }])]));
-    return titleBlock('חשבון שכר טרחה', d.tik) + infoBlock(d) + spacer(10) +
+    return titleBlock('חשבון שכ"ט', d.tik) + infoBlock(d) + spacer(10) +
       table([82, 157, 21, 82, 157], grid, { pad: 0, vpad: 4 }) + spacer(16) +
       amounts([['שכר טרחה', money(d.schar)], ['צילומים', money(d.tzilumim)], ['הוצאות משרד', money(d.hotzaot)], ['סה"כ ללא מע"מ', money(d.net), true], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ לתשלום', money(d.total) + ' ₪') +
       P('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', { size: 9.5, color: C.gray, before: 7 }) + signature(22);
