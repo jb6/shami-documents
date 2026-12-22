@@ -61,7 +61,7 @@
       { c: offices(LH().he, g), vAlign: va },
       { c: para([run('E-mail: ', l), `<w:hyperlink r:id="rIdMail">${run(LH().email, { ...l, color: C.link, u: true })}</w:hyperlink>`], { ltr: true, align: 'center' }), vAlign: va },
       { c: offices(LH().en, l), vAlign: va }]], { pad: 0, vpad: 5 });
-    return wrap('hdr', rule(10, C.navy, 32, 'top') + names + rule(7, C.navy, 12) + addr + spacer(two ? 10 : 2));
+    return wrap('hdr', spacer(6) + names + rule(7, C.navy, 12) + addr + spacer(two ? 10 : 2));
   }
   function footerXml() {
     const g = { size: 8, color: C.gray };

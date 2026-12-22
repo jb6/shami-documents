@@ -43,7 +43,6 @@
     const gray = (size) => ({ size, color: C.gray });
 
     // ---- en-tête ----
-    rect(0, 0, W, 7, C.navy);
     t(LH().heName, R, 58, { serif: true, size: 31, bold: true, color: C.navy });
     t(LH().heSub, R, 75.5, { ...gray(14), serif: true });
     t(LH().enName, L, 57, { serif: true, size: 22, bold: true, color: C.navy, en: true });
