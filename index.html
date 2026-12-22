@@ -731,12 +731,13 @@ body.short .ctab{display:none}
 
 <script src="config.js?v=2"></script>
 <script src="lh.enc.js?v=1"></script>
+<script src="lh2.enc.js?v=1"></script>
 <script src="vendor/cfb.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="docread.js?v=5"></script>
-<script src="docmake.js?v=20"></script>
-<script src="sheet.js?v=20"></script>
+<script src="docmake.js?v=21"></script>
+<script src="sheet.js?v=21"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -775,7 +776,7 @@ const READER = (window.SHAMI_READER_URL || '').trim();
 let logoPng = null, logoImg = null, current = null, view = 'start';
 async function loadLogo() {
   if (logoPng) return;
-  const r = await fetch('logo.png?v=4'); logoPng = await r.arrayBuffer();
+  const r = await fetch('logo.png?v=6'); logoPng = await r.arrayBuffer();
   logoImg = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = URL.createObjectURL(new Blob([logoPng], { type: 'image/png' })); });
 }
 
@@ -1191,6 +1192,13 @@ $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help
     const key = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['decrypt']);
     const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(E.i) }, key, b64(E.c));
     window.LH = JSON.parse(new TextDecoder().decode(pt));
+    // Coordonnées à jour : chiffrées à part, avec une clé tirée de l'en-tête une fois celui-ci ouvert. En cas d'échec, l'en-tête d'origine reste.
+    if (window.LH.v !== 2 && window.LH2_ENC) try {
+      const N = window.LH2_ENC, seed = String(window.LH.osek).replace(/\D/g, '') + '|' + String(window.LH.email).trim().toLowerCase();
+      const m = await crypto.subtle.importKey('raw', new TextEncoder().encode(seed), 'PBKDF2', false, ['deriveKey']);
+      const k2 = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(N.s), iterations: 600000, hash: 'SHA-256' }, m, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      window.LH = { ...window.LH, ...JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(N.i) }, k2, b64(N.c)))) };
+    } catch (e) {}
     // v2 : lignes déjà mises en forme, un ou plusieurs bureaux. Sinon, ancien format : un seul bureau, à remettre en forme.
     if (window.LH.v !== 2) {
     // Un seul bureau sur le papier à en-tête : le premier de la liste.

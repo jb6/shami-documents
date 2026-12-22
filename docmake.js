@@ -67,9 +67,9 @@
     const g = { size: 8, color: C.gray };
     const he = P('איגוד השמאים בישראל', { ...g, bold: true, color: C.navy }) + P('חבר בענפים כלי רכב, אש, אלמנטרי', { ...g, before: 2 });
     const en = P('ISRAEL ADJUSTERS ASSOCIATION', { ...g, bold: true, color: C.navy, ltr: true }) + P('Member of Motor Cars & Fire section', { ...g, ltr: true, before: 2 });
-    const E = 34 * 12700;
+    const E = 38 * 12700;
     const logo = `<w:p><w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${E}" cy="${E}"/><wp:docPr id="2" name="Logo"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="2" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${E}" cy="${E}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
-    return wrap('ftr', rule(2, C.navy, 8) + table([210, 244, 45], [[{ c: he }, { c: en }, { c: logo }]], { pad: 0, vpad: 4 }) + spacer(1));
+    return wrap('ftr', rule(2, C.navy, 8) + table([210, 240, 49], [[{ c: he }, { c: en }, { c: logo }]], { pad: 0, vpad: 4 }) + spacer(1));
   }
 
   // ---- corps ----

@@ -144,11 +144,11 @@
 
     // ---- pied de page ----
     hline(L, R, 784, C.navy, 1);
-    if (logoImg) g.drawImage(logoImg, L, 791, 32, 32);
-    t('ISRAEL ADJUSTERS ASSOCIATION', L + 41, 804, { size: 7.8, bold: true, color: C.navy, en: true });
-    t('Member of Motor Cars & Fire section', L + 41, 815, { ...gray(7.8), en: true });
-    t('איגוד השמאים בישראל', R, 804, { size: 7.8, bold: true, color: C.navy });
-    t('חבר בענפים כלי רכב, אש, אלמנטרי', R, 815, gray(7.8));
+    if (logoImg) g.imageSmoothingQuality = 'high', g.drawImage(logoImg, L, 790, 38, 38);
+    t('ISRAEL ADJUSTERS ASSOCIATION', L + 48, 806, { size: 7.8, bold: true, color: C.navy, en: true });
+    t('Member of Motor Cars & Fire section', L + 48, 817, { ...gray(7.8), en: true });
+    t('איגוד השמאים בישראל', R, 806, { size: 7.8, bold: true, color: C.navy });
+    t('חבר בענפים כלי רכב, אש, אלמנטרי', R, 817, gray(7.8));
     return c;
   }
 
