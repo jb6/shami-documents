@@ -7,7 +7,7 @@
 **How it works**
 1. Upload a photo or PDF of the vehicle registration: the fields are filled in automatically by image data extraction, and stay editable.
 2. Upload the fee statement (.doc, .docx or PDF): the receipt is generated from it.
-3. Download the result as .docx or PDF. Documents are generated in the browser.
+3. Check the live preview of the document, then download it as .docx or PDF. Documents are generated in the browser.
 
 **Tech**
 - Static web app, no backend or accounts: vanilla JavaScript, HTML, CSS, Hebrew right-to-left UI, mobile-first

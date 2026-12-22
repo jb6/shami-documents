@@ -393,6 +393,33 @@ body.checking #lock{visibility:hidden}
 .rshow{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--slate5);font-weight:500}
 .rshow select{font:600 13.5px Heebo,Arial,sans-serif;border:1px solid var(--slate2);border-radius:8px;padding:3px 6px;background:#fff;color:var(--slate9);width:auto;height:auto;margin:0}
 .lockfoot{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:8px;color:#94A3B8;font-size:12.5px}
+
+/* aperçu en direct */
+.live{display:none}
+.pvbtn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border:1px solid var(--slate2);border-radius:12px;background:#fff;color:var(--pri);font:700 14px Heebo,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.pvbtn:hover{background:var(--pri-soft)}
+#pv{width:min(720px,100%);max-width:100%;height:100%;max-height:100%;margin:auto;padding:0;border:0;background:#E5E9F0}
+#pv::backdrop{background:rgba(15,23,42,.45)}
+#pv .hd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--slate2);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+#pv .hd b{font-size:16px}#pv .x{border:0;background:var(--slate1);width:38px;height:38px;border-radius:50%;cursor:pointer;color:var(--slate7)}
+#pv .pg{padding:14px;overflow:auto}#pv canvas{display:block;width:100%;height:auto;background:#fff;border-radius:3px;box-shadow:0 10px 30px -12px rgba(15,23,42,.4)}
+@media(min-width:1080px){
+  body.editing main{max-width:1160px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:start;justify-content:center}
+  body.editing .bar .in,body.editing .dock .in{max-width:1124px}
+  body.editing #hForm,body.editing #kForm{margin:0;width:100%}
+  body.editing .live{display:block;position:sticky;top:80px;height:calc(100vh - 176px);text-align:center}
+  .live canvas{height:calc(100% - 28px);width:auto;max-width:100%;aspect-ratio:595/842;background:#fff;border-radius:3px;box-shadow:0 0 0 1px var(--slate2),0 20px 44px -20px rgba(15,23,42,.35)}
+  .live p{margin:0 0 6px;height:22px;font-size:13px;color:var(--slate5)}
+  body.editing .pvbtn{display:none}
+}
+@media(max-width:480px){.dock .in::after{content:'';flex:0 0 100%;height:0;margin-top:-8px;order:1}.dock .pvbtn{height:48px;flex:none;order:2}.dock .btn.make{flex:1 1 0!important;order:2;padding:0 10px}}
+@media(max-width:374px){.dock .pvbtn span{display:none}.dock .pvbtn{width:48px;justify-content:center;padding:0}}
+/* formulaire court */
+.more{padding:0!important}.more>summary{padding:14px 18px;min-height:56px!important;gap:12px}
+.more>summary span{display:flex;flex-direction:column;text-align:right}.more>summary small{font-weight:500;color:var(--slate5);font-size:13px}
+.more .in2{display:flex;flex-direction:column;gap:12px;padding:0 18px 16px}
+body.short .ctab{display:none}
+.onlyhere{margin:8px 4px 0;font-size:12.5px;color:var(--slate5)}
 </style>
 </head>
 <body class="locked">
@@ -456,13 +483,14 @@ body.checking #lock{visibility:hidden}
           <select id="recentN" aria-label="כמה חשבונות להציג"><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="0">הכל</option></select>
         </label></div>
       <div class="rows recent" id="recent"></div>
+      <p class="onlyhere">הרשימה נשמרת במכשיר הזה בלבד</p>
     </div>
   </div>
   <div class="msg" id="startMsg" role="status" style="margin-top:12px;text-align:center"></div>
   <footer class="foot2">
     <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>הקבצים נשארים במכשיר</span>
     <span dir="ltr">© 2026 Joyce Bessis</span>
-    <span class="ver">גרסה <bdi id="appVer" class="verTxt">1.3 · 22.12.2026</bdi></span>
+    <span class="ver">גרסה <bdi id="appVer" class="verTxt">1.4 · 22.12.2026</bdi></span>
   </footer>
 </section>
 
@@ -518,8 +546,8 @@ body.checking #lock{visibility:hidden}
     </div>
   </div>
   <div class="msg" id="hMsg" role="status"></div>
-  <button class="btn next" id="toKabala" type="button" hidden>החשבון מוכן — להכין את הקבלה של התיק
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="btn next" id="toKabala" type="button" hidden>להכין קבלה לתיק הזה
+    <svg width="16" height="16" style="flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
 </section>
 
 <!-- ======== קבלה ======== -->
@@ -571,6 +599,7 @@ body.checking #lock{visibility:hidden}
   </div>
   <div class="msg" id="kMsg" role="status"></div>
 </section>
+<aside class="live" id="live" aria-label="תצוגה מקדימה"><p>תצוגה מקדימה · מתעדכן תוך כדי הקלדה</p><canvas id="livePrev"></canvas></aside>
 </main>
 
 
@@ -588,11 +617,11 @@ body.checking #lock{visibility:hidden}
     <div class="hnew">
       <div class="hnt"><span class="hbadge">חדש</span> מה השתנה</div>
       <ul>
-        <li><b>כל הפרטים בחשבון ניתנים לתיקון</b>: כתובת, תאריכים, ע.מ. ואחוז המע"מ.</li>
+        <li><b>תצוגה מקדימה</b>: במחשב המסמך מופיע ליד הטופס ומתעדכן תוך כדי הקלדה. בטלפון: הכפתור <b>תצוגה מקדימה</b>.</li>
+        <li><b>טופס קצר יותר</b>: צילומים, הוצאות משרד, מע"מ, סוג הנזק וע.מ. נמצאים תחת <b>פרטים קבועים</b>. לוחצים כדי לשנות.</li>
+        <li><b>עיצוב חדש</b> לחשבון ולקבלה, ב-PDF וב-Word.</li>
+        <li><b>כתובת ועיר</b> מתמלאות לבד מהרישיון.</li>
         <li><b>מספור קבלות משותף</b> לכל הטלפונים והמחשבים במשרד. <a href="#hs3">פרטים</a></li>
-        <li><b>חשבון שכ"ט בלי רישיון</b>: הקישור <b>או ממלאים ידנית</b> במסך הבית.</li>
-        <li><b>הודעות בפס התחתון</b>, ליד כפתור היצירה.</li>
-        <li><b>סכומים עם פסיק</b>: 1,369 ₪ במקום 1369.</li>
       </ul>
     </div>
 
@@ -602,9 +631,9 @@ body.checking #lock{visibility:hidden}
         <li>במסך הבית: <b>העלאת רישיון הרכב</b> (תמונה או PDF, בטלפון אפשר לצלם). אין רישיון? <b>או ממלאים ידנית, בלי רישיון</b>.</li>
         <li>פרטי הרישיון מתמלאים לבד ומסומנים <span class="hlx">בצהוב</span>. בודקים אותם מול הרישיון.</li>
         <li>משלימים את הסוכן, מקום הבדיקה ותאריך הבדיקה. מס' התיק והתאריך מוצעים לבד.</li>
-        <li>ב<b>סכום</b>: שכר טרחה, צילומים והוצאות. המע"מ והסה"כ מחושבים לבד.</li>
+        <li>ב<b>סכום</b>: שכר טרחה. צילומים, הוצאות ומע"מ נמצאים תחת <b>פרטים קבועים</b>. המע"מ והסה"כ מחושבים לבד.</li>
         <li>בפס התחתון: בוחרים <b>PDF</b> או <b>Word</b> ← <b>יצירת חשבון שכ"ט</b>.</li>
-        <li>אחר כך: <b>להכין את הקבלה של התיק</b> עובר ישר לשלב 2.</li>
+        <li>אחר כך: <b>להכין קבלה לתיק הזה</b> עובר ישר לשלב 2.</li>
       </ol>
     </section>
 
@@ -658,7 +687,7 @@ body.checking #lock{visibility:hidden}
         <details><summary>העליתי קבלה במקום חשבון?</summary><p>מופיעה הודעה. בשלב 2 מעלים את <b>חשבון השכ"ט</b>, לא את הקבלה.</p></details>
         <details><summary>"לא מצאתי בקובץ מס' תיק"?</summary><p>הקובץ הוא סריקה (תמונה). צריך את קובץ ה-Word או ה-PDF המקורי של החשבון.</p></details>
         <details><summary>סכום השיק שונה מהחשבון?</summary><p>מופיעה אזהרה. הקבלה יוצאת על הסכום שהתקבל בפועל.</p></details>
-        <details><summary>האם הקבצים נשלחים לאנשהו?</summary><p>לא. המסמכים נבנים בתוך הדפדפן. רק תמונות הרישיון והשיק נשלחות לקריאה אוטומטית, ולא נשמרות. למספור נשמר רק מספר הקבלה האחרון.</p></details>
+        <details><summary>האם הקבצים נשלחים לאנשהו?</summary><p>לא. המסמכים נבנים בתוך הדפדפן. רק תמונות הרישיון והשיק נשלחות לקריאה אוטומטית, ולא נשמרות אצלנו. למספור נשמר רק מספר הקבלה האחרון.</p></details>
         <details><summary>קוד הכניסה</summary><p>מקלידים פעם אחת בכל מכשיר. כפתור העין מציג את הקוד כדי לבדוק שאין טעות.</p></details>
         <details><summary>יציאה</summary><p>"יציאה" למעלה נועל את האתר במכשיר הזה. בכניסה הבאה מקלידים שוב את הקוד. רשימת הממתינים לקבלה נשמרת.</p></details>
         <details><summary>רואים גרסה ישנה של האתר?</summary><p>סוגרים את הלשונית ופותחים מחדש. מספר הגרסה מופיע בתחתית מסך הבית.</p></details>
@@ -674,8 +703,10 @@ body.checking #lock{visibility:hidden}
     <button type="button" role="radio" id="fmtPdf" data-fmt="pdf" aria-checked="true">PDF</button>
     <button type="button" role="radio" id="fmtDoc" data-fmt="docx" aria-checked="false">Word</button>
   </div>
+  <button class="pvbtn" id="pvBtn" type="button" aria-label="תצוגה מקדימה"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>תצוגה מקדימה</span></button>
   <button class="btn accent make" id="makeBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 20h16"/></svg><span id="makeLbl">יצירת קבלה</span></button>
 </div></div>
+<dialog id="pv" aria-label="תצוגה מקדימה"><div class="hd"><b>תצוגה מקדימה</b><button class="x" id="pvClose" type="button" aria-label="סגירה">✕</button></div><div class="pg"><canvas id="pvCanvas"></canvas></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <datalist id="l_sochen"></datalist><datalist id="l_makom"></datalist>
@@ -759,6 +790,7 @@ function show(which) {
   view = which;
   $('start').hidden = which !== 'start'; $('hForm').hidden = which !== 'h'; $('kForm').hidden = which !== 'k';
   dockMsg('');
+  document.body.classList.toggle('editing', which !== 'start');
   $('dock').hidden = which === 'start'; $('backBtn').hidden = which === 'start'; 
   $('dockLabel').textContent = which === 'k' ? 'סה"כ בקבלה' : 'סה"כ לתשלום';
   $('makeLbl').textContent = which === 'k' ? 'יצירת קבלה' : 'יצירת חשבון שכ"ט';
@@ -812,6 +844,7 @@ function renderRecent() {
 function vatRate() { const v = String($('h_vat').value).trim(); return v === '' ? VAT : numv('h_vat'); }
 function totals(schar, tzil, hotz) { const rate = vatRate(), net = schar + tzil + hotz, vat = Math.round(net * rate / 100); return { net, vat, total: net + vat, vatRate: rate }; }
 function drawCalc() {
+  if ($('moreSum')) $('moreSum').textContent = 'צילומים ' + money(numv('h_tzil')) + ' ₪ · משרד ' + money(numv('h_hotz')) + ' ₪ · מע"מ ' + vatRate() + '%';
   const z = numv('h_schar'), y = numv('h_tzil'), h = numv('h_hotz'), t = totals(z, y, h);
   $('c_s').textContent = money(z); $('c_z').textContent = money(y); $('c_h').textContent = money(h);
   $('c_net').textContent = money(t.net); $('c_vat').textContent = money(t.vat); $('c_tot').textContent = money(t.total); $('c_rate').textContent = t.vatRate;
@@ -865,7 +898,8 @@ function refresh() {
     if (!d) return;
     $('dockTotal').textContent = money(d.total) + ' ₪';
     const sc = Math.min(2, (window.devicePixelRatio || 1) * 0.75);
-    for (const id of kind === 'kabala' ? ['kPrev', 'kPrevM'] : ['hPrev', 'hPrevM']) if ($(id)) Sheet.drawPage(kind, d, logoImg, sc, $(id));
+    for (const id of kind === 'kabala' ? ['livePrev'] : ['livePrev']) if ($(id)) Sheet.drawPage(kind, d, logoImg, Math.max(1.5, sc), $(id));
+    if ($('pv').open) Sheet.drawPage(kind, d, logoImg, 2.5, $('pvCanvas'));
   }, 120);
 }
 document.addEventListener('input', (e) => { if (e.target.matches('input,select')) { e.target.classList.remove('bad'); if ($('dockMsg').classList.contains('err')) dockMsg(''); refresh(); } });
@@ -1098,6 +1132,21 @@ let fmt = store.get('fmt', 'pdf') === 'docx' ? 'docx' : 'pdf';
 function setFmt(f) { fmt = f; store.set('fmt', f); document.querySelectorAll('.fmt [data-fmt]').forEach((b) => b.setAttribute('aria-checked', b.dataset.fmt === f)); }
 document.querySelectorAll('.fmt [data-fmt]').forEach((b) => b.addEventListener('click', () => setFmt(b.dataset.fmt)));
 setFmt(fmt);
+// ---------- aperçu et étape suivante ----------
+$('pvBtn').addEventListener('click', () => { $('pv').showModal(); refresh(); });
+$('pvClose').addEventListener('click', () => $('pv').close());
+// formulaire court : les détails qui changent rarement sont repliés
+{
+  document.body.classList.add('short');
+  const det = document.createElement('details'); det.className = 'sect more';
+  det.innerHTML = '<summary><span>פרטים קבועים<small id="moreSum"></small></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in2"><div class="grid"></div></div>';
+  const F = (id) => $(id).closest('label.f');
+  const amt = F('h_schar').parentNode, box = det.querySelector('.grid');
+  const dateRow = F('h_bdika').parentNode;
+  const moved = ['h_tzil', 'h_hotz', 'h_vat', 'h_sug', 'h_osek'].map(F);
+  moved.forEach((x) => box.appendChild(x)); dateRow.className = '';
+  amt.className = ''; amt.closest('.sect').after(det);
+}
 $('makeBtn').addEventListener('click', () => make(fmt));
 $('toKabala').addEventListener('click', () => openKabala(current));
 
