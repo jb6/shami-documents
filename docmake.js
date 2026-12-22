@@ -83,8 +83,8 @@
     const L = (d.lechvod || []).filter(Boolean);
     const to = [P('לכבוד', { size: 9, color: C.gray }), P(L[0] || '', { size: 13.5, bold: true }), P(L.slice(1).join(', '), { size: 10.5 })];
     const kv = [['תאריך', d.date], ['מס\' תיק', d.tik], ['ע.מ.', d.osek || LH().osek]];
-    return spacer(6) + table([W - 204, 14, 80, 110], kv.map(([k, v], i) => [{ c: to[i] }, { c: P(''), side: C.rule },
-      { c: P(k, { size: 9.5, color: C.gray }) }, { c: P(v, { size: 11, bold: true, align: 'end' }) }]), { pad: 0, vpad: 3.2 }) + rule(6, C.rule, 4);
+    return spacer(6) + table([246, 14, 82, 157], kv.map(([k, v], i) => [{ c: to[i] }, { c: P(''), side: C.rule },
+      { c: P(k, { size: 9.5, color: C.gray }) }, { c: P(v, { size: 11, bold: true }) }]), { pad: 0, vpad: 3.2 }) + rule(6, C.rule, 4);
   }
   function amounts(rows, totalLabel, total) {
     const N = 108, line = { bottom: C.rule };

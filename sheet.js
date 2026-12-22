@@ -78,11 +78,11 @@
     let y = 226;
     hline(L, R, y, C.navy, 1);
     t('לכבוד', R, y + 18, gray(9));
-    t(A[0] || '', R, y + 35, { size: 13.5, bold: true, max: 275 });
-    t(A.slice(1).join(', '), R, y + 51, { size: 10.5, max: 275 });
-    vline(L + 204, y + 8, y + 58);
+    t(A[0] || '', R, y + 35, { size: 13.5, bold: true, max: 236 });
+    t(A.slice(1).join(', '), R, y + 51, { size: 10.5, max: 236 });
+    vline(R - 248, y + 8, y + 58);
     [['תאריך', d.date], ['מס\' תיק', d.tik], ['ע.מ.', d.osek || LH().osek]].forEach(([k, v], i) => {
-      t(k, L + 190, y + 18 + i * 17, gray(9.5)); t(v, L, y + 18 + i * 17, { size: 11, bold: true, align: 'left' });
+      t(k, R - 262, y + 18 + i * 17, gray(9.5)); t(v, R - 344, y + 18 + i * 17, { size: 11, bold: true, max: 150 }); // mêmes colonnes que « פרטי הרכב »
     });
     y += 66; hline(L, R, y);
 
