@@ -414,6 +414,21 @@ body.checking #lock{visibility:hidden}
 }
 @media(max-width:480px){.dock .in::after{content:'';flex:0 0 100%;height:0;margin-top:-8px;order:1}.dock .pvbtn{height:48px;flex:none;order:2}.dock .btn.make{flex:1 1 0!important;order:2;padding:0 10px}}
 @media(max-width:374px){.dock .pvbtn span{display:none}.dock .pvbtn{width:48px;justify-content:center;padding:0}}
+/* champ obligatoire vide : le message est sur le champ */
+label.f:has(input.bad)::after{content:'חובה למלא';color:var(--err);font-weight:600;font-size:13px;margin-top:-1px}
+label.f input{scroll-margin:120px 0 160px}
+/* total dans le formulaire ; sur téléphone il reste dans la barre du bas, toujours visible */
+.total{display:none}
+@media(min-width:600px){
+  .total{display:flex;align-items:baseline;justify-content:center;gap:14px;padding:18px;background:var(--pri-soft);border-top:1px solid var(--slate2);border-radius:0 0 15px 15px}
+  .total span{font-size:16px;font-weight:600;color:var(--slate7)}.total b{font-size:28px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .dock .sum{display:none}
+  .dock{padding:14px 18px calc(18px + env(safe-area-inset-bottom))}
+  .dock .in{max-width:720px}
+  .dock .btn.make{flex:1}
+  .dock .dmsg{justify-content:center;font-size:15px}
+}
+@media(min-width:1080px){body.editing .dock .in{max-width:1124px;padding-inline-end:564px}} /* sous la colonne du formulaire */
 /* formulaire court */
 .more{padding:0!important}.more>summary{padding:14px 18px;min-height:56px!important;gap:12px}
 .more>summary span{display:flex;flex-direction:column;text-align:right}.more>summary small{font-weight:500;color:var(--slate5);font-size:13px}
@@ -544,6 +559,7 @@ body.short .ctab{display:none}
         </tbody>
       </table>
     </div>
+    <div class="total"><span>סה"כ לתשלום</span><b id="hTotal">—</b></div>
   </div>
   <div class="msg" id="hMsg" role="status"></div>
   <button class="btn next" id="toKabala" type="button" hidden>להכין קבלה לתיק הזה
@@ -596,6 +612,7 @@ body.short .ctab{display:none}
           <label class="f">תאריך הקבלה<input id="k_date" type="date"></label>
         </div>
       </div>
+    <div class="total"><span>סה"כ בקבלה</span><b id="kTotal">—</b></div>
   </div>
   <div class="msg" id="kMsg" role="status"></div>
 </section>
@@ -896,7 +913,7 @@ function refresh() {
     const kind = view === 'k' ? 'kabala' : 'heshbon';
     const d = kind === 'kabala' ? (current ? kData() : null) : hData();
     if (!d) return;
-    $('dockTotal').textContent = money(d.total) + ' ₪';
+    for (const id of ['dockTotal', kind === 'kabala' ? 'kTotal' : 'hTotal']) $(id).textContent = money(d.total) + ' ₪';
     const sc = Math.min(2, (window.devicePixelRatio || 1) * 0.75);
     for (const id of kind === 'kabala' ? ['livePrev'] : ['livePrev']) if ($(id)) Sheet.drawPage(kind, d, logoImg, Math.max(1.5, sc), $(id));
     if ($('pv').open) Sheet.drawPage(kind, d, logoImg, 2.5, $('pvCanvas'));
@@ -979,11 +996,17 @@ function openNew() {
 }
 
 $('h_rechev').addEventListener('blur', () => { $('h_rechev').value = fmtPlate($('h_rechev').value); refresh(); });
+// Champs obligatoires vides : signalés sur place ; on amène le premier à l'écran
+function missing(ids) {
+  const els = ids.map($).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1);
+  els[0].focus({ preventScroll: true }); els[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+  return 'missing';
+}
 function hCheck() {
   const bad = [['h_tik', 'מס\' תיק'], ['h_mevutach', 'המבוטח'], ['h_rechev', 'מספר רישוי']].filter(([id]) => !$(id).value.trim());
   if (!numv('h_schar')) bad.push(['h_schar', 'שכר טרחה']);
   bad.forEach(([id]) => $(id).classList.add('bad'));
-  if (bad.length) { $(bad[0][0]).focus(); return 'חסר: ' + bad.map((b) => b[1]).join(', '); }
+  if (bad.length) return missing(bad.map((b) => b[0]));
   return '';
 }
 
@@ -1049,7 +1072,7 @@ function kCheck() {
   if (pay !== 'cash' && !$('k_payDate').value) bad.push(['k_payDate', $('k_payDateL').textContent]);
   if (!$('k_l1').value.trim()) bad.push(['k_l1', 'שם המשלם']);
   bad.forEach(([id]) => $(id).classList.add('bad'));
-  if (bad.length) { $(bad[0][0]).focus(); return 'חסר: ' + bad.map((b) => b[1]).join(', '); }
+  if (bad.length) return missing(bad.map((b) => b[0]));
   return '';
 }
 
@@ -1083,7 +1106,7 @@ function count(doc, f) {
 async function make(fmt) {
   const kab = view === 'k';
   const err = kab ? kCheck() : hCheck();
-  if (err) { toast(err, true); return; }
+  if (err) { dockMsg(''); return; }
   const d = kab ? kData() : hData();
   const btn = $('makeBtn'); btn.disabled = true;
   try {
