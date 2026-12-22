@@ -140,9 +140,8 @@
     // ---- signature ----
     const sy = Math.max(y + 78, kab ? 640 : 0);
     t('בכבוד רב,', L + 170, sy - 34, { size: 10.5 });
-    hline(L, L + 170, sy + 6, C.ink, 0.7);
-    t(LH().heName, L + 170, sy + 21, { size: 11.5, bold: true, color: C.navy });
-    t(LH().heSub, L + 170, sy + 34, gray(9.5));
+    t(LH().heName, L + 170, sy - 14, { size: 12.5, bold: true, color: C.navy });
+    t(LH().heSub, L + 170, sy, gray(9.5));
 
     // ---- pied de page ----
     hline(L, R, 784, C.navy, 1);

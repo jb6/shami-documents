@@ -535,7 +535,7 @@ body.short .ctab{display:none}
         <label class="f">תאריך החשבון<input id="h_date" type="date"></label>
       </div>
       <label class="f">הסוכן<input id="h_sochen" list="l_sochen" placeholder="מתחילים להקליד…"></label>
-      <label class="f">מקום הבדיקה<input id="h_makom" list="l_makom" placeholder="מוסך, עיר"></label>
+      <label class="f"><span>מקום הבדיקה <span class="req">*</span></span><input id="h_makom" list="l_makom" placeholder="מוסך, עיר"></label>
       <div class="grid"><label class="f">תאריך הבדיקה<input id="h_bdika" type="date"></label><label class="f">סוג הנזק<input id="h_sug" value="נזקים תאונתיים"></label></div>
       <label class="f">ע.מ. (מס' עוסק של המשרד)<input id="h_osek" class="ltr" inputmode="numeric"></label>
     </div>
@@ -735,8 +735,8 @@ body.short .ctab{display:none}
 <script src="vendor/jszip.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="docread.js?v=5"></script>
-<script src="docmake.js?v=9"></script>
-<script src="sheet.js?v=9"></script>
+<script src="docmake.js?v=10"></script>
+<script src="sheet.js?v=10"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -1003,7 +1003,7 @@ function missing(ids) {
   return 'missing';
 }
 function hCheck() {
-  const bad = [['h_tik', 'מס\' תיק'], ['h_mevutach', 'המבוטח'], ['h_rechev', 'מספר רישוי']].filter(([id]) => !$(id).value.trim());
+  const bad = [['h_tik', 'מס\' תיק'], ['h_mevutach', 'המבוטח'], ['h_rechev', 'מספר רישוי'], ['h_makom', 'מקום הבדיקה']].filter(([id]) => !$(id).value.trim());
   if (!numv('h_schar')) bad.push(['h_schar', 'שכר טרחה']);
   bad.forEach(([id]) => $(id).classList.add('bad'));
   if (bad.length) return missing(bad.map((b) => b[0]));
