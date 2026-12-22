@@ -142,9 +142,9 @@
     // ---- pied de page ----
     hline(L, R, 784, C.navy, 1);
     if (logoImg) g.drawImage(logoImg, L, 791, 32, 32);
-    t('THE ISRAEL LOSS ADJUSTERS ASSOCIATION M.L.A.A', L + 41, 804, { size: 7.8, bold: true, color: C.navy, en: true });
+    t('ISRAEL ADJUSTERS ASSOCIATION', L + 41, 804, { size: 7.8, bold: true, color: C.navy, en: true });
     t('Member of Motor Cars & Fire section', L + 41, 815, { ...gray(7.8), en: true });
-    t('אגוד שמאי ביטוח בישראל', R, 804, { size: 7.8, bold: true, color: C.navy });
+    t('איגוד השמאים בישראל', R, 804, { size: 7.8, bold: true, color: C.navy });
     t('חבר בענפים כלי רכב, אש, אלמנטרי', R, 815, gray(7.8));
     return c;
   }
