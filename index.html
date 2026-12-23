@@ -8,7 +8,7 @@
 <title>חשבון וקבלה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
 @font-face{font-family:Nis;font-weight:400 500;size-adjust:84%;unicode-range:U+20AA;src:url(data:font/woff2;base64,d09GMgABAAAAAAKkAA8AAAAABNgAAAJOAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgP1NUQVQqADQRCApodgE2AiQDCAsGAAQgBYMoByAMBxvcAyA+DXBypvoP0JIhRAlcLaYwPhq0bnqqy8uwno2/9QiVnOD7/V733H8DBJJIkWIh4yMk22R8ItFFhduqTlWF6XwXko2QRfv+b25/8wae7CJmiSXc8+TmmEYohRTIPGIgk0DA2zHZuiA2JQmCImWlqYEW4PFKpJOz77m3hYGGBRpGAUdeA0xFjspG2PZs1e9vgItlfi0jJhor/wvVjm7qv22xjiDixCYvkAA3ryEYcKT55ICKIgoMgtqmDm4GD0YnhrE6VaBWvxBird6dAi9DARCoNSGFQt7zTiztILTEwwpC+DLI+TT+ylTM5zKuyjmpbMRJJjp1HMAHXYSqt/9RPIIKQEBerPiCYZQQqgXaEehHHmr6gQBJQFTFX5BQQjtKoB1tGMiyYPgW7Pe/IUCIggISyEgYAkYByIDU1NxUVZcbXt6Cqcsvz8+1zpq2fPT83K/+34JqrFyY+Gz5fnP25ccjl8c//5W+rpkfly2Pv+u+N943xUCg1HP1/43u8B9TNfiwewDg49HX96BcNQVQKYFgaU7VCEByKqArU8UKvCp/OQLJMsYyWgCAkkCNHZTINbjgCqHbE5JGX6BkynuYMajQ66tU6g6VmUjqY9Bx1X3GVKxtXO0YNLoDJCcjqwCZ0mFIE4ZJ1pChnTUTJjtASo4OdGs7e0iE7uBgY68oLU1j5PojSYpsbSltQIEpam6wnTR90Cg61NdDv2s4WhrDNEc20U5eSlZGhqBvoK9GaFcn0dz4Zs6wtoKcZk1oYa+m/ORTpFVEEf8WxeUTAA==) format('woff2')}
@@ -444,6 +444,10 @@ label.f input{scroll-margin:120px 0 160px}
 .more>summary span{display:flex;flex-direction:column;text-align:right}.more>summary small{font-weight:500;color:var(--slate5);font-size:13px}
 .more .in2{display:flex;flex-direction:column;gap:12px;padding:0 18px 16px}
 body.short .ctab{display:none}
+/* sortie du formulaire, toujours visible en haut */
+.exit{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:5;display:flex;gap:8px;padding:8px 4px;margin:-4px;background:#F8FAFC}
+.exit .hbtn{height:44px;padding:0 14px;white-space:nowrap}
+.exit .hbtn.ok{background:var(--pri);border-color:var(--pri);color:#fff}.exit .hbtn.ok:hover{background:var(--pri2)}
 .onlyhere{margin:8px 4px 0;font-size:12.5px;color:var(--slate5)}
 </style>
 </head>
@@ -522,6 +526,7 @@ body.short .ctab{display:none}
 <!-- ======== חשבון חדש ======== -->
 <section id="hForm" hidden>
   <div class="ftitle"><h2>חשבון שכ"ט</h2><p class="fsub" id="hSub">ממלאים את הפרטים ומורידים</p></div>
+  <div class="exit"><button class="hbtn" id="exitH" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span id="exitLbl"></span></button><button class="hbtn ok" id="saveH" type="button" hidden>שמירה וחזרה לקבלה</button></div>
   <div class="msg banner" id="permisMsg" role="status"></div>
   <div class="panel">
     <div class="sect">
@@ -572,7 +577,7 @@ body.short .ctab{display:none}
     <div class="total"><span>סה"כ לתשלום</span><b id="hTotal">—</b></div>
   </div>
   <div class="msg" id="hMsg" role="status"></div>
-  <button class="btn next" id="toKabala" type="button" hidden>להכין קבלה לתיק הזה
+  <button class="btn next" id="toKabala" type="button" hidden><span id="toKabalaLbl">להכין קבלה לתיק הזה</span>
     <svg width="16" height="16" style="flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
 </section>
 
@@ -671,7 +676,7 @@ body.short .ctab{display:none}
       <h3><span class="hn">2</span>קבלה</h3>
       <ol class="hsteps">
         <li>במסך הבית: <b>העלאת חשבון השכ"ט</b> (Word או PDF), או בוחרים מהרשימה <b>ממתינים לקבלה</b>.</li>
-        <li>התיק, הרכב, הלקוח והסכומים נלקחים מהחשבון. לתיקון: <b>עריכת חשבון השכ"ט</b>.</li>
+        <li>התיק, הרכב, הלקוח והסכומים נלקחים מהחשבון. לתיקון: <b>עריכת חשבון השכ"ט</b>, ואז <b>שמירה וחזרה לקבלה</b> או <b>ביטול השינויים</b>.</li>
         <li>בוחרים אופן תשלום: <b>שיק</b>, <b>העברה עתידית</b>, <b>העברה</b> או <b>מזומן</b>.</li>
         <li>בשיק: מעלים צילום (לא חובה, הפרטים מתמלאים לבד) או מקלידים מס' שיק, בנק, סניף וחשבון.</li>
         <li>בודקים את <b>מס' הקבלה</b> ← <b>PDF</b> או <b>Word</b> ← <b>יצירת קבלה</b>.</li>
@@ -749,8 +754,8 @@ body.short .ctab{display:none}
 <script src="vendor/jszip.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="docread.js?v=5"></script>
-<script src="docmake.js?v=36"></script>
-<script src="sheet.js?v=36"></script>
+<script src="docmake.js?v=37"></script>
+<script src="sheet.js?v=37"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -824,13 +829,49 @@ function show(which) {
   document.body.classList.toggle('editing', which !== 'start');
   $('dock').hidden = which === 'start'; $('backBtn').hidden = which === 'start'; 
   $('dockLabel').textContent = which === 'k' ? 'סה"כ בקבלה' : 'סה"כ לתשלום';
-  $('makeLbl').textContent = which === 'k' ? 'יצירת קבלה' : 'יצירת חשבון שכ"ט';
+  $('makeLbl').textContent = which === 'k' ? ($('k_copy').checked ? 'יצירת העתק' : 'יצירת קבלה') : 'יצירת חשבון שכ"ט';
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (which === 'start') renderRecent();
+  if (which === 'h') exitBar();
   refresh();
 }
 $('manualNew').addEventListener('click', () => { msg('startMsg', ''); openNew(); $('h_rechev').focus(); });
-$('backBtn').addEventListener('click', () => { msg('startMsg', ''); show('start'); });
+$('backBtn').addEventListener('click', goHome);
+// ---------- sortir du formulaire ----------
+// from : la facture ouverte depuis un reçu (null pour une nouvelle facture). Les champs du reçu restent en place pendant l'édition.
+let from = null, hSnap = '';
+const hDirty = () => view === 'h' && JSON.stringify(hData()) !== hSnap;
+function exitBar() {
+  const d = from && hDirty();
+  $('exitLbl').textContent = !from ? 'יציאה בלי לשמור' : d ? 'ביטול השינויים' : 'חזרה לקבלה';
+  if (!from && !hDirty()) $('exitLbl').textContent = 'חזרה למסך הראשי';
+  $('saveH').hidden = !d;
+}
+function goHome() {
+  const lost = hDirty(); msg('startMsg', ''); show('start');
+  if (lost) toast('יצאתם בלי לשמור', false, { label: 'חזרה לטופס', run: () => { show('h'); exitBar(); } });
+}
+// Retour au reçu : tout ce qui y était rempli reste ; avec keep, les montants et le client suivent la facture corrigée.
+function backToReceipt(keep) {
+  const old = from; from = null;
+  if (keep) {
+    const d = current, L = (x) => { const l = x.lechvod || []; return [l[0] || '', l.length > 2 ? l[1] : '', l.length > 2 ? l[2] : (l[1] || '')]; };
+    kFacts(d);
+    if (numv('k_amount') === old.total) $('k_amount').value = d.total;
+    L(d).forEach((x, i) => { if ($('k_l' + (i + 1)).value.trim() === L(old)[i]) $('k_l' + (i + 1)).value = x; });
+  } else current = old;
+  show('k'); amtNote();
+}
+$('exitH').addEventListener('click', () => (from ? backToReceipt(current !== from) : goHome()));
+$('saveH').addEventListener('click', () => {
+  if (hCheck()) return;
+  const d = hData(); current = merged(d);
+  const all = store.get('docs', []), i = all.findIndex((x) => x.tik === from.tik);
+  if (i >= 0) { all[i] = { ...all[i], ...d }; store.set('docs', all); }
+  backToReceipt(true); toast('הפרטים עודכנו בקבלה');
+});
+// facture corrigée, avec ce que l'ancienne savait du reçu si c'est le même dossier
+function merged(d) { return from && from.tik === d.tik ? { ...from, ...d } : d; }
 
 // ---------- mémoire de l'appareil ----------
 function fillLists() {
@@ -921,6 +962,7 @@ function kData() {
 let pending = null;
 function refresh() {
   try { drawCalc(); } catch (e) {}
+  if (view === 'h') exitBar();
   clearTimeout(pending);
   pending = setTimeout(async () => {
     if (view === 'start') return;
@@ -1001,6 +1043,7 @@ async function onCheck(e) {
 
 // ---------- חשבון חדש ----------
 function openNew() {
+  from = null; ['h_schar', 'h_tzil', 'h_hotz'].forEach((id) => { $(id).value = $(id).defaultValue; });
   const last = store.get('lastTik', null);
   ['h_rechev', 'h_tozeret', 'h_shana', 'h_mevutach', 'h_l1', 'h_l2', 'h_l3', 'h_sochen', 'h_makom'].forEach((id) => { $(id).value = ''; });
   $('h_tik').value = last ? String(Number(last) + 1) : '';
@@ -1008,7 +1051,7 @@ function openNew() {
   $('h_osek').value = (window.LH || {}).osek || ''; $('h_vat').value = VAT; $('h_sug').value = 'נזקים תאונתיים';
   clearHl($('hForm')); fillLists(); $('toKabala').hidden = true; msg('hMsg', ''); msg('permisMsg', '');
   $('hSub').textContent = 'ממלאים את הפרטים ומורידים';
-  show('h'); refresh();
+  hSnap = JSON.stringify(hData()); show('h');
 }
 
 $('h_rechev').addEventListener('blur', () => { $('h_rechev').value = fmtPlate($('h_rechev').value); refresh(); });
@@ -1068,14 +1111,17 @@ function setPay(p) {
   refresh();
 }
 document.querySelectorAll('[data-pay]').forEach((b) => b.addEventListener('click', () => setPay(b.dataset.pay)));
-function openKabala(d) {
-  current = d;
-  $('kSub').textContent = 'בודקים את פרטי התשלום ומורידים';
+function kFacts(d) {
   $('kFacts').innerHTML = '';
   for (const [l, v, ltr] of [['תיק', d.tik], ['רכב', d.rechev || '—', true], ['סה"כ בחשבון', money(d.total) + ' ₪']]) {
     const r = document.createElement('div'); r.className = 'fact'; const a = document.createElement('span'); a.textContent = l; const b = document.createElement('b'); b.textContent = v; if (ltr) b.dir = 'ltr';
     r.append(a, b); $('kFacts').appendChild(r);
   }
+}
+function openKabala(d) {
+  current = d; from = null;
+  $('kSub').textContent = 'בודקים את פרטי התשלום ומורידים';
+  kFacts(d);
   clearHl($('kForm'));
   const L = d.lechvod || [];
   $('k_l1').value = L[0] || ''; $('k_l2').value = L.length > 2 ? L[1] : ''; $('k_l3').value = L.length > 2 ? L[2] : (L[1] || '');
@@ -1188,7 +1234,7 @@ async function make(fmt) {
       keepDoc(current, d.kabalaNo, d.kab); current.kabalaNo = d.kabalaNo; current.kab = d.kab;
     } else {
       store.set('lastTik', d.tik); remember('sochen', d.sochen); remember('makom', d.makom);
-      keepDoc(d, null); current = d; $('toKabala').hidden = false;
+      keepDoc(d, null); current = merged(d); hSnap = JSON.stringify(hData()); $('toKabala').hidden = false; $('toKabalaLbl').textContent = from ? 'חזרה לקבלה' : 'להכין קבלה לתיק הזה'; exitBar();
     }
   } catch (e) { console.error(e); toast('משהו השתבש בהכנת הקובץ. נסו שוב.', true); }
   finally { btn.disabled = false; }
@@ -1203,7 +1249,7 @@ function editHeshbon(d) {
   if (d.schar) set('h_schar', d.schar); if (d.tzilumim != null) set('h_tzil', d.tzilumim); if (d.hotzaot != null) set('h_hotz', d.hotzaot);
   const L = d.lechvod || []; if (L[0] && L[0] !== d.mevutach) set('h_l1', L[0]); set('h_l2', L.length > 2 ? L[1] : ''); set('h_l3', L.length > 2 ? L[2] : (L[1] || ''));
   $('hSub').textContent = 'עריכת חשבון קיים — תיק ' + d.tik;
-  refresh();
+  from = d; hSnap = JSON.stringify(hData()); exitBar(); refresh();
 }
 $('recentN').addEventListener('change', (e) => { store.set('recentN', Number(e.target.value)); renderRecent(); });
 $('editH').addEventListener('click', () => { if (current) editHeshbon(current); });
@@ -1227,7 +1273,7 @@ $('pvClose').addEventListener('click', () => $('pv').close());
   amt.className = ''; amt.closest('.sect').after(det);
 }
 $('makeBtn').addEventListener('click', () => make(fmt));
-$('toKabala').addEventListener('click', () => openKabala(current));
+$('toKabala').addEventListener('click', () => (from ? backToReceipt(true) : openKabala(current)));
 
 renderRecent();
 $('helpBtn').addEventListener('click', () => { try { $('help').showModal(); } catch (e) { $('help').setAttribute('open', ''); } });

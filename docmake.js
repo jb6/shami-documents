@@ -1,7 +1,7 @@
 // Fabrication des documents Word (.docx) — חשבון שכ"ט et קבלה
 (function (root) {
-  const C = { navy: '00007B', ink: '00007B', gray: '00007B', rule: 'A9A9BE', link: '00007B' };
-  const HEAD = '00007B', BODY = '0A0A48'; // papier à en-tête et signature ; texte du document
+  const C = { navy: '000080', ink: '000080', gray: '000080', rule: 'A9A9BE', link: '000080' };
+  const HEAD = '000080', BODY = '0A0A48'; // papier à en-tête et signature ; texte du document
   const tone = (c) => { C.navy = C.ink = C.gray = c; };
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '', creator: '' };
@@ -59,8 +59,8 @@
     const offices = (list, st) => list.slice(0, 2).map((o, i) => P([o[0], o[1]].filter(Boolean).join(' · '), { ...st, before: i ? 12 : 0 }) + P(o[2], { ...st, before: list.length > 1 ? 1 : 3 })).join('') || P('');
     const two = LH().he.length > 1, va = two ? 'center' : 'bottom';
     const names = table([W / 2, W / 2], [[
-      { c: P(LH().heName, { font: SERIF, size: 29, bold: true, color: C.navy }) + P(LH().heSub, { font: SERIF, size: 13, color: C.gray }), vAlign: 'bottom' },
-      { c: P(LH().enName, { font: SERIF, size: 21, bold: true, color: C.navy, ltr: true }) + P(LH().enSub, { font: SERIF, size: 11.5, color: C.gray, ltr: true }), vAlign: 'bottom' }]], { pad: 0, vpad: 2 });
+      { c: P(LH().heName, { font: SERIF, size: 27, bold: true, color: C.navy }) + P(LH().heSub, { font: SERIF, size: 14, color: C.gray }), vAlign: 'bottom' },
+      { c: P(LH().enName, { font: SERIF, size: 23, bold: true, color: C.navy, ltr: true }) + P(LH().enSub, { font: SERIF, size: 14, color: C.gray, ltr: true }), vAlign: 'bottom' }]], { pad: 0, vpad: 2 });
     const addr = table(two ? [187, 125, 187] : [184, 131, W - 315], [[
       { c: offices(LH().he, g), vAlign: va },
       { c: para([run('E-mail: ', l), `<w:hyperlink r:id="rIdMail">${run(LH().email, { ...l, color: C.link, u: true })}</w:hyperlink>`], { ltr: true, align: 'center' }), vAlign: va },

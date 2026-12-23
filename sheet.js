@@ -1,10 +1,11 @@
 // PDF des documents : la page A4 est dessinée sur un canvas (le navigateur gère l'hébreu), puis mise dans un PDF
 (function (root) {
   const W = 595.28, H = 841.89, SCALE = 4; // points, ~288 dpi
-  const C = { navy: '#00007B', ink: '#00007B', gray: '#00007B', rule: '#A9A9BE', link: '#00007B' };
-  const HEAD = '#00007B', BODY = '#0A0A48'; // papier à en-tête et signature ; texte du document
-  const tone = (c) => { C.navy = C.ink = C.gray = c; };
-  const FONT = 'Nis, "Frank Ruhl Libre", FrankRuehl, "Times New Roman", serif'; // une seule police dans tout le document
+  const C = { navy: '#000080', ink: '#000080', gray: '#000080', rule: '#A9A9BE', link: '#000080' };
+  const HEAD = '#000080', BODY = '#0A0A48'; // papier à en-tête et signature ; texte du document
+  const tone = (c) => { C.navy = C.ink = C.gray = c; FONT = c === HEAD ? PAPER : TEXT; };
+  const TEXT = 'Nis, "Frank Ruhl Libre", FrankRuehl, "Times New Roman", serif', PAPER = '"Times New Roman", Tinos, serif'; // texte du document ; papier à en-tête et signature, comme l'en-tête d'origine
+  let FONT = TEXT;
   const L = 50, R = 545;
 
   const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '' };
@@ -46,10 +47,10 @@
 
     // ---- en-tête ----
     tone(HEAD);
-    t(LH().heName, R, 58, { size: 31, bold: true, color: C.navy });
+    t(LH().heName, R, 58, { size: 27, bold: true, color: C.navy });
     t(LH().heSub, R, 75.5, { ...gray(14) });
-    t(LH().enName, L, 57, { size: 22, bold: true, color: C.navy, en: true });
-    t(LH().enSub, L, 75, { ...gray(12), en: true });
+    t(LH().enName, L, 58, { size: 23, bold: true, color: C.navy, en: true });
+    t(LH().enSub, L, 75.5, { ...gray(14), en: true });
     hline(L, R, 88, C.navy, 1.4);
     // un bloc de deux lignes par bureau (adresse, puis téléphones), l'hébreu à droite et l'anglais à gauche
     const two = LH().he.length > 1, y0 = two ? 102.5 : 104, dy = two ? 11 : 13.5, gap = 33, my = two ? 124.5 : 117.5;
@@ -188,7 +189,7 @@
     return new Blob(parts, { type: 'application/pdf' });
   }
 
-  const fonts = async () => { try { await Promise.all(['400 ', '500 ', 'bold '].map((w) => w + '14px "Frank Ruhl Libre"').concat(['400 14px Nis', 'bold 14px Nis']).map((f) => document.fonts.load(f, 'אבג Abc 123 ₪'))); } catch (e) {} };
+  const fonts = async () => { try { await Promise.all(['400 ', '500 ', 'bold '].map((w) => w + '14px "Frank Ruhl Libre"').concat(['400 14px Nis', 'bold 14px Nis', '400 14px Tinos', 'bold 14px Tinos']).map((f) => document.fonts.load(f, 'אבג Abc 123 ₪'))); } catch (e) {} };
   async function makePdf(kind, d, logoImg) {
     await fonts();
     return canvasToPdf(drawPage(kind, d, logoImg), root.DocMake.pack({ ...d, kind }), kind === 'kabala' ? 'קבלה ' + d.tik : 'חשבון שכט ' + d.tik);
