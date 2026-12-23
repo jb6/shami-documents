@@ -382,7 +382,7 @@ body.checking #lock{visibility:hidden}
 .copyrow input[type=checkbox]{-webkit-appearance:none;appearance:none;width:22px;height:22px;min-height:0;margin:0;padding:0;flex:none;border:2px solid #94A3B8;border-radius:6px;background:#fff;cursor:pointer;display:grid;place-content:center}
 .copyrow input[type=checkbox]:checked{background:var(--pri);border-color:var(--pri)}
 .copyrow input[type=checkbox]:checked::after{content:'';width:5px;height:10px;margin-top:-2px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.copyrow span{display:flex;flex-direction:column;line-height:1.35}.copyrow b{font-size:15px}.copyrow small{font-size:13px;color:var(--mute)}
+.copyrow span{font-size:15px;font-weight:600;line-height:1.35}
 .copyrow:has(input:checked){border-color:var(--pri);background:#F5F6FF}
 .amtnote{display:block;margin-top:6px;font-size:13px;color:#B45309;font-weight:500}
 .rrow{padding:0;gap:0;cursor:default}
@@ -607,7 +607,7 @@ body.short .ctab{display:none}
 
       <div class="sect">
         <div class="st">לכבוד</div>
-        <p class="legend">הפרטים <span class="hlx">בצהוב</span> מולאו לבד מחשבון השכ"ט. כדאי לבדוק.</p>
+        <p class="legend">הפרטים <span class="hlx">בצהוב</span> מולאו אוטומטית מחשבון השכ"ט. כדאי לבדוק.</p>
         <label class="f">שם המשלם<input id="k_l1"></label>
         <div class="grid"><label class="f">כתובת<input id="k_l2"></label><label class="f">עיר<input id="k_l3"></label></div>
       </div>
@@ -618,7 +618,7 @@ body.short .ctab{display:none}
           <label class="f"><span>מס' קבלה <span class="req">*</span></span><input id="k_no" inputmode="numeric"><span class="amtnote" id="noNote" style="white-space:nowrap" hidden></span></label>
           <label class="f">תאריך הקבלה<input id="k_date" type="date"></label>
         </div>
-        <label class="copyrow"><input type="checkbox" id="k_copy"><span><b>העתק</b><small>לקבלה שכבר נמסרה ומפיקים אותה שוב. בלי סימון כתוב "מקור".</small></span></label>
+        <label class="copyrow"><input type="checkbox" id="k_copy"><span>לכתוב "העתק" במקום "מקור"</span></label>
         <span class="amtnote" id="copyNote" style="color:var(--mute)" hidden></span>
       </div>
     <div class="total"><span>סה"כ בקבלה</span><b id="kTotal">—</b></div>
@@ -710,7 +710,7 @@ body.short .ctab{display:none}
       <div class="hfaq">
         <details><summary>הפרטים מהרישיון לא התמלאו?</summary><p>התמונה לא ברורה או חתוכה. מעלים תמונה חדה יותר, או מקלידים ידנית.</p></details>
         <details><summary>אין לי תמונה של הרישיון</summary><p>במסך הבית לוחצים <b>או ממלאים ידנית, בלי רישיון</b>, וממלאים את הפרטים.</p></details>
-        <details><summary>איך מפיקים העתק של קבלה?</summary><p>מעלים בשלב 2 את קובץ הקבלה (או את חשבון השכ"ט) ומסמנים <b>העתק</b>. המספר והפרטים של הקבלה המקורית נשמרים, ובמסמך כתוב "העתק" במקום "מקור". בלי סימון כתוב תמיד "מקור".</p></details>
+        <details><summary>איך מפיקים העתק של קבלה?</summary><p>מעלים בשלב 2 את קובץ הקבלה (או את חשבון השכ"ט) ומסמנים <b>לכתוב "העתק" במקום "מקור"</b>. המספר והפרטים של הקבלה המקורית נשמרים, ובמסמך כתוב "העתק" במקום "מקור". בלי סימון כתוב תמיד "מקור".</p></details>
         <details><summary>"לא מצאתי בקובץ מס' תיק"?</summary><p>הקובץ הוא סריקה (תמונה). צריך את קובץ ה-Word או ה-PDF המקורי של החשבון.</p></details>
         <details><summary>סכום השיק שונה מהחשבון?</summary><p>מופיעה אזהרה. הקבלה יוצאת על הסכום שהתקבל בפועל.</p></details>
         <details><summary>האם הקבצים נשלחים לאנשהו?</summary><p>לא. המסמכים נבנים בתוך הדפדפן. רק תמונות הרישיון והשיק נשלחות לקריאה אוטומטית, ולא נשמרות אצלנו. למספור נשמר רק מספר הקבלה האחרון.</p></details>
@@ -1031,7 +1031,7 @@ async function readFile(f) {
     if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
     const r = await DocRead.readDoc(await f.arrayBuffer(), { CFB, JSZip, pdfjs: window.pdfjsLib });
     const d = r.meta || DocRead.parseHeshbon(r.text);
-    if (d.kind === 'kabala' && (!r.meta || !d.kabalaNo || !d.total)) { msg('startMsg', 'זה קובץ של קבלה, ואי אפשר לקרוא ממנו את הפרטים. להעתק: פותחים את חשבון השכ"ט ומסמנים "העתק".', 'err'); return; }
+    if (d.kind === 'kabala' && (!r.meta || !d.kabalaNo || !d.total)) { msg('startMsg', 'זה קובץ של קבלה, ואי אפשר לקרוא ממנו את הפרטים. להעתק: פותחים את חשבון השכ"ט ומסמנים לכתוב "העתק".', 'err'); return; }
     // קובץ קבלה : להפקת העתק
     if (d.kind === 'kabala') {
       const L = d.lechvod || [];
