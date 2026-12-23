@@ -130,8 +130,8 @@
     });
     t(kab ? 'סה"כ' : 'סה"כ לתשלום', XN + 18, y + 26, { size: 14, bold: true, color: C.navy, align: 'left' }); // juste à côté du montant
     // RTL : le ₪ se place à gauche du montant
-    const tw = t(money(d.total) + ' ₪', XN, y + 26, { size: 17, bold: true, color: C.navy, max: XN - L });
-    hline(XN - tw, XN, y + 31, C.navy, 0.8); hline(XN - tw, XN, y + 33.2, C.navy, 0.8); // double trait : total final
+    const tw = t(money(d.total) + ' ₪', XN, y + 26, { size: 16, bold: true, color: C.navy, max: XN - L });
+    hline(XN - tw, XN, y + 30.7, C.navy, 0.8); hline(XN - tw, XN, y + 32.9, C.navy, 0.8); // double trait : total final
     y += 38;
     // bas de page : même intervalle entre le total, la phrase, la signature et le pied de page
     const FOOT = 775, under = y - 4.5, gapY = (FOOT - under - (kab ? 30 : 9.5) - 50) / 3;

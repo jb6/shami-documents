@@ -96,7 +96,7 @@
     const tr = [[{ c: P('פירוט', { size: 9.5, bold: true, color: C.gray }), bottom: C.navy, bsz: 8 }, { c: P('סכום (₪)', { size: 9.5, bold: true, color: C.gray }), bottom: C.navy, bsz: 8 }]];
     rows.forEach(([l, v, b]) => tr.push([{ c: P(l, { size: 11, bold: !!b }), ...line }, { c: P(v, { size: 11, bold: !!b }), ...line }]));
     // double trait sous le montant : bordure de cellule (un soulignement se casserait au changement de police du ₪)
-    const ts = 17, TW = Math.min(N, [...total].reduce((a, c) => a + (/\d/.test(c) ? 0.5 : c === '₪' ? 0.74 : 0.25), 0) * ts + 3);
+    const ts = 16, TW = Math.min(N, [...total].reduce((a, c) => a + (/\d/.test(c) ? 0.5 : c === '₪' ? 0.74 : 0.25), 0) * ts + 1.5);
     const bar = [[{ c: P(totalLabel, { size: 14, bold: true, color: C.navy, align: 'end' }) }, { c: P('') }, { c: P(total, { size: ts, bold: true, color: C.navy }), dbl: C.navy }, { c: P('') }]];
     return table([W - N, N], tr, { pad: 0, vpad: 3.8 }) + spacer(6) + table([W - N - 18, 18, TW, Math.max(0.5, N - TW)], bar, { pad: 0, vpad: 2 });
   }
