@@ -24,6 +24,7 @@
       g.direction = o.en ? 'ltr' : 'rtl';
       g.textAlign = o.align || (o.en ? 'left' : 'right');
       g.fillText(s, x, y);
+      return g.measureText(s).width;
     };
     // valeur sur une ligne, ou sur deux si elle est vraiment trop longue
     const val = (s, x, y, max) => {
@@ -123,9 +124,10 @@
       t(k, R, y + 15.5, { size: 11, bold: b }); t(money(v), XN, y + 15.5, { size: 11, bold: b, en: true, align: 'right' });
       y += 22; hline(L, R, y);
     });
-    rect(L, y + 6, R - L, 32, C.navy);
-    t(kab ? 'סה"כ' : 'סה"כ לתשלום', R - 12, y + 27, { size: 14, bold: true, color: '#fff' });
-    t(money(d.total) + ' ₪', XN, y + 27.5, { size: 16, bold: true, color: '#fff', max: 98 }); // RTL : le ₪ se place à gauche du montant
+    t(kab ? 'סה"כ' : 'סה"כ לתשלום', R, y + 28, { size: 17, bold: true, color: C.navy });
+    // RTL : le ₪ se place à gauche du montant
+    const tw = t(money(d.total) + ' ₪', XN, y + 28, { size: 21, bold: true, color: C.navy, max: XN - L });
+    hline(XN - tw, XN, y + 33.5, C.navy, 0.9); hline(XN - tw, XN, y + 36, C.navy, 0.9); // double trait : total final
     y += 38;
     if (kab) {
       t('אופן התשלום', R, y + 27, gray(9));

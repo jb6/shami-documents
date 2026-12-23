@@ -11,7 +11,7 @@
     const sz = Math.round((o.size || 11) * (o.font || o.size >= 14 ? 1 : 1.06) * 2);
     return `<w:r><w:rPr><w:rFonts w:ascii="${o.font || 'Times New Roman'}" w:hAnsi="${o.font || 'Times New Roman'}" w:cs="${o.font || 'Times New Roman'}"/>` +
       (o.bold ? '<w:b/><w:bCs/>' : '') + `<w:color w:val="${o.color || C.ink}"/>` +
-      `<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>` + (o.u ? '<w:u w:val="single"/>' : '') + (o.ltr ? '' : '<w:rtl/>') +
+      `<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>` + (o.u ? `<w:u w:val="${o.u === true ? 'single' : o.u}"/>` : '') + (o.ltr ? '' : '<w:rtl/>') +
       `</w:rPr><w:t xml:space="preserve">${esc(text)}</w:t></w:r>`;
   }
   // align : 'start' = droite en hébreu (gauche en LTR), 'center', 'end' = gauche en hébreu (droite en LTR)
@@ -90,8 +90,8 @@
     const N = 108, line = { bottom: C.rule };
     const tr = [[{ c: P('פירוט', { size: 9.5, bold: true, color: C.gray }), bottom: C.navy, bsz: 8 }, { c: P('סכום (₪)', { size: 9.5, bold: true, color: C.gray }), bottom: C.navy, bsz: 8 }]];
     rows.forEach(([l, v, b]) => tr.push([{ c: P(l, { size: 11, bold: !!b }), ...line }, { c: P(v, { size: 11, bold: !!b }), ...line }]));
-    const bar = [[{ c: P(totalLabel, { size: 14, bold: true, color: 'FFFFFF', ind: 12 }), fill: C.navy }, { c: P(total, { size: 16, bold: true, color: 'FFFFFF' }), fill: C.navy }]];
-    return table([W - N, N], tr, { pad: 0, vpad: 3.8 }) + spacer(6) + table([W - N, N], bar, { pad: 0, vpad: 7 });
+    const bar = [[{ c: P(totalLabel, { size: 17, bold: true, color: C.navy }) }, { c: P(total, { size: total.length > 10 ? 17 : 21, bold: true, color: C.navy, u: 'double' }) }]];
+    return table([W - N, N], tr, { pad: 0, vpad: 3.8 }) + spacer(6) + table([W - N, N], bar, { pad: 0, vpad: 4 });
   }
   function signature(gap) {
     const s = P('בכבוד רב,', { size: 10.5, after: 9 });
