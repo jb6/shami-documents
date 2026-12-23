@@ -3,9 +3,8 @@
   const W = 595.28, H = 841.89, SCALE = 4; // points, ~288 dpi
   const C = { navy: '#000080', ink: '#000080', gray: '#000080', rule: '#A9A9BE', link: '#000080' };
   const HEAD = '#000080', BODY = '#0A0A48'; // papier à en-tête et signature ; texte du document
-  const tone = (c) => { C.navy = C.ink = C.gray = c; FONT = c === HEAD ? PAPER : TEXT; };
-  const TEXT = 'Nis, "Frank Ruhl Libre", FrankRuehl, "Times New Roman", serif', PAPER = '"Times New Roman", Tinos, serif'; // texte du document ; papier à en-tête et signature, comme l'en-tête d'origine
-  let FONT = TEXT;
+  const tone = (c) => { C.navy = C.ink = C.gray = c; };
+  const FONT = 'Nis, "Times New Roman", Tinos, serif'; // police du papier à en-tête d'origine, dans tout le document (Nis : signe ₪)
   const L = 50, R = 545;
 
   const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '' };
@@ -189,7 +188,7 @@
     return new Blob(parts, { type: 'application/pdf' });
   }
 
-  const fonts = async () => { try { await Promise.all(['400 ', '500 ', 'bold '].map((w) => w + '14px "Frank Ruhl Libre"').concat(['400 14px Nis', 'bold 14px Nis', '400 14px Tinos', 'bold 14px Tinos']).map((f) => document.fonts.load(f, 'אבג Abc 123 ₪'))); } catch (e) {} };
+  const fonts = async () => { try { await Promise.all(['400 14px Nis', 'bold 14px Nis', '400 14px Tinos', 'bold 14px Tinos'].map((f) => document.fonts.load(f, 'אבג Abc 123 ₪'))); } catch (e) {} };
   async function makePdf(kind, d, logoImg) {
     await fonts();
     return canvasToPdf(drawPage(kind, d, logoImg), root.DocMake.pack({ ...d, kind }), kind === 'kabala' ? 'קבלה ' + d.tik : 'חשבון שכט ' + d.tik);

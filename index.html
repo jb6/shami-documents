@@ -8,7 +8,8 @@
 <title>חשבון וקבלה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+<meta name="build" content="38">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
 @font-face{font-family:Nis;font-weight:400 500;size-adjust:84%;unicode-range:U+20AA;src:url(data:font/woff2;base64,d09GMgABAAAAAAKkAA8AAAAABNgAAAJOAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgP1NUQVQqADQRCApodgE2AiQDCAsGAAQgBYMoByAMBxvcAyA+DXBypvoP0JIhRAlcLaYwPhq0bnqqy8uwno2/9QiVnOD7/V733H8DBJJIkWIh4yMk22R8ItFFhduqTlWF6XwXko2QRfv+b25/8wae7CJmiSXc8+TmmEYohRTIPGIgk0DA2zHZuiA2JQmCImWlqYEW4PFKpJOz77m3hYGGBRpGAUdeA0xFjspG2PZs1e9vgItlfi0jJhor/wvVjm7qv22xjiDixCYvkAA3ryEYcKT55ICKIgoMgtqmDm4GD0YnhrE6VaBWvxBird6dAi9DARCoNSGFQt7zTiztILTEwwpC+DLI+TT+ylTM5zKuyjmpbMRJJjp1HMAHXYSqt/9RPIIKQEBerPiCYZQQqgXaEehHHmr6gQBJQFTFX5BQQjtKoB1tGMiyYPgW7Pe/IUCIggISyEgYAkYByIDU1NxUVZcbXt6Cqcsvz8+1zpq2fPT83K/+34JqrFyY+Gz5fnP25ccjl8c//5W+rpkfly2Pv+u+N943xUCg1HP1/43u8B9TNfiwewDg49HX96BcNQVQKYFgaU7VCEByKqArU8UKvCp/OQLJMsYyWgCAkkCNHZTINbjgCqHbE5JGX6BkynuYMajQ66tU6g6VmUjqY9Bx1X3GVKxtXO0YNLoDJCcjqwCZ0mFIE4ZJ1pChnTUTJjtASo4OdGs7e0iE7uBgY68oLU1j5PojSYpsbSltQIEpam6wnTR90Cg61NdDv2s4WhrDNEc20U5eSlZGhqBvoK9GaFcn0dz4Zs6wtoKcZk1oYa+m/ORTpFVEEf8WxeUTAA==) format('woff2')}
@@ -406,6 +407,17 @@ body.checking #lock{visibility:hidden}
 
 /* aperçu en direct */
 .live{display:none}
+.live canvas{display:block;margin:0 auto;height:auto;width:min(100%,calc((100vh - 204px)*.7066));background:#fff;border-radius:3px;box-shadow:0 0 0 1px var(--slate2),0 20px 44px -20px rgba(15,23,42,.35)}
+.live p{margin:0 0 6px;height:22px;font-size:13px;color:var(--slate5);text-align:center}
+/* l'aperçu s'affiche toujours tout seul : à côté du formulaire, ou dessous quand la fenêtre est étroite */
+@media(max-width:819px){body.editing .live{display:block;max-width:720px;margin:20px auto 0}.live canvas{width:100%}}
+@media(min-width:820px) and (max-width:1079px){
+  body.editing main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+  body.editing #hForm,body.editing #kForm{margin:0;width:100%}
+  body.editing .live{display:block;position:sticky;top:80px}
+  body.editing .bar .in,body.editing .dock .in{max-width:none}
+  body.editing .pvbtn{display:none}
+}
 .pvbtn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border:1px solid var(--slate2);border-radius:12px;background:#fff;color:var(--pri);font:700 14px Heebo,Arial,sans-serif;cursor:pointer;white-space:nowrap}
 .pvbtn:hover{background:var(--pri-soft)}
 #pv{width:min(720px,100%);max-width:100%;height:100%;max-height:100%;margin:auto;padding:0;border:0;background:#E5E9F0}
@@ -417,9 +429,7 @@ body.checking #lock{visibility:hidden}
   body.editing main{max-width:1160px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:start;justify-content:center}
   body.editing .bar .in,body.editing .dock .in{max-width:1124px}
   body.editing #hForm,body.editing #kForm{margin:0;width:100%}
-  body.editing .live{display:block;position:sticky;top:80px;height:calc(100vh - 176px);text-align:center}
-  .live canvas{height:calc(100% - 28px);width:auto;max-width:100%;aspect-ratio:595/842;background:#fff;border-radius:3px;box-shadow:0 0 0 1px var(--slate2),0 20px 44px -20px rgba(15,23,42,.35)}
-  .live p{margin:0 0 6px;height:22px;font-size:13px;color:var(--slate5)}
+  body.editing .live{display:block;position:sticky;top:80px}
   body.editing .pvbtn{display:none}
 }
 @media(max-width:480px){.dock .in::after{content:'';flex:0 0 100%;height:0;margin-top:-8px;order:1}.dock .pvbtn{height:48px;flex:none;order:2}.dock .btn.make{flex:1 1 0!important;order:2;padding:0 10px}}
@@ -755,7 +765,7 @@ body.short .ctab{display:none}
 <script src="vendor/pdf.min.js"></script>
 <script src="docread.js?v=5"></script>
 <script src="docmake.js?v=37"></script>
-<script src="sheet.js?v=37"></script>
+<script src="sheet.js?v=38"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -1276,6 +1286,17 @@ $('makeBtn').addEventListener('click', () => make(fmt));
 $('toKabala').addEventListener('click', () => (from ? backToReceipt(true) : openKabala(current)));
 
 renderRecent();
+// Nouvelle version en ligne : la page se recharge seule, uniquement depuis l'écran d'accueil et une seule fois par version.
+async function checkBuild() {
+  if (view !== 'start' || document.hidden) return;
+  try {
+    const mine = document.querySelector('meta[name=build]').content;
+    const x = (await (await fetch(location.pathname, { cache: 'no-cache' })).text()).match(/name="build" content="(\d+)"/);
+    if (!x || Number(x[1]) <= Number(mine) || view !== 'start' || sessionStorage.getItem('build') === x[1]) return;
+    sessionStorage.setItem('build', x[1]); location.reload();
+  } catch (e) {}
+}
+checkBuild(); document.addEventListener('visibilitychange', checkBuild);
 $('helpBtn').addEventListener('click', () => { try { $('help').showModal(); } catch (e) { $('help').setAttribute('open', ''); } });
 $('helpClose').addEventListener('click', () => $('help').close());
 $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help').close(); });
