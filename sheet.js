@@ -130,9 +130,9 @@
     hline(XN - tw, XN, y + 33.5, C.navy, 0.9); hline(XN - tw, XN, y + 36, C.navy, 0.9); // double trait : total final
     y += 38;
     if (kab) {
-      t('אופן התשלום', R, y + 27, gray(9));
-      t(d.payLine || '', R, y + 44, { size: 12, regular: true, max: R - L });
-      y += 55; hline(L, R, y);
+      const pw = t('אופן התשלום', R, y + 42, gray(9)); hline(R - pw, R, y + 44.2, C.navy, 0.6);
+      t(d.payLine || '', R, y + 60, { size: 12, regular: true, max: R - L });
+      y += 70;
     } else {
       y += 17;
       t('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', R, y, gray(9.5));
