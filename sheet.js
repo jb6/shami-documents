@@ -128,13 +128,13 @@
       t(k, R, y + 15.5, { size: 11, bold: b }); t(money(v), XN, y + 15.5, { size: 11, bold: b, en: true, align: 'right' });
       y += 22; hline(L, R, y);
     });
-    t(kab ? 'סה"כ' : 'סה"כ לתשלום', XN + 22, y + 28, { size: 17, bold: true, color: C.navy, align: 'left' }); // juste à côté du montant
+    t(kab ? 'סה"כ' : 'סה"כ לתשלום', XN + 18, y + 26, { size: 14, bold: true, color: C.navy, align: 'left' }); // juste à côté du montant
     // RTL : le ₪ se place à gauche du montant
-    const tw = t(money(d.total) + ' ₪', XN, y + 28, { size: 21, bold: true, color: C.navy, max: XN - L });
-    hline(XN - tw, XN, y + 33.5, C.navy, 0.9); hline(XN - tw, XN, y + 36, C.navy, 0.9); // double trait : total final
+    const tw = t(money(d.total) + ' ₪', XN, y + 26, { size: 17, bold: true, color: C.navy, max: XN - L });
+    hline(XN - tw, XN, y + 31, C.navy, 0.8); hline(XN - tw, XN, y + 33.2, C.navy, 0.8); // double trait : total final
     y += 38;
     // bas de page : même intervalle entre le total, la phrase, la signature et le pied de page
-    const FOOT = 775, under = y - 2, gapY = (FOOT - under - (kab ? 30 : 9.5) - 50) / 3;
+    const FOOT = 775, under = y - 4.5, gapY = (FOOT - under - (kab ? 30 : 9.5) - 50) / 3;
     y = under + gapY;
     if (kab) {
       y += 9;
