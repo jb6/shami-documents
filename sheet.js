@@ -158,9 +158,9 @@
     hline(L, R, FOOT, C.navy, 1);
     if (logoImg) g.imageSmoothingQuality = 'high', g.drawImage(logoImg, L, 781, 46, 46);
     t('ISRAEL ADJUSTERS ASSOCIATION', L + 57, 801, { size: 9.2, bold: true, color: C.navy, en: true });
-    t('Member of Motor Cars & Fire section', L + 57, 814, { ...gray(9), en: true });
+    t('Member of the Motor and Property branches', L + 57, 814, { ...gray(9), en: true });
     t('איגוד השמאים בישראל', R, 801, { size: 12.2, bold: true, color: C.navy });
-    t('חבר בענפים כלי רכב, אש, אלמנטרי', R, 814.5, gray(10.3));
+    t('חבר בענפים: רכב ורכוש', R, 814.5, gray(10.3));
     return c;
   }
 
