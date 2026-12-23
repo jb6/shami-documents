@@ -124,7 +124,7 @@
       t(k, R, y + 15.5, { size: 11, bold: b }); t(money(v), XN, y + 15.5, { size: 11, bold: b, en: true, align: 'right' });
       y += 22; hline(L, R, y);
     });
-    t(kab ? 'סה"כ' : 'סה"כ לתשלום', R, y + 28, { size: 17, bold: true, color: C.navy });
+    t(kab ? 'סה"כ' : 'סה"כ לתשלום', XN + 22, y + 28, { size: 17, bold: true, color: C.navy, align: 'left' }); // juste à côté du montant
     // RTL : le ₪ se place à gauche du montant
     const tw = t(money(d.total) + ' ₪', XN, y + 28, { size: 21, bold: true, color: C.navy, max: XN - L });
     hline(XN - tw, XN, y + 33.5, C.navy, 0.9); hline(XN - tw, XN, y + 36, C.navy, 0.9); // double trait : total final

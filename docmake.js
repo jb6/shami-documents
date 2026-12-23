@@ -90,8 +90,8 @@
     const N = 108, line = { bottom: C.rule };
     const tr = [[{ c: P('פירוט', { size: 9.5, bold: true, color: C.gray }), bottom: C.navy, bsz: 8 }, { c: P('סכום (₪)', { size: 9.5, bold: true, color: C.gray }), bottom: C.navy, bsz: 8 }]];
     rows.forEach(([l, v, b]) => tr.push([{ c: P(l, { size: 11, bold: !!b }), ...line }, { c: P(v, { size: 11, bold: !!b }), ...line }]));
-    const bar = [[{ c: P(totalLabel, { size: 17, bold: true, color: C.navy }) }, { c: P(total, { size: total.length > 10 ? 17 : 21, bold: true, color: C.navy, u: 'double' }) }]];
-    return table([W - N, N], tr, { pad: 0, vpad: 3.8 }) + spacer(6) + table([W - N, N], bar, { pad: 0, vpad: 4 });
+    const bar = [[{ c: P(totalLabel, { size: 17, bold: true, color: C.navy, align: 'end' }) }, { c: P('') }, { c: P(total, { size: total.length > 10 ? 17 : 21, bold: true, color: C.navy, u: 'double' }) }]];
+    return table([W - N, N], tr, { pad: 0, vpad: 3.8 }) + spacer(6) + table([W - N - 22, 22, N], bar, { pad: 0, vpad: 4 });
   }
   function signature(gap) {
     const s = P('בכבוד רב,', { size: 10.5, after: 9 });
