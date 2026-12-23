@@ -378,6 +378,12 @@ body.checking #lock{visibility:hidden}
 @media(max-width:480px){.dock .in{flex-wrap:wrap;gap:8px 10px}.dock .sum span{white-space:nowrap}.dock .btn.make{flex:1 0 100%;height:48px;justify-content:center}}
 @media(max-width:480px){main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}}
 .zt small{font-weight:400;color:var(--slate5);font-size:.85em}
+.copyrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--slate2);border-radius:12px;cursor:pointer}
+.copyrow input[type=checkbox]{-webkit-appearance:none;appearance:none;width:22px;height:22px;min-height:0;margin:0;padding:0;flex:none;border:2px solid #94A3B8;border-radius:6px;background:#fff;cursor:pointer;display:grid;place-content:center}
+.copyrow input[type=checkbox]:checked{background:var(--pri);border-color:var(--pri)}
+.copyrow input[type=checkbox]:checked::after{content:'';width:5px;height:10px;margin-top:-2px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.copyrow span{display:flex;flex-direction:column;line-height:1.35}.copyrow b{font-size:15px}.copyrow small{font-size:13px;color:var(--mute)}
+.copyrow:has(input:checked){border-color:var(--pri);background:#F5F6FF}
 .amtnote{display:block;margin-top:6px;font-size:13px;color:#B45309;font-weight:500}
 .rrow{padding:0;gap:0;cursor:default}
 .rrow .ropen{flex:1;display:flex;align-items:center;gap:12px;padding:14px 16px;border:0;background:transparent;text-align:right;cursor:pointer;font:inherit;color:inherit;min-height:64px}
@@ -611,6 +617,8 @@ body.short .ctab{display:none}
           <label class="f"><span>מס' קבלה <span class="req">*</span></span><input id="k_no" inputmode="numeric"><span class="amtnote" id="noNote" style="white-space:nowrap" hidden></span></label>
           <label class="f">תאריך הקבלה<input id="k_date" type="date"></label>
         </div>
+        <label class="copyrow"><input type="checkbox" id="k_copy"><span><b>העתק</b><small>לקבלה שכבר נמסרה ומפיקים אותה שוב. בלי סימון כתוב "מקור".</small></span></label>
+        <span class="amtnote" id="copyNote" style="color:var(--mute)" hidden></span>
       </div>
     <div class="total"><span>סה"כ בקבלה</span><b id="kTotal">—</b></div>
   </div>
@@ -672,7 +680,7 @@ body.short .ctab{display:none}
         <div class="hcard"><b>מתמלא לבד</b><span>הכלי מציע את המספר הבא, משותף לכל המכשירים במשרד. לא משנה מי מוציא את הקבלה וממאיזה מכשיר.</span></div>
         <div class="hcard"><b>בקבלה הראשונה</b><span>בודקים שהמספר נכון. אם לא, מקלידים את הנכון פעם אחת, ומשם המספור ממשיך לבד.</span></div>
         <div class="hcard"><b>מספר שכבר שומש</b><span>נשאלים <q>להשתמש בו בכל זאת?</q><br><b>אישור</b>: הקבלה יוצאת עם המספר הזה (למשל קבלה שאבדה), והמספור לא משתנה.<br><b>ביטול</b>: מוכנס המספר הפנוי הבא, ולוחצים שוב.</span></div>
-        <div class="hcard"><b>הורדה חוזרת</b><span>אותה קבלה ב-Word ואחר כך ב-PDF לא תופסת מספר חדש.</span></div>
+        <div class="hcard"><b>הורדה חוזרת</b><span>אותה קבלה ב-Word ואחר כך ב-PDF לא תופסת מספר חדש. גם <b>העתק</b> לא.</span></div>
       </div>
     </section>
 
@@ -701,7 +709,7 @@ body.short .ctab{display:none}
       <div class="hfaq">
         <details><summary>הפרטים מהרישיון לא התמלאו?</summary><p>התמונה לא ברורה או חתוכה. מעלים תמונה חדה יותר, או מקלידים ידנית.</p></details>
         <details><summary>אין לי תמונה של הרישיון</summary><p>במסך הבית לוחצים <b>או ממלאים ידנית, בלי רישיון</b>, וממלאים את הפרטים.</p></details>
-        <details><summary>העליתי קבלה במקום חשבון?</summary><p>מופיעה הודעה. בשלב 2 מעלים את <b>חשבון השכ"ט</b>, לא את הקבלה.</p></details>
+        <details><summary>איך מפיקים העתק של קבלה?</summary><p>מעלים בשלב 2 את קובץ הקבלה (או את חשבון השכ"ט) ומסמנים <b>העתק</b>. המספר והפרטים של הקבלה המקורית נשמרים, ובמסמך כתוב "העתק" במקום "מקור". בלי סימון כתוב תמיד "מקור".</p></details>
         <details><summary>"לא מצאתי בקובץ מס' תיק"?</summary><p>הקובץ הוא סריקה (תמונה). צריך את קובץ ה-Word או ה-PDF המקורי של החשבון.</p></details>
         <details><summary>סכום השיק שונה מהחשבון?</summary><p>מופיעה אזהרה. הקבלה יוצאת על הסכום שהתקבל בפועל.</p></details>
         <details><summary>האם הקבצים נשלחים לאנשהו?</summary><p>לא. המסמכים נבנים בתוך הדפדפן. רק תמונות הרישיון והשיק נשלחות לקריאה אוטומטית, ולא נשמרות אצלנו. למספור נשמר רק מספר הקבלה האחרון.</p></details>
@@ -736,8 +744,8 @@ body.short .ctab{display:none}
 <script src="vendor/jszip.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="docread.js?v=5"></script>
-<script src="docmake.js?v=31"></script>
-<script src="sheet.js?v=31"></script>
+<script src="docmake.js?v=32"></script>
+<script src="sheet.js?v=32"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -824,11 +832,11 @@ function fillLists() {
   for (const [k, id] of [['sochen', 'l_sochen'], ['makom', 'l_makom']]) { $(id).innerHTML = ''; for (const v of store.get(k, [])) { const o = document.createElement('option'); o.value = v; $(id).appendChild(o); } }
 }
 function remember(k, v) { v = (v || '').trim(); if (!v) return; const a = store.get(k, []).filter((x) => x !== v); a.unshift(v); store.set(k, a.slice(0, 30)); }
-function keepDoc(d, kabalaNo) {
+function keepDoc(d, kabalaNo, kab) {
   const list = store.get('docs', []).filter((x) => x.tik !== d.tik);
   const prev = store.get('docs', []).find((x) => x.tik === d.tik) || {};
   const { hidden, ...keep } = prev;
-  list.unshift({ ...keep, ...d, kind: 'heshbon', kabalaNo: kabalaNo || prev.kabalaNo || null, at: Date.now() });
+  list.unshift({ ...keep, ...d, kind: 'heshbon', kabalaNo: kabalaNo || prev.kabalaNo || null, ...(kab || prev.kab ? { kab: kab || prev.kab } : {}), at: Date.now() });
   store.set('docs', list.slice(0, 150));
 }
 function renderRecent() {
@@ -900,7 +908,8 @@ function kData() {
   let net = d.net, vat = d.vat, total = d.total;
   if (amount !== d.total) { total = amount; net = Math.round(amount / (1 + (d.vatRate == null ? VAT : d.vatRate) / 100)); vat = total - net; }
   return { ...d, kind: 'kabala', date: toIL($('k_date').value), kabalaNo: $('k_no').value.trim(),
-    lechvod: [$('k_l1').value.trim(), $('k_l2').value.trim(), $('k_l3').value.trim()].filter(Boolean), net, vat, total, payLine: payLine(amount, toIL($('k_payDate').value)) };
+    lechvod: [$('k_l1').value.trim(), $('k_l2').value.trim(), $('k_l3').value.trim()].filter(Boolean), net, vat, total, payLine: payLine(amount, toIL($('k_payDate').value)),
+    kab: kState(), copy: $('k_copy').checked || undefined };
 }
 
 // ---------- aperçu en direct ----------
@@ -1021,7 +1030,13 @@ async function readFile(f) {
     if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
     const r = await DocRead.readDoc(await f.arrayBuffer(), { CFB, JSZip, pdfjs: window.pdfjsLib });
     const d = r.meta || DocRead.parseHeshbon(r.text);
-    if (d.kind === 'kabala') { msg('startMsg', 'זה קובץ של קבלה, לא של חשבון שכ"ט.', 'err'); return; }
+    if (d.kind === 'kabala' && (!r.meta || !d.kabalaNo || !d.total)) { msg('startMsg', 'זה קובץ של קבלה, ואי אפשר לקרוא ממנו את הפרטים. להעתק: פותחים את חשבון השכ"ט ומסמנים "העתק".', 'err'); return; }
+    // קובץ קבלה : להפקת העתק
+    if (d.kind === 'kabala') {
+      const L = d.lechvod || [];
+      if (!d.kab) d.kab = { no: d.kabalaNo, date: toISO(d.date), amount: d.total, l: [L[0] || '', L.length > 2 ? L[1] : '', L.length > 2 ? L[2] : (L[1] || '')] };
+      delete d.copy; msg('startMsg', ''); openKabala(d); $('k_copy').checked = true; setCopy(true); return;
+    }
     if (!d.tik || !d.total) { msg('startMsg', 'לא מצאתי בקובץ מס\' תיק וסכום לתשלום. אם זה PDF סרוק (תמונה), צריך את קובץ ה-Word או PDF רגיל.', 'err'); return; }
     if (!d.net) d.net = Math.round(d.total / (1 + VAT / 100));
     if (d.vatRate == null) d.vatRate = VAT;
@@ -1065,8 +1080,42 @@ function openKabala(d) {
   if (!d.kabalaNo) peekKabala();
   $('k_date').value = today(); $('k_payDate').value = today();
   $('k_amount').value = d.total; $('amtNote').hidden = true; ['k_chk', 'k_bank', 'k_branch', 'k_acct'].forEach((id) => { $(id).value = ''; });
+  $('k_copy').checked = false; $('copyNote').hidden = true; beforeCopy = null;
   msg('kMsg', ''); msg('checkMsg', ''); setPay('check'); show('k');
 }
+// ---------- העתק ----------
+// Une copie reprend le numéro et les détails du reçu d'origine ; elle ne touche ni au compteur ni à la liste.
+const KF = { no: 'k_no', date: 'k_date', payDate: 'k_payDate', amount: 'k_amount', chk: 'k_chk', bank: 'k_bank', branch: 'k_branch', acct: 'k_acct' };
+let beforeCopy = null;
+function kState() {
+  const o = { pay, l: ['k_l1', 'k_l2', 'k_l3'].map((id) => $(id).value.trim()) };
+  for (const k in KF) o[k] = $(KF[k]).value.trim();
+  return o;
+}
+function kRestore(o) {
+  for (const k in KF) if (o[k] != null) $(KF[k]).value = o[k];
+  (o.l || []).forEach((x, i) => { $('k_l' + (i + 1)).value = x; });
+  if (o.pay) setPay(o.pay);
+  amtNote();
+}
+function setCopy(on) {
+  const n = $('copyNote'); n.hidden = true; $('noNote').hidden = true;
+  $('kForm').querySelectorAll('.bad').forEach((x) => x.classList.remove('bad')); dockMsg('');
+  $('makeLbl').textContent = on ? 'יצירת העתק' : 'יצירת קבלה';
+  if (on) {
+    beforeCopy = kState();
+    const saved = (store.get('docs', []).find((x) => x.tik === current.tik) || {}).kab;
+    const kab = current.kab || saved;
+    if (kab) {
+      kRestore(kab); n.hidden = false;
+      n.textContent = 'מולאו הפרטים של קבלה ' + kab.no + '.' + (kab.pay ? '' : ' משלימים את אופן התשלום.');
+    } else if (!current.kabalaNo) {
+      $('k_no').value = ''; n.hidden = false; n.textContent = 'מקלידים את המספר, התאריך ופרטי התשלום של הקבלה המקורית.'; $('k_no').focus();
+    }
+  } else if (beforeCopy) { kRestore(beforeCopy); beforeCopy = null; }
+  refresh();
+}
+$('k_copy').addEventListener('change', (e) => setCopy(e.target.checked));
 function kCheck() {
   const bad = [];
   if (!$('k_no').value.trim()) bad.push(['k_no', 'מס\' קבלה']);
@@ -1112,7 +1161,7 @@ async function make(fmt) {
   const d = kab ? kData() : hData();
   const btn = $('makeBtn'); btn.disabled = true;
   try {
-    if (kab && String(current && current.kabalaNo) !== String(d.kabalaNo)) {
+    if (kab && !d.copy && String(current && current.kabalaNo) !== String(d.kabalaNo)) {
       const free = await takeKabala(d.kabalaNo);
       store.set('lastKabala', Math.max(free - 1, Number(store.get('lastKabala', 0))));
       // Numéro déjà utilisé : on peut le garder exprès (reçu perdu, correction) sans toucher au compteur.
@@ -1124,14 +1173,14 @@ async function make(fmt) {
     }
     await loadLogo();
     const blob = fmt === 'pdf' ? await Sheet.makePdf(kab ? 'kabala' : 'heshbon', d, logoImg) : await DocMake.makeDocx(kab ? 'kabala' : 'heshbon', d, JSZip, logoPng);
-    const name = (kab ? 'קבלה ' : 'חשבון שכט ') + d.tik + (fmt === 'pdf' ? '.pdf' : '.docx');
+    const name = (kab ? 'קבלה ' : 'חשבון שכט ') + d.tik + (d.copy ? ' העתק' : '') + (fmt === 'pdf' ? '.pdf' : '.docx');
     const how = await save(blob, name);
     if (how === 'cancel') { toast('לא נשמר'); return; }
-    toast(savedText(how, kab, kab ? 'הקבלה' : 'החשבון'));
+    toast(savedText(how, kab, kab ? (d.copy ? 'ההעתק' : 'הקבלה') : 'החשבון'));
     count(kab ? 'kabala' : 'heshbon', fmt);
-    if (kab) {
+    if (d.copy) { /* rien à retenir */ } else if (kab) {
       if (Number(d.kabalaNo) > Number(store.get('lastKabala', 0))) store.set('lastKabala', Number(d.kabalaNo));
-      keepDoc(current, d.kabalaNo); current.kabalaNo = d.kabalaNo;
+      keepDoc(current, d.kabalaNo, d.kab); current.kabalaNo = d.kabalaNo; current.kab = d.kab;
     } else {
       store.set('lastTik', d.tik); remember('sochen', d.sochen); remember('makom', d.makom);
       keepDoc(d, null); current = d; $('toKabala').hidden = false;

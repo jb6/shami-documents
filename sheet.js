@@ -73,7 +73,7 @@
     t('מס\' ' + ((kab ? d.kabalaNo : d.tik) || ''), W / 2, 207, { size: 13, bold: true, align: 'center' });
     if (kab) {
       g.strokeStyle = C.navy; g.lineWidth = 1; g.strokeRect(L + 0.5, 170, 54, 21);
-      t('מקור', L + 27.5, 184.5, { size: 11, bold: true, color: C.navy, align: 'center' });
+      t(d.copy ? 'העתק' : 'מקור', L + 27.5, 184.5, { size: 11, bold: true, color: C.navy, align: 'center' });
     }
 
     // ---- destinataire + date / dossier ----

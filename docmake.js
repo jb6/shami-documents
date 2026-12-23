@@ -128,7 +128,7 @@
     const gap = (side) => ({ c: P(''), side });
     const facts = table([W / 3, 14, W / 3 - 14, 14, W / 3 - 14], [[cell('תיק', d.tik), gap(C.rule), cell('רכב', d.rechev), gap(C.rule), cell('תוצר ודגם', d.tozeret)]], { pad: 0, vpad: 1 });
     const end = (pt) => rule(pt, C.rule, 4);
-    return titleBlock('קבלה זמנית', d.kabalaNo, 'מקור') + infoBlock(d) + spacer(14) + facts + end(12) + spacer(18) +
+    return titleBlock('קבלה זמנית', d.kabalaNo, d.copy ? 'העתק' : 'מקור') + infoBlock(d) + spacer(14) + facts + end(12) + spacer(18) +
       amounts([['סה"כ חייב במע"מ', money(d.net)], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ', money(d.total) + ' ₪') +
       P('אופן התשלום', { size: 13, bold: true, before: 69 * squeeze(d), u: true }) + P(stop(d.payLine), { size: 10.5, before: 5 }) + signature(74 * squeeze(d));
   }
@@ -159,7 +159,7 @@
 
   // données du document, gardées dans le fichier pour pouvoir le relire exactement
   function pack(d) {
-    const keep = ['kind', 'tik', 'date', 'osek', 'lechvod', 'mevutach', 'taarichMikre', 'sugNezek', 'sochen', 'makom', 'taarichBdika', 'rechev', 'tozeret', 'shnatYitzur', 'schar', 'tzilumim', 'hotzaot', 'net', 'vat', 'total', 'vatRate', 'kabalaNo'];
+    const keep = ['kind', 'tik', 'date', 'osek', 'lechvod', 'mevutach', 'taarichMikre', 'sugNezek', 'sochen', 'makom', 'taarichBdika', 'rechev', 'tozeret', 'shnatYitzur', 'schar', 'tzilumim', 'hotzaot', 'net', 'vat', 'total', 'vatRate', 'kabalaNo', 'copy', 'kab'];
     const o = {}; keep.forEach((k) => { if (d[k] != null) o[k] = d[k]; });
     const json = JSON.stringify(o);
     const b64 = typeof Buffer !== 'undefined' ? Buffer.from(json, 'utf8').toString('base64') : btoa(unescape(encodeURIComponent(json)));
