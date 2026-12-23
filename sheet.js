@@ -1,7 +1,7 @@
 // PDF des documents : la page A4 est dessinée sur un canvas (le navigateur gère l'hébreu), puis mise dans un PDF
 (function (root) {
   const W = 595.28, H = 841.89, SCALE = 4; // points, ~288 dpi
-  const C = { navy: '#00007B', ink: '#14171F', gray: '#4A5263', rule: '#AEB7C6', link: '#00007B' };
+  const C = { navy: '#00007B', ink: '#00007B', gray: '#00007B', rule: '#A6A6CF', link: '#00007B' };
   const FONT = '"Frank Ruhl Libre", FrankRuehl, "Times New Roman", serif'; // une seule police dans tout le document
   const L = 50, R = 545;
 
