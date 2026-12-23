@@ -17,7 +17,7 @@
     const t = (s, x, y, o = {}) => {
       s = String(s == null ? '' : s);
       let z = o.size || 11;
-      const font = () => { g.font = `${o.bold ? 'bold ' : '500 '}${z}px ${FONT}`; };
+      const font = () => { g.font = `${o.bold ? 'bold ' : o.regular ? '400 ' : '500 '}${z}px ${FONT}`; };
       font();
       if (o.max) while (z > 6 && g.measureText(s).width > o.max) { z -= 0.25; font(); }
       g.fillStyle = o.color || C.ink;
@@ -131,7 +131,7 @@
     y += 38;
     if (kab) {
       t('אופן התשלום', R, y + 27, gray(9));
-      t(d.payLine || '', R, y + 44, { size: 12, bold: true, max: R - L });
+      t(d.payLine || '', R, y + 44, { size: 12, regular: true, max: R - L });
       y += 55; hline(L, R, y);
     } else {
       y += 17;
@@ -178,7 +178,7 @@
     return new Blob(parts, { type: 'application/pdf' });
   }
 
-  const fonts = async () => { try { await Promise.all(['500 ', 'bold '].map((w) => w + '14px "Frank Ruhl Libre"').map((f) => document.fonts.load(f, 'אבג Abc 123'))); } catch (e) {} };
+  const fonts = async () => { try { await Promise.all(['400 ', '500 ', 'bold '].map((w) => w + '14px "Frank Ruhl Libre"').map((f) => document.fonts.load(f, 'אבג Abc 123'))); } catch (e) {} };
   async function makePdf(kind, d, logoImg) {
     await fonts();
     return canvasToPdf(drawPage(kind, d, logoImg), root.DocMake.pack({ ...d, kind }), kind === 'kabala' ? 'קבלה ' + d.tik : 'חשבון שכט ' + d.tik);

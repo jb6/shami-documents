@@ -117,7 +117,7 @@
     const end = (pt) => rule(pt, C.rule, 4);
     return titleBlock('קבלה זמנית', d.kabalaNo, 'מקור') + infoBlock(d) + spacer(14) + facts + end(12) + spacer(18) +
       amounts([['סה"כ חייב במע"מ', money(d.net)], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ', money(d.total) + ' ₪') +
-      P('אופן התשלום', { size: 9, color: C.gray, before: 16 }) + P(d.payLine || '', { size: 12, bold: true, before: 3 }) + end(8) + signature(70);
+      P('אופן התשלום', { size: 9, color: C.gray, before: 16 }) + P(d.payLine || '', { size: 12, before: 3 }) + end(8) + signature(70);
   }
   const documentXml = (body) => wrap('document', '<w:body>' + body +
     '<w:sectPr><w:headerReference w:type="default" r:id="rIdHdr"/><w:footerReference w:type="default" r:id="rIdFtr"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="2800" w:right="960" w:bottom="1500" w:left="960" w:header="440" w:footer="440" w:gutter="0"/><w:bidi/></w:sectPr></w:body>');
