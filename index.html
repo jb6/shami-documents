@@ -113,7 +113,7 @@ details summary::-webkit-details-marker{display:none}
 details summary svg{transition:transform .2s}details[open] summary svg{transform:rotate(180deg)}
 .inner{display:flex;flex-direction:column;gap:12px;padding-top:6px}
 .msg{font-size:14px;color:var(--mute)}.msg:empty{display:none}.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
-.legend{display:flex;align-items:center;gap:8px;color:#7A6413;font-size:13px}.legend i{width:12px;height:12px;border-radius:4px;background:var(--hl);border:1px solid var(--hlb)}
+.legend{margin:0;color:var(--mute);font-size:13.5px;line-height:1.5}
 
 /* aperçu */
 .preview{display:flex;flex-direction:column;gap:10px}
@@ -606,7 +606,8 @@ body.short .ctab{display:none}
       </div>
 
       <div class="sect">
-        <div class="st">לכבוד <small class="legend"><i></i>נלקח מהחשבון</small></div>
+        <div class="st">לכבוד</div>
+        <p class="legend">הפרטים <span class="hlx">בצהוב</span> מולאו לבד מחשבון השכ"ט. כדאי לבדוק.</p>
         <label class="f">שם המשלם<input id="k_l1"></label>
         <div class="grid"><label class="f">כתובת<input id="k_l2"></label><label class="f">עיר<input id="k_l3"></label></div>
       </div>
