@@ -121,7 +121,7 @@
     return titleBlock('חשבון שכ"ט', d.tik) + infoBlock(d) + spacer(10 * k) +
       table([82, 157, 21, 82, 157], grid, { pad: 0, vpad: 3.6 * (k < 1 ? 0.7 : 1) }) + spacer(14 * k) +
       amounts([['שכר טרחה', money(d.schar)], ['צילומים', money(d.tzilumim)], ['הוצאות משרד', money(d.hotzaot)], ['סה"כ ללא מע"מ', money(d.net), true], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ לתשלום', money(d.total) + ' ₪') +
-      P('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', { size: 9.5, color: C.gray, before: 35 * k }) + signature(37 * k);
+      P('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', { size: 10.5, before: 35 * k }) + signature(37 * k);
   }
   function bodyKabala(d) {
     const cell = (k, v) => ({ c: P(k, { size: 9, color: C.gray }) + P(v || '—', { size: 11.5, bold: true, before: 2 })});

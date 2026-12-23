@@ -134,7 +134,7 @@
     hline(XN - tw, XN, y + 33.5, C.navy, 0.9); hline(XN - tw, XN, y + 36, C.navy, 0.9); // double trait : total final
     y += 38;
     // bas de page : même intervalle entre le total, la phrase, la signature et le pied de page
-    const FOOT = 775, under = y - 2, gapY = (FOOT - under - (kab ? 30 : 8.5) - 50) / 3;
+    const FOOT = 775, under = y - 2, gapY = (FOOT - under - (kab ? 30 : 9.5) - 50) / 3;
     y = under + gapY;
     if (kab) {
       y += 9;
@@ -142,8 +142,8 @@
       y += 19;
       t(root.DocMake.stop(d.payLine), R, y, { size: 10.5, regular: true, max: R - L });
     } else {
-      y += 6.5;
-      t('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', R, y, gray(9.5));
+      y += 7.5;
+      t('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', R, y, { size: 10.5, regular: true, max: R - L });
     }
 
     // ---- signature ----
