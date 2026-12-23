@@ -2,7 +2,7 @@
 (function (root) {
   const W = 595.28, H = 841.89, SCALE = 4; // points, ~288 dpi
   const C = { navy: '#000080', ink: '#000080', gray: '#000080', rule: '#A9A9BE', link: '#000080' };
-  const HEAD = '#000080', BODY = '#0A0A48'; // papier à en-tête et signature ; texte du document
+  const HEAD = '#000080', BODY = '#07075E'; // papier à en-tête et signature ; texte du document
   const tone = (c) => { C.navy = C.ink = C.gray = c; };
   const FONT = 'Nis, "Times New Roman", Tinos, serif'; // police du papier à en-tête d'origine, dans tout le document (Nis : signe ₪)
   const L = 50, R = 545;

@@ -1,7 +1,7 @@
 // Fabrication des documents Word (.docx) — חשבון שכ"ט et קבלה
 (function (root) {
   const C = { navy: '000080', ink: '000080', gray: '000080', rule: 'A9A9BE', link: '000080' };
-  const HEAD = '000080', BODY = '0A0A48'; // papier à en-tête et signature ; texte du document
+  const HEAD = '000080', BODY = '07075E'; // papier à en-tête et signature ; texte du document
   const tone = (c) => { C.navy = C.ink = C.gray = c; };
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '', creator: '' };
