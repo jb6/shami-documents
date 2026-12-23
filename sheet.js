@@ -133,30 +133,34 @@
     const tw = t(money(d.total) + ' ₪', XN, y + 28, { size: 21, bold: true, color: C.navy, max: XN - L });
     hline(XN - tw, XN, y + 33.5, C.navy, 0.9); hline(XN - tw, XN, y + 36, C.navy, 0.9); // double trait : total final
     y += 38;
+    // bas de page : même intervalle entre le total, la phrase, la signature et le pied de page
+    const FOOT = 775, under = y - 2, gapY = (FOOT - under - (kab ? 30 : 8.5) - 50) / 3;
+    y = under + gapY;
     if (kab) {
-      const pw = t('אופן התשלום', R, y + 42, { size: 13, bold: true }); hline(R - pw, R, y + 45, C.navy, 0.7);
-      t(root.DocMake.stop(d.payLine), R, y + 61, { size: 10.5, regular: true, max: R - L });
-      y += 70;
+      y += 9;
+      const pw = t('אופן התשלום', R, y, { size: 13, bold: true }); hline(R - pw, R, y + 3, C.navy, 0.7);
+      y += 19;
+      t(root.DocMake.stop(d.payLine), R, y, { size: 10.5, regular: true, max: R - L });
     } else {
-      y += 17;
+      y += 6.5;
       t('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', R, y, gray(9.5));
     }
 
     // ---- signature ----
     tone(HEAD);
-    const sy = Math.max(y + 78, kab ? 652 : 0);
+    const sy = y + 2 + gapY + 7.5 + 34;
     t('בכבוד רב,', L + 170, sy - 34, { size: 10.5 });
     t(LH().heName, L + 136, sy - 8, { size: 14, bold: true, color: C.navy });
     t(LH().heSub, L + 136, sy + 6.5, { ...gray(11), bold: true });
 
     // ---- pied de page ----
     tone(HEAD);
-    hline(L, R, 784, C.navy, 1);
-    if (logoImg) g.imageSmoothingQuality = 'high', g.drawImage(logoImg, L, 790, 38, 38);
-    t('ISRAEL ADJUSTERS ASSOCIATION', L + 48, 806, { size: 7.8, bold: true, color: C.navy, en: true });
-    t('Member of Motor Cars & Fire section', L + 48, 817, { ...gray(7.8), en: true });
-    t('איגוד השמאים בישראל', R, 806, { size: 10.5, bold: true, color: C.navy });
-    t('חבר בענפים כלי רכב, אש, אלמנטרי', R, 818, gray(9));
+    hline(L, R, FOOT, C.navy, 1);
+    if (logoImg) g.imageSmoothingQuality = 'high', g.drawImage(logoImg, L, 781, 46, 46);
+    t('ISRAEL ADJUSTERS ASSOCIATION', L + 57, 801, { size: 9.2, bold: true, color: C.navy, en: true });
+    t('Member of Motor Cars & Fire section', L + 57, 814, { ...gray(9), en: true });
+    t('איגוד השמאים בישראל', R, 801, { size: 12.2, bold: true, color: C.navy });
+    t('חבר בענפים כלי רכב, אש, אלמנטרי', R, 814.5, gray(10.3));
     return c;
   }
 

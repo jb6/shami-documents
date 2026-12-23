@@ -66,12 +66,12 @@
     return wrap('hdr', spacer(6) + names + rule(7, C.navy, 12) + addr + spacer(two ? 10 : 2));
   }
   function footerXml() {
-    const g = { size: 8, color: C.gray };
-    const he = P('איגוד השמאים בישראל', { ...g, size: 10.5, bold: true, color: C.navy }) + P('חבר בענפים כלי רכב, אש, אלמנטרי', { ...g, size: 9, before: 1 });
+    const g = { size: 9, color: C.gray };
+    const he = P('איגוד השמאים בישראל', { ...g, size: 11.8, bold: true, color: C.navy }) + P('חבר בענפים כלי רכב, אש, אלמנטרי', { ...g, size: 10, before: 1 });
     const en = P('ISRAEL ADJUSTERS ASSOCIATION', { ...g, bold: true, color: C.navy, ltr: true }) + P('Member of Motor Cars & Fire section', { ...g, ltr: true, before: 2 });
-    const E = 38 * 12700;
+    const E = 46 * 12700;
     const logo = `<w:p><w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${E}" cy="${E}"/><wp:docPr id="2" name="Logo"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="2" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${E}" cy="${E}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
-    return wrap('ftr', rule(2, C.navy, 8) + table([210, 240, 49], [[{ c: he }, { c: en }, { c: logo }]], { pad: 0, vpad: 4 }) + spacer(1));
+    return wrap('ftr', rule(2, C.navy, 8) + table([210, 232, 57], [[{ c: he }, { c: en }, { c: logo }]], { pad: 0, vpad: 4 }) + spacer(1));
   }
 
   // ---- corps ----
@@ -103,6 +103,13 @@
     tone(BODY);
     return spacer(gap) + table([W - 170, 34, 136], [[{ c: P('') }, { c: s, span: 2 }], [{ c: P('') }, { c: P('') }, { c: n }]], { pad: 0, vpad: 0 }) + spacer(1);
   }
+  // textes longs, qui passent sur deux lignes : espacements réduits pour rester sur une page
+  function squeeze(d, inv) {
+    const L = d.lechvod || [];
+    const q = [[L[0], 28], [L.slice(1).join(', '), 40], [d.tozeret, 26]].concat(inv ? [[d.mevutach, 24], [d.sochen, 24], [d.makom, 24], [d.sugNezek, 26]] : []);
+    const n = q.filter(([x, max]) => String(x || '').length > max).length;
+    return inv ? (n > 3 ? 0.35 : n > 1 ? 0.6 : 1) : 1 - n * 0.12;
+  }
   function bodyHeshbon(d) {
     const row = (k, v) => [{ c: P(k, { size: 9.5, color: C.gray }), bottom: C.rule }, { c: P(v || '—', { size: 10.5, bold: true }), bottom: C.rule }];
     const right = [['המבוטח', d.mevutach], ['הסוכן', d.sochen], ['מקום הבדיקה', d.makom], ['תאריך הבדיקה', d.taarichBdika]];
@@ -110,10 +117,11 @@
     const head = (x) => ({ c: P(x, { size: 10.5, bold: true, color: C.navy }), span: 2 });
     const grid = [[head('פרטי התיק'), { c: P('') }, head('פרטי הרכב')]];
     right.forEach((q, i) => grid.push([...row(...q), { c: P('') }, ...(left[i] ? row(...left[i]) : [{ c: P('') }, { c: P('') }])]));
-    return titleBlock('חשבון שכ"ט', d.tik) + infoBlock(d) + spacer(10) +
-      table([82, 157, 21, 82, 157], grid, { pad: 0, vpad: 3.6 }) + spacer(14) +
+    const k = squeeze(d, true);
+    return titleBlock('חשבון שכ"ט', d.tik) + infoBlock(d) + spacer(10 * k) +
+      table([82, 157, 21, 82, 157], grid, { pad: 0, vpad: 3.6 * (k < 1 ? 0.7 : 1) }) + spacer(14 * k) +
       amounts([['שכר טרחה', money(d.schar)], ['צילומים', money(d.tzilumim)], ['הוצאות משרד', money(d.hotzaot)], ['סה"כ ללא מע"מ', money(d.net), true], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ לתשלום', money(d.total) + ' ₪') +
-      P('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', { size: 9.5, color: C.gray, before: 7 }) + signature(22);
+      P('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', { size: 9.5, color: C.gray, before: 35 * k }) + signature(37 * k);
   }
   function bodyKabala(d) {
     const cell = (k, v) => ({ c: P(k, { size: 9, color: C.gray }) + P(v || '—', { size: 11.5, bold: true, before: 2 })});
@@ -122,10 +130,10 @@
     const end = (pt) => rule(pt, C.rule, 4);
     return titleBlock('קבלה זמנית', d.kabalaNo, 'מקור') + infoBlock(d) + spacer(14) + facts + end(12) + spacer(18) +
       amounts([['סה"כ חייב במע"מ', money(d.net)], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ', money(d.total) + ' ₪') +
-      P('אופן התשלום', { size: 13, bold: true, before: 28, u: true }) + P(stop(d.payLine), { size: 10.5, before: 5 }) + spacer(8) + signature(56);
+      P('אופן התשלום', { size: 13, bold: true, before: 69 * squeeze(d), u: true }) + P(stop(d.payLine), { size: 10.5, before: 5 }) + signature(74 * squeeze(d));
   }
   const documentXml = (body) => wrap('document', '<w:body>' + body +
-    '<w:sectPr><w:headerReference w:type="default" r:id="rIdHdr"/><w:footerReference w:type="default" r:id="rIdFtr"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="2800" w:right="960" w:bottom="1500" w:left="960" w:header="440" w:footer="440" w:gutter="0"/><w:bidi/></w:sectPr></w:body>');
+    '<w:sectPr><w:headerReference w:type="default" r:id="rIdHdr"/><w:footerReference w:type="default" r:id="rIdFtr"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="2800" w:right="960" w:bottom="1660" w:left="960" w:header="440" w:footer="440" w:gutter="0"/><w:bidi/></w:sectPr></w:body>');
   const STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:bidi="he-IL"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:bidi/></w:pPr></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/></w:style></w:styles>';
 
   async function makeDocx(kind, d, JSZip, logoPng) {
