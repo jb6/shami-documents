@@ -903,7 +903,7 @@ let pay = 'check';
 function payLine(amount, pd) {
   const a = money(amount) + ' ₪';
   const v = (id) => $(id).value.trim();
-  if (pay === 'check') return `${a} בשיק ${v('k_chk')}` + (v('k_bank') ? ` בנק ${v('k_bank')}` : '') + (v('k_branch') ? ` סניף ${v('k_branch')}` : '') + (v('k_acct') ? ` חשבון ${v('k_acct')}` : '') + (pd ? ` לתאריך ${pd}` : '');
+  if (pay === 'check') return `${a} בשיק מס' ${v('k_chk')}` + (v('k_bank') ? `, בנק ${v('k_bank')}` : '') + (v('k_branch') ? `, סניף ${v('k_branch')}` : '') + (v('k_acct') ? `, חשבון ${v('k_acct')}` : '') + (pd ? `, לתאריך ${pd}` : '');
   if (pay === 'future') return `${a} בהעברה עתידית ל- ${pd}`;
   if (pay === 'transfer') return `${a} בהעברה בנקאית בתאריך ${pd}`;
   return `${a} במזומן`;
