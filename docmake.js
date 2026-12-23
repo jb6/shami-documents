@@ -1,6 +1,8 @@
 // Fabrication des documents Word (.docx) — חשבון שכ"ט et קבלה
 (function (root) {
-  const C = { navy: '00007B', ink: '00007B', gray: '00007B', rule: 'A6A6CF', link: '00007B' };
+  const C = { navy: '00007B', ink: '00007B', gray: '00007B', rule: 'A9A9BE', link: '00007B' };
+  const HEAD = '00007B', BODY = '0A0A48'; // papier à en-tête et signature ; texte du document
+  const tone = (c) => { C.navy = C.ink = C.gray = c; };
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '', creator: '' };
   const money = (n) => (n == null || n === '' ? '' : Number(n).toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2, useGrouping: true }));
@@ -73,6 +75,7 @@
   }
 
   // ---- corps ----
+  const stop = (x) => String(x || '').trim().replace(/\.?$/, (m, i, all) => (all ? '.' : '')); // phrase terminée par un point
   function titleBlock(text, no, badge) {
     const h = P(text, { size: 22, bold: true, color: C.navy, align: 'center' }) + P('מס\' ' + (no || ''), { size: 13, bold: true, before: 1, align: 'center' });
     const box = `<w:pBdr>${['top', 'left', 'bottom', 'right'].map((q) => `<w:${q} w:val="single" w:sz="8" w:space="3" w:color="${C.navy}"/>`).join('')}</w:pBdr>`;
@@ -94,8 +97,10 @@
     return table([W - N, N], tr, { pad: 0, vpad: 3.8 }) + spacer(6) + table([W - N - 22, 22, N], bar, { pad: 0, vpad: 4 });
   }
   function signature(gap) {
+    tone(HEAD);
     const s = P('בכבוד רב,', { size: 10.5, after: 9 });
     const n = P(LH().heName, { font: SERIF, size: 13.5, bold: true, color: C.navy }) + P(LH().heSub, { font: SERIF, size: 10.5, bold: true, color: C.gray });
+    tone(BODY);
     return spacer(gap) + table([W - 170, 34, 136], [[{ c: P('') }, { c: s, span: 2 }], [{ c: P('') }, { c: P('') }, { c: n }]], { pad: 0, vpad: 0 }) + spacer(1);
   }
   function bodyHeshbon(d) {
@@ -117,7 +122,7 @@
     const end = (pt) => rule(pt, C.rule, 4);
     return titleBlock('קבלה זמנית', d.kabalaNo, 'מקור') + infoBlock(d) + spacer(14) + facts + end(12) + spacer(18) +
       amounts([['סה"כ חייב במע"מ', money(d.net)], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ', money(d.total) + ' ₪') +
-      P('אופן התשלום', { size: 9, color: C.gray, before: 31, u: true }) + P(d.payLine || '', { size: 12, before: 4 }) + spacer(8) + signature(56);
+      P('אופן התשלום', { size: 13, bold: true, before: 28, u: true }) + P(stop(d.payLine), { size: 10.5, before: 5 }) + spacer(8) + signature(56);
   }
   const documentXml = (body) => wrap('document', '<w:body>' + body +
     '<w:sectPr><w:headerReference w:type="default" r:id="rIdHdr"/><w:footerReference w:type="default" r:id="rIdFtr"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="2800" w:right="960" w:bottom="1500" w:left="960" w:header="440" w:footer="440" w:gutter="0"/><w:bidi/></w:sectPr></w:body>');
@@ -135,9 +140,11 @@
     z.file('word/_rels/footer1.xml.rels', rels(`<Relationship Id="rIdLogo" Type="${R}/image" Target="media/logo.png"/>`));
     z.file('word/_rels/header1.xml.rels', rels(`<Relationship Id="rIdMail" Type="${R}/hyperlink" Target="mailto:${esc(LH().email)}" TargetMode="External"/>`));
     z.file('word/styles.xml', STYLES);
+    tone(HEAD);
     z.file('word/header1.xml', headerXml());
     z.file('word/footer1.xml', footerXml());
     z.file('word/media/logo.png', logoPng);
+    tone(BODY);
     z.file('word/document.xml', documentXml(kind === 'kabala' ? bodyKabala(d) : bodyHeshbon(d)));
     return z.generateAsync({ type: typeof window === 'undefined' ? 'nodebuffer' : 'blob', mimeType: ct + '.document' });
   }
@@ -150,6 +157,6 @@
     const b64 = typeof Buffer !== 'undefined' ? Buffer.from(json, 'utf8').toString('base64') : btoa(unescape(encodeURIComponent(json)));
     return 'YAGEN1:' + b64;
   }
-  const api = { makeDocx, money, pack };
+  const api = { makeDocx, money, pack, stop };
   if (typeof module !== 'undefined') module.exports = api; else root.DocMake = api;
 })(this);

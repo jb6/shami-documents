@@ -1,7 +1,9 @@
 // PDF des documents : la page A4 est dessinée sur un canvas (le navigateur gère l'hébreu), puis mise dans un PDF
 (function (root) {
   const W = 595.28, H = 841.89, SCALE = 4; // points, ~288 dpi
-  const C = { navy: '#00007B', ink: '#00007B', gray: '#00007B', rule: '#A6A6CF', link: '#00007B' };
+  const C = { navy: '#00007B', ink: '#00007B', gray: '#00007B', rule: '#A9A9BE', link: '#00007B' };
+  const HEAD = '#00007B', BODY = '#0A0A48'; // papier à en-tête et signature ; texte du document
+  const tone = (c) => { C.navy = C.ink = C.gray = c; };
   const FONT = '"Frank Ruhl Libre", FrankRuehl, "Times New Roman", serif'; // une seule police dans tout le document
   const L = 50, R = 545;
 
@@ -43,6 +45,7 @@
     const gray = (size) => ({ size, color: C.gray });
 
     // ---- en-tête ----
+    tone(HEAD);
     t(LH().heName, R, 58, { size: 31, bold: true, color: C.navy });
     t(LH().heSub, R, 75.5, { ...gray(14) });
     t(LH().enName, L, 57, { size: 22, bold: true, color: C.navy, en: true });
@@ -65,6 +68,7 @@
     }
 
     // ---- titre ----
+    tone(BODY);
     t(kab ? 'קבלה זמנית' : 'חשבון שכ"ט', W / 2, 188, { size: 22, bold: true, color: C.navy, align: 'center' });
     t('מס\' ' + ((kab ? d.kabalaNo : d.tik) || ''), W / 2, 207, { size: 13, bold: true, align: 'center' });
     if (kab) {
@@ -130,8 +134,8 @@
     hline(XN - tw, XN, y + 33.5, C.navy, 0.9); hline(XN - tw, XN, y + 36, C.navy, 0.9); // double trait : total final
     y += 38;
     if (kab) {
-      const pw = t('אופן התשלום', R, y + 42, gray(9)); hline(R - pw, R, y + 44.2, C.navy, 0.6);
-      t(d.payLine || '', R, y + 60, { size: 12, regular: true, max: R - L });
+      const pw = t('אופן התשלום', R, y + 42, { size: 13, bold: true }); hline(R - pw, R, y + 45, C.navy, 0.7);
+      t(root.DocMake.stop(d.payLine), R, y + 61, { size: 10.5, regular: true, max: R - L });
       y += 70;
     } else {
       y += 17;
@@ -139,12 +143,14 @@
     }
 
     // ---- signature ----
+    tone(HEAD);
     const sy = Math.max(y + 78, kab ? 652 : 0);
     t('בכבוד רב,', L + 170, sy - 34, { size: 10.5 });
     t(LH().heName, L + 136, sy - 8, { size: 14, bold: true, color: C.navy });
     t(LH().heSub, L + 136, sy + 6.5, { ...gray(11), bold: true });
 
     // ---- pied de page ----
+    tone(HEAD);
     hline(L, R, 784, C.navy, 1);
     if (logoImg) g.imageSmoothingQuality = 'high', g.drawImage(logoImg, L, 790, 38, 38);
     t('ISRAEL ADJUSTERS ASSOCIATION', L + 48, 806, { size: 7.8, bold: true, color: C.navy, en: true });
