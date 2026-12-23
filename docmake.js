@@ -10,6 +10,8 @@
   const tw = (pt) => Math.round(pt * 20); // points -> twips
 
   function run(text, o = {}) {
+    // le signe ₪ en Arial, plus net, à la hauteur des chiffres
+    if (!o.nis && String(text || '').includes('₪')) return String(text).split(/(₪)/).filter(Boolean).map((x) => run(x, x === '₪' ? { ...o, font: 'Arial', size: (o.size || 11) * (o.size >= 14 ? 0.88 : 0.94), nis: true } : o)).join('');
     const sz = Math.round((o.size || 11) * (o.font || o.size >= 14 ? 1 : 1.06) * 2);
     return `<w:r><w:rPr><w:rFonts w:ascii="${o.font || 'Times New Roman'}" w:hAnsi="${o.font || 'Times New Roman'}" w:cs="${o.font || 'Times New Roman'}"/>` +
       (o.bold ? '<w:b/><w:bCs/>' : '') + `<w:color w:val="${o.color || C.ink}"/>` +
@@ -35,7 +37,7 @@
         const x = typeof cell === 'string' ? { c: cell } : cell || {};
         const n = x.span || 1;
         const wdt = cols.slice(i, i + n).reduce((a, c) => a + c, 0); i += n;
-        const b = x.box ? `<w:tcBorders>${['top', 'left', 'bottom', 'right'].map((q) => border(q, x.box, 8)).join('')}</w:tcBorders>`
+        const b = x.dbl ? `<w:tcBorders><w:bottom w:val="double" w:sz="6" w:space="0" w:color="${x.dbl}"/></w:tcBorders>` : x.box ? `<w:tcBorders>${['top', 'left', 'bottom', 'right'].map((q) => border(q, x.box, 8)).join('')}</w:tcBorders>`
           : x.bottom || x.side ? `<w:tcBorders>${x.side ? border('left', x.side, 4) : ''}${x.bottom ? border('bottom', x.bottom, x.bsz || 4) : ''}</w:tcBorders>` : '';
         return `<w:tc><w:tcPr><w:tcW w:w="${tw(wdt)}" w:type="dxa"/>${n > 1 ? `<w:gridSpan w:val="${n}"/>` : ''}${b}${x.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${x.fill}"/>` : ''}<w:vAlign w:val="${x.vAlign || 'center'}"/></w:tcPr>${x.c || P('')}</w:tc>`;
       }).join('') + '</w:tr>';
@@ -93,8 +95,10 @@
     const N = 108, line = { bottom: C.rule };
     const tr = [[{ c: P('פירוט', { size: 9.5, bold: true, color: C.gray }), bottom: C.navy, bsz: 8 }, { c: P('סכום (₪)', { size: 9.5, bold: true, color: C.gray }), bottom: C.navy, bsz: 8 }]];
     rows.forEach(([l, v, b]) => tr.push([{ c: P(l, { size: 11, bold: !!b }), ...line }, { c: P(v, { size: 11, bold: !!b }), ...line }]));
-    const bar = [[{ c: P(totalLabel, { size: 17, bold: true, color: C.navy, align: 'end' }) }, { c: P('') }, { c: P(total, { size: total.length > 10 ? 17 : 21, bold: true, color: C.navy, u: 'double' }) }]];
-    return table([W - N, N], tr, { pad: 0, vpad: 3.8 }) + spacer(6) + table([W - N - 22, 22, N], bar, { pad: 0, vpad: 4 });
+    // double trait sous le montant : bordure de cellule (un soulignement se casserait au changement de police du ₪)
+    const ts = total.length > 10 ? 17 : 21, TW = Math.min(N, [...total].reduce((a, c) => a + (/\d/.test(c) ? 0.5 : c === '₪' ? 0.74 : 0.25), 0) * ts + 3);
+    const bar = [[{ c: P(totalLabel, { size: 17, bold: true, color: C.navy, align: 'end' }) }, { c: P('') }, { c: P(total, { size: ts, bold: true, color: C.navy }), dbl: C.navy }, { c: P('') }]];
+    return table([W - N, N], tr, { pad: 0, vpad: 3.8 }) + spacer(6) + table([W - N - 22, 22, TW, Math.max(0.5, N - TW)], bar, { pad: 0, vpad: 2 });
   }
   function signature(gap) {
     tone(HEAD);

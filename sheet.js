@@ -4,7 +4,7 @@
   const C = { navy: '#00007B', ink: '#00007B', gray: '#00007B', rule: '#A9A9BE', link: '#00007B' };
   const HEAD = '#00007B', BODY = '#0A0A48'; // papier à en-tête et signature ; texte du document
   const tone = (c) => { C.navy = C.ink = C.gray = c; };
-  const FONT = '"Frank Ruhl Libre", FrankRuehl, "Times New Roman", serif'; // une seule police dans tout le document
+  const FONT = 'Nis, "Frank Ruhl Libre", FrankRuehl, "Times New Roman", serif'; // une seule police dans tout le document
   const L = 50, R = 545;
 
   const LH = () => root.LH || { heName: '', heSub: '', enName: '', enSub: '', he: [], en: [], email: '', osek: '' };
@@ -188,7 +188,7 @@
     return new Blob(parts, { type: 'application/pdf' });
   }
 
-  const fonts = async () => { try { await Promise.all(['400 ', '500 ', 'bold '].map((w) => w + '14px "Frank Ruhl Libre"').map((f) => document.fonts.load(f, 'אבג Abc 123'))); } catch (e) {} };
+  const fonts = async () => { try { await Promise.all(['400 ', '500 ', 'bold '].map((w) => w + '14px "Frank Ruhl Libre"').concat(['400 14px Nis', 'bold 14px Nis']).map((f) => document.fonts.load(f, 'אבג Abc 123 ₪'))); } catch (e) {} };
   async function makePdf(kind, d, logoImg) {
     await fonts();
     return canvasToPdf(drawPage(kind, d, logoImg), root.DocMake.pack({ ...d, kind }), kind === 'kabala' ? 'קבלה ' + d.tik : 'חשבון שכט ' + d.tik);
