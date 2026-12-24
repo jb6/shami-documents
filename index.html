@@ -8,7 +8,7 @@
 <title>חשבון וקבלה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="42">
+<meta name="build" content="43">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -456,6 +456,9 @@ label.f input{scroll-margin:120px 0 160px}
 body.short .ctab{display:none}
 .fact b{text-align:right}
 /* sortie du formulaire, toujours visible en haut */
+.mk{color:var(--pri);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
+#help .hask{margin-top:16px;padding:14px 16px;border-radius:12px;background:#F5F6FF;font-size:15.5px}
+#help .hfaq ol{margin:0;padding:0 34px 0 12px;font-size:14.5px;color:#374151}#help .req{color:#B42318;font-weight:800;font-size:1.15em}#help .hfaq p+p{margin-top:8px}
 .exit{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:5;display:flex;gap:8px;padding:8px 4px;margin:-4px;background:#F8FAFC}
 .exit .hbtn{height:44px;padding:0 14px;white-space:nowrap}
 .exit .hbtn.ok{background:var(--pri);border-color:var(--pri);color:#fff}.exit .hbtn.ok:hover{background:var(--pri2)}
@@ -480,7 +483,7 @@ body.short .ctab{display:none}
     <button class="lockgo" type="submit">כניסה</button>
     <div class="lockerr" id="lockErr" role="alert"></div>
   </form>
-  <div class="lockfoot"><span dir="ltr">© 2026 Joyce Bessis</span><span aria-hidden="true">·</span><span>גרסה <bdi class="verTxt"></bdi></span></div>
+  <div class="lockfoot"><span dir="ltr">© 2026 <a class="mk" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce">Joyce Bessis</a></span><span aria-hidden="true">·</span><span>גרסה <bdi class="verTxt"></bdi></span></div>
 </div>
 <header class="bar" id="topbar"><div class="in">
   <button class="hbtn" id="backBtn" type="button" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>בית</button>
@@ -529,7 +532,7 @@ body.short .ctab{display:none}
   <div class="msg" id="startMsg" role="status" style="margin-top:12px;text-align:center"></div>
   <footer class="foot2">
     <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>הקבצים נשארים במכשיר</span>
-    <span dir="ltr">© 2026 Joyce Bessis</span>
+    <span dir="ltr">© 2026 <a class="mk" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce">Joyce Bessis</a></span>
     <span class="ver">גרסה <bdi id="appVer" class="verTxt">1.2 · 23.12.2026</bdi></span>
   </footer>
 </section>
@@ -652,40 +655,50 @@ body.short .ctab{display:none}
 <dialog id="help" aria-labelledby="helpT">
   <div class="hd"><h2 id="helpT">מדריך למשתמש</h2><button class="x" id="helpClose" type="button" aria-label="סגירה">✕</button></div>
   <div class="hb">
-    <p class="lead">שני שלבים: מרישיון רכב ל<b>חשבון שכ"ט</b>, ומחשבון שכ"ט ל<b>קבלה</b>.</p>
+    <p class="lead">קודם מכינים <b>חשבון שכ"ט</b>. אחרי שהלקוח משלם, מכינים <b>קבלה</b>.</p>
 
     <section class="hsec" id="hs1">
-      <h3><span class="hn">1</span>חשבון שכ"ט</h3>
+      <h3><span class="hn">1</span>איך מכינים חשבון שכ"ט?</h3>
       <ol class="hsteps">
-        <li>מעלים תמונה של <b>רישיון הרכב</b>, או ממלאים ידנית.</li>
-        <li>בודקים את הפרטים <span class="hlx">בצהוב</span> ומשלימים את החסר. שדה עם <span class="req">*</span> הוא חובה.</li>
-        <li>בוחרים <b>PDF</b> או <b>Word</b> ולוחצים <b>יצירת חשבון שכ"ט</b>.</li>
+        <li>במסך הראשי, לוחצים <b>העלאת רישיון הרכב</b> ובוחרים תמונה של הרישיון.</li>
+        <li>מחכים כמה שניות. הפרטים מתמלאים לבד, <span class="hlx">בצהוב</span>.</li>
+        <li>קוראים את הפרטים הצהובים ומשווים לרישיון. יש טעות? לוחצים על השדה ומתקנים.</li>
+        <li>ממלאים את כל השדות עם כוכבית אדומה <span class="req">*</span>. בלעדיהם אי אפשר להמשיך.</li>
+        <li>למטה, בוחרים <b>PDF</b> או <b>Word</b>.</li>
+        <li>לוחצים <b>יצירת חשבון שכ"ט</b>. זהו, החשבון מוכן.</li>
       </ol>
-      <p class="hnote">צילומים, הוצאות משרד ומע"מ נמצאים תחת <b>פרטים קבועים</b>.</p>
+      <p class="hnote">אין תמונה של הרישיון? לוחצים <b>או ממלאים ידנית, בלי רישיון</b>.</p>
     </section>
 
     <section class="hsec" id="hs2">
-      <h3><span class="hn">2</span>קבלה</h3>
+      <h3><span class="hn">2</span>איך מכינים קבלה?</h3>
       <ol class="hsteps">
-        <li>מעלים את <b>חשבון השכ"ט</b>, או בוחרים אותו מהרשימה <b>ממתינים לקבלה</b>.</li>
-        <li>בוחרים אופן תשלום. בשיק אפשר להעלות צילום, והפרטים מתמלאים לבד.</li>
-        <li>בודקים את <b>מס' הקבלה</b> ולוחצים <b>יצירת קבלה</b>.</li>
+        <li>במסך הראשי, לוחצים <b>העלאת חשבון השכ"ט</b> ובוחרים את קובץ החשבון.</li>
+        <li>בוחרים איך הלקוח שילם: <b>שיק</b>, <b>העברה עתידית</b>, <b>העברה</b> או <b>מזומן</b>.</li>
+        <li>ממלאים את פרטי התשלום. בשיק, אפשר להעלות תמונה שלו והפרטים מתמלאים לבד.</li>
+        <li>בודקים שמספר הקבלה והסכום נכונים.</li>
+        <li>למטה, בוחרים <b>PDF</b> או <b>Word</b>.</li>
+        <li>לוחצים <b>יצירת קבלה</b>. זהו, הקבלה מוכנה.</li>
       </ol>
+      <p class="hnote">החשבון נוצר במכשיר הזה? הוא מופיע במסך הראשי, ברשימה <b>ממתינים לקבלה</b>. לוחצים עליו, ולא צריך להעלות קובץ.</p>
     </section>
 
     <section class="hsec">
-      <h3>שאלות נפוצות</h3>
+      <h3>יש בעיה? לוחצים על השאלה</h3>
       <div class="hfaq">
-        <details><summary>איך מתקנים חשבון מתוך הקבלה?</summary><p>לוחצים <b>עריכת חשבון השכ"ט</b>, מתקנים, ואז <b>שמירה וחזרה לקבלה</b>. לא רוצים לשנות? <b>ביטול השינויים</b>. התיקון נכנס לקבלה. כדי לקבל גם חשבון מתוקן, לוחצים <b>יצירת חשבון שכ"ט</b>.</p></details>
-        <details><summary>איך מכינים העתק של קבלה?</summary><p>מעלים בשלב 2 את קובץ הקבלה, והכלי מכין העתק עם אותו מספר. אפשר גם מחשבון השכ"ט: מסמנים <b>לכתוב "העתק" במקום "מקור"</b>.</p></details>
-        <details id="hs3"><summary>איך נקבע מספר הקבלה?</summary><p>הכלי מציע את המספר הבא, משותף לכל המכשירים במשרד. אם הוא לא נכון, מקלידים את הנכון פעם אחת, והמספור ממשיך ממנו.</p></details>
-        <details><summary>מופיעה הודעה שהמספר כבר שומש</summary><p><b>אישור</b>: הקבלה יוצאת עם אותו מספר, למשל כשהקודמת אבדה. <b>ביטול</b>: הכלי מכניס את המספר הפנוי הבא, ולוחצים שוב.</p></details>
-        <details><summary>הפרטים לא התמלאו מהתמונה</summary><p>מעלים תמונה חדה וישרה יותר, או מקלידים ידנית.</p></details>
-        <details><summary>הכלי לא מצליח לקרוא את חשבון השכ"ט</summary><p>כנראה זו סריקה. צריך את קובץ ה-Word או ה-PDF המקורי.</p></details>
-        <details><summary>הסכום שהתקבל שונה מהחשבון</summary><p>מקלידים את הסכום שהתקבל. הקבלה יוצאת עליו, והמע"מ מחושב לבד.</p></details>
-        <details><summary>איפה הקובץ נשמר?</summary><p>במחשב: בחלון השמירה או בתיקיית ההורדות. בטלפון: בתפריט השיתוף, לשמירה או לשליחה.</p></details>
+        <details><summary>איפה הקובץ שיצרתי?</summary><p><b>במחשב:</b> בתיקיית ההורדות, או בתיקייה שבחרתם בחלון השמירה.</p><p><b>בטלפון:</b> נפתח תפריט שיתוף. בוחרים שם אם לשמור את הקובץ או לשלוח אותו.</p></details>
+        <details><summary>הפרטים לא התמלאו מהתמונה</summary><p>מצלמים שוב: תמונה ישרה, חדה, בלי צל, וכל הרישיון בתוך התמונה. עדיין לא עובד? מקלידים את הפרטים ידנית.</p></details>
+        <details><summary>לחצתי על הכפתור ולא נוצר קובץ</summary><p>כנראה חסר פרט חובה. מחפשים שדה עם כוכבית אדומה <span class="req">*</span> שנשאר ריק, ממלאים אותו ולוחצים שוב.</p></details>
+        <details><summary>הכלי לא מצליח לקרוא את החשבון שהעליתי</summary><p>צריך להעלות את הקובץ המקורי, <b>Word</b> או <b>PDF</b>. צילום או סריקה של חשבון מודפס לא יעבדו.</p></details>
+        <details><summary>יש טעות בחשבון, ואני כבר בקבלה</summary><ol><li>לוחצים <b>עריכת חשבון השכ"ט</b>.</li><li>מתקנים את הטעות.</li><li>לוחצים <b>שמירה וחזרה לקבלה</b>.</li></ol><p>התחרטתם? לוחצים <b>ביטול השינויים</b>.</p><p>צריך גם חשבון מתוקן לשלוח ללקוח? לפני שחוזרים לקבלה, לוחצים <b>יצירת חשבון שכ"ט</b>.</p></details>
+        <details><summary>הלקוח שילם סכום אחר</summary><p>בשדה <b>סכום שהתקבל</b>, מוחקים את הסכום ומקלידים כמה הלקוח שילם. המע"מ מחושב לבד.</p></details>
+        <details id="hs3"><summary>מספר הקבלה לא נכון</summary><p>מוחקים אותו ומקלידים את המספר הנכון. הקבלה הבאה תמשיך ממנו לבד, בכל המכשירים במשרד.</p></details>
+        <details><summary>כתוב לי שמספר הקבלה כבר שומש</summary><p><b>רוצים מספר חדש?</b> לוחצים <b>ביטול</b> (Cancel). הכלי מכניס את המספר הבא, ואז לוחצים שוב <b>יצירת קבלה</b>.</p><p><b>רוצים להוציא שוב את אותה קבלה?</b> לוחצים <b>אישור</b> (OK).</p></details>
+        <details><summary>הלקוח איבד את הקבלה וצריך העתק</summary><ol><li>במסך הראשי, לוחצים <b>העלאת חשבון השכ"ט</b>, אבל בוחרים את קובץ <b>הקבלה</b>.</li><li>בודקים את הפרטים.</li><li>לוחצים <b>יצירת העתק</b>.</li></ol><p>המספר נשאר אותו מספר, ועל המסמך כתוב "העתק".</p></details>
+        <details><summary>איפה משנים צילומים, הוצאות משרד או מע"מ?</summary><p>במסך של חשבון השכ"ט, לוחצים <b>פרטים קבועים</b>.</p></details>
         <details><summary>לאן נשלחים הפרטים?</summary><p><b>החשבון והקבלה</b> נוצרים במחשב או בטלפון שלכם, ולא נשלחים לשום מקום. גם רשימת המסמכים האחרונים נשמרת רק במכשיר.</p><p><b>תמונות של רישיון או שיק</b> נשלחות לשירות חיצוני שקורא מהן את הפרטים. הכלי לא שומר אותן.</p><p><b>באינטרנט נשמרים</b> רק מספר הקבלה האחרון וכמה פעמים השתמשו בכלי, בלי שמות ובלי סכומים.</p></details>
       </div>
+      <p class="hask"><b>עדיין לא הסתדרתם?</b> לוחצים כאן וכותבים לי: <a class="mk" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce">Joyce Bessis</a></p>
     </section>
   </div>
 </dialog>
