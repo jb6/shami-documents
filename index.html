@@ -8,7 +8,7 @@
 <title>חשבון וקבלה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="45">
+<meta name="build" content="46">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -374,9 +374,9 @@ body:not(.editing) .bar .in{max-width:960px}
 .upb input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;font-size:0}
 .upb:focus-within{outline:3px solid rgba(79,70,229,.4);outline-offset:3px}
 .door .dnote,.door .manual{margin:6px 0 0;min-height:48px;padding:0 8px;display:flex;align-items:center;justify-content:center;align-self:center;font-size:16px;line-height:1.4}
-.door .dnote{color:#475569}.door .manual{font-weight:600;font-size:16.5px;text-underline-offset:4px}
-@media(hover:none),(max-width:759px){.ondesk{display:none}}
-@media(min-width:760px){.door{padding:28px 28px 14px}}
+.door .dnote{color:#475569;min-height:0;margin-top:10px;font-size:15px;font-weight:500}.door .manual{font-weight:600;font-size:16.5px;text-underline-offset:4px}
+.door:not(:has(.manual)){padding-bottom:22px}
+@media(min-width:760px){.door,.door:not(:has(.manual)){padding:28px 28px 14px}@supports(grid-template-rows:subgrid){.door{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.door .upb{margin:0}.doors{row-gap:0}}}
 #start .msg:empty{display:none}#start .msg{margin:0;text-align:center}
 #recentWrap{margin:0;padding:18px 20px 14px;background:#fff;border:1px solid var(--slate2);border-radius:24px}
 @media(min-width:760px){#recentWrap{padding:22px 28px 16px}}
@@ -387,7 +387,7 @@ body:not(.editing) .bar .in{max-width:960px}
 #recent .rgo{min-height:44px;box-sizing:border-box;padding:0 18px;font-size:16px;border:1px solid #C7D2FE;color:#3730A3}
 #recent .rx{width:48px}
 #start .onlyhere{margin:10px 2px 0;font-size:14px}
-#start .sig{display:inline-flex;padding:8px 4px;border-radius:8px;text-decoration:none}#start .sig img{display:block}#start .sig:hover{background:var(--pri-soft)}#start .sig:focus-visible{outline:3px solid rgba(79,70,229,.4)}
+#start .sig{display:inline-flex;padding:11px 4px;border-radius:8px;text-decoration:none}#start .sig img{display:block}#start .sig:hover{background:var(--pri-soft)}#start .sig:focus-visible{outline:3px solid rgba(79,70,229,.4)}
 #start .foot2{max-width:none!important;width:100%;margin:0;font-size:14px}
 @media(max-width:520px){#recent .ropen{flex-direction:column;align-items:flex-start;gap:10px}#recent .t{width:100%}#recent .t small{white-space:normal}}
 
@@ -541,15 +541,16 @@ body.short .ctab{display:none}
   <div class="doors">
     <section class="door" id="drop1" aria-labelledby="d1T">
       <div class="dh"><span class="dic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><h2 id="d1T">להכין חשבון שכ"ט</h2></div>
-      <p>מעלים צילום או PDF של רישיון הרכב. הפרטים מתמלאים לבד. בודקים, ומתקנים אם צריך.</p>
+      <p>מעלים את רישיון הרכב, והחשבון מתמלא אוטומטית. חשוב לבדוק את הפרטים לפני שמורידים.</p>
       <label class="upb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg><span>העלאת רישיון רכב</span><input type="file" id="permisStartFile" accept="image/*,application/pdf"></label>
+      <p class="dnote"><bdi dir="ltr">PDF · JPG · PNG</bdi></p>
       <button type="button" class="manual" id="manualNew">אין רישיון? ממלאים ידנית</button>
     </section>
     <section class="door" id="drop" aria-labelledby="d2T">
       <div class="dh"><span class="dic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3l2 1.5L9 3l3 1.5L15 3l2 1.5L19 3v18l-2-1.5L15 21l-3-1.5L9 21l-2-1.5L5 21z"/><path d="M9 12.5l2.2 2.2L15.5 10"/></svg></span><h2 id="d2T">להכין קבלה</h2></div>
-      <p>הלקוח שילם? מעלים את חשבון השכ"ט שלו.</p>
+      <p>הלקוח שילם? מעלים את חשבון השכ"ט שלו, וממלאים איך הוא שילם.</p>
       <label class="upb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg><span>העלאת חשבון שכ"ט</span><input type="file" id="file" accept=".doc,.docx,.pdf,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
-      <p class="dnote"><span><span class="ondesk">לחיצה או גרירה · </span>קובץ Word או PDF</span></p>
+      <p class="dnote"><bdi dir="ltr">PDF · DOC · DOCX</bdi></p>
     </section>
   </div>
   <div class="msg" id="startMsg" role="status"></div>
@@ -563,7 +564,7 @@ body.short .ctab{display:none}
     </div>
   <footer class="foot2">
     <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>הקבצים נשארים במכשיר</span>
-    <span dir="ltr">© 2026 <a class="mk sig" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce Bessis"><img src="signature.svg?v=1" alt="Joyce Bessis" width="110" height="28"></a></span>
+    <span dir="ltr">© 2026 <a class="mk sig" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce Bessis"><img src="signature.svg?v=1" alt="Joyce Bessis" width="86" height="22"></a></span>
     <span class="ver">גרסה <bdi id="appVer" class="verTxt">1.2 · 24.12.2026</bdi></span>
   </footer>
 </section>
