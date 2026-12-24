@@ -8,7 +8,7 @@
 <title>חשבון וקבלה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="62">
+<meta name="build" content="63">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -352,8 +352,6 @@ body.checking #lock{visibility:hidden}
 .bar .hbtn.help{margin:0;background:var(--pri-soft);border-color:#C7D2FE;color:#3730A3}.bar .hbtn.help:hover{background:#E0E7FF}
 .bar .hbtn.out{margin-inline-start:auto;background:#fff;border-color:#C7D2FE;color:var(--pri)}.bar .hbtn.out:hover{background:var(--pri-soft);color:var(--pri2)}
 .bar .hbtn[hidden],#appName[hidden]{display:none}
-.bsd{position:absolute;top:calc(4px + env(safe-area-inset-top));right:10px;font:500 11px/1 Heebo,Arial,sans-serif;color:#000080}
-@media(max-width:1180px){.bsd{top:calc(2px + env(safe-area-inset-top));right:8px;font-size:10px}.bar{padding-top:calc(17px + env(safe-area-inset-top))!important}.exit{top:calc(69px + env(safe-area-inset-top))!important}}
 #appName{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:var(--slate9);margin-inline-end:6px;white-space:nowrap}
 body:not(.editing) .bar .in{max-width:960px}
 @media(max-width:480px){.bar .hbtn{height:44px;padding:0 14px}#appName{font-size:18px;margin-inline-end:2px}.bar .hbtn.help svg,body:not(.editing) .bar .hbtn.out svg{display:none}}
@@ -511,7 +509,6 @@ body.short .ctab{display:none}
 <body class="locked">
 <script>try{if(localStorage.getItem('yagen.access'))document.body.classList.add('checking')}catch(e){}</script>
 <div id="lock" role="dialog" aria-modal="true" aria-labelledby="lockT">
-  <span class="bsd">ב״ה</span>
   <form class="lockbox" id="lockForm" autocomplete="on">
     <span class="lockic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>
     <h1 id="lockT">כניסה</h1>
@@ -529,8 +526,8 @@ body.short .ctab{display:none}
   </form>
   <div class="lockfoot"><span dir="ltr">© 2026 <a class="mk" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce">Joyce Bessis</a></span><span aria-hidden="true">·</span><span>גרסה <bdi class="verTxt"></bdi></span></div>
 </div>
-<header class="bar" id="topbar"><span class="bsd">ב״ה</span><div class="in">
-  <strong id="appName"><img src="logo-cle.svg?v=6" alt="" width="46" height="46">חשבון וקבלה</strong>
+<header class="bar" id="topbar"><div class="in">
+  <strong id="appName"><img src="logo-cle.svg?v=7" alt="ב״ה" width="46" height="46">חשבון וקבלה</strong>
   <button class="hbtn" id="backBtn" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>בית</button>
   <span class="barend">
     <button class="hbtn help" id="helpBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></svg>עזרה</button>
