@@ -8,7 +8,7 @@
 <title>חשבון וקבלה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="47">
+<meta name="build" content="48">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -346,16 +346,16 @@ body.checking #lock{visibility:hidden}
 /* barre : à droite se déplacer (בית, עזרה), à gauche sortir (יציאה), comme les grands sites en hébreu */
 .barend{flex:1;display:flex;align-items:center;gap:8px;margin:0}
 .bar .in{gap:8px}
-.bar .hbtn{height:40px;padding:0 15px;gap:7px;border:1px solid #C7D2FE;font-size:15px;font-weight:600;white-space:nowrap}
+.bar .hbtn{height:44px;padding:0 18px;gap:8px;border:1px solid #C7D2FE;font-size:16px;font-weight:600;white-space:nowrap}
 .bar .hbtn svg{flex:none}
 .bar #backBtn{background:var(--pri);border-color:var(--pri);color:#fff}.bar #backBtn:hover{background:var(--pri2)}
 .bar .hbtn.help{margin:0;background:var(--pri-soft);border-color:#C7D2FE;color:#3730A3}.bar .hbtn.help:hover{background:#E0E7FF}
 .bar .hbtn.out{margin-inline-start:auto;background:#fff;border-color:#C7D2FE;color:var(--pri)}.bar .hbtn.out:hover{background:var(--pri-soft);color:var(--pri2)}
 .bar .hbtn[hidden],#appName[hidden]{display:none}
-#appName{font-size:20px;font-weight:800;color:var(--slate9);margin-inline-end:6px;white-space:nowrap}
+#appName{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:var(--slate9);margin-inline-end:6px;white-space:nowrap}
 body:not(.editing) .bar .in{max-width:960px}
 @media(max-width:480px){.bar .hbtn{height:44px;padding:0 14px}#appName{font-size:18px;margin-inline-end:2px}.bar .hbtn.help svg,body:not(.editing) .bar .hbtn.out svg{display:none}}
-@media(max-width:374px){.bar .hbtn{padding:0 11px;font-size:15px}#appName{font-size:16.5px}.bar .hbtn svg{display:none}}
+@media(max-width:374px){#appName{gap:7px}#appName img{width:30px;height:30px}.bar .hbtn{padding:0 11px;font-size:15px}#appName{font-size:16.5px}.bar .hbtn svg{display:none}}
 
 /* accueil : deux grands choix */
 #start{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:22px;padding-top:14px}
@@ -369,17 +369,15 @@ body:not(.editing) .bar .in{max-width:960px}
 .door .dic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center}
 .door h2{margin:0;font-size:23px;line-height:1.2;font-weight:800;color:var(--slate9)}
 .door>p{margin:16px 0 18px;font-size:17px;line-height:1.5;color:#475569}
-.uprow{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.upb{position:relative;min-height:48px;padding:6px 22px;box-sizing:border-box;border-radius:999px;background:var(--pri);color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;cursor:pointer}
-.upb:hover{background:var(--pri2)}.upb svg{flex:none;width:20px;height:20px}
+.uprow{margin-top:auto;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.upb{position:relative;min-height:60px;padding:8px 16px;box-sizing:border-box;border-radius:999px;background:var(--pri);color:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;cursor:pointer}
+.upb:hover{background:var(--pri2)}.upb svg{flex:none}
 .upb input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;font-size:0}
 .upb:focus-within{outline:3px solid rgba(79,70,229,.4);outline-offset:3px}
-.door .dnote{color:var(--slate5);font-size:14px;font-weight:500;white-space:nowrap}
-.door .manual{margin:8px 0 0;min-height:44px;padding:0;align-self:flex-start;justify-self:start;font-size:16px;font-weight:600;text-underline-offset:4px}
-@media(max-width:480px){.uprow{flex-direction:column;align-items:stretch}.door .dnote{text-align:center}.door .manual{align-self:center}}
-@media(min-width:760px) and (max-width:959px){.uprow{flex-direction:column;align-items:flex-start}}
+.door .dnote{color:var(--slate5);font-size:15px;font-weight:500;white-space:nowrap;text-align:center}
+.door .manual{margin:8px 0 0;min-height:44px;padding:0;align-self:center;justify-self:center;font-size:16.5px;font-weight:600;text-underline-offset:4px}
 .door:not(:has(.manual)){padding-bottom:22px}
-@media(min-width:760px){.door,.door:not(:has(.manual)){padding:26px 28px 14px}@supports(grid-template-rows:subgrid){.door{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}.uprow{margin:0;align-self:start}.doors{row-gap:0}}}
+@media(min-width:760px){.door,.door:not(:has(.manual)){padding:26px 28px 14px}@supports(grid-template-rows:subgrid){.door{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}.uprow{margin:0}.doors{row-gap:0}}}
 #start .msg:empty{display:none}#start .msg{margin:0;text-align:center}
 #recentWrap{margin:0;padding:18px 20px 14px;background:#fff;border:1px solid var(--slate2);border-radius:24px}
 @media(min-width:760px){#recentWrap{padding:22px 28px 16px}}
@@ -387,7 +385,7 @@ body:not(.editing) .bar .in{max-width:960px}
 #recent{display:flex;flex-direction:column;gap:10px;border:0;border-radius:0;overflow:visible;background:none}
 #recent .rrow{border:1px solid var(--slate2);border-radius:18px;overflow:hidden;background:#fff}
 #recent .t b{font-size:18px}#recent .t small{font-size:15.5px;color:#475569}
-#recent .rgo{min-height:38px;box-sizing:border-box;padding:0 15px;font-size:15px;border:1px solid #C7D2FE;color:#3730A3}
+#recent .rgo{min-height:44px;box-sizing:border-box;padding:0 18px;font-size:16px;border:1px solid #C7D2FE;color:#3730A3}
 #recent .rx{width:48px}
 #start .onlyhere{margin:10px 2px 0;font-size:14px}
 #start .sig{display:inline-flex;padding:11px 4px;border-radius:8px;text-decoration:none}#start .sig img{display:block}#start .sig:hover{background:var(--pri-soft)}#start .sig:focus-visible{outline:3px solid rgba(79,70,229,.4)}
@@ -529,7 +527,7 @@ body.short .ctab{display:none}
   <div class="lockfoot"><span dir="ltr">© 2026 <a class="mk" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce">Joyce Bessis</a></span><span aria-hidden="true">·</span><span>גרסה <bdi class="verTxt"></bdi></span></div>
 </div>
 <header class="bar" id="topbar"><div class="in">
-  <strong id="appName">חשבון וקבלה</strong>
+  <strong id="appName"><img src="logo-jb.svg?v=1" alt="" width="38" height="38">חשבון וקבלה</strong>
   <button class="hbtn" id="backBtn" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>בית</button>
   <span class="barend">
     <button class="hbtn help" id="helpBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></svg>עזרה</button>
@@ -540,17 +538,17 @@ body.short .ctab{display:none}
 <main>
 <!-- ======== accueil ======== -->
 <section id="start">
-  <div class="ask"><h1>מה מכינים?</h1></div>
+  <div class="ask"><h1>מה מכינים?</h1><p>את המסמכים מורידים ב-Word או ב-PDF.</p></div>
   <div class="doors">
     <section class="door" id="drop1" aria-labelledby="d1T">
       <div class="dh"><span class="dic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><h2 id="d1T">להכין חשבון שכ"ט</h2></div>
-      <p>מעלים את רישיון הרכב, והחשבון מתמלא אוטומטית. חשוב לבדוק את הפרטים לפני שמורידים.</p>
+      <p>מעלים רישיון רכב ומקבלים חשבון שכ"ט.</p>
       <div class="uprow"><label class="upb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg><span>העלאת רישיון רכב</span><input type="file" id="permisStartFile" accept="image/*,application/pdf"></label><bdi dir="ltr" class="dnote">PDF · JPG · PNG</bdi></div>
       <button type="button" class="manual" id="manualNew">אין רישיון? ממלאים ידנית</button>
     </section>
     <section class="door" id="drop" aria-labelledby="d2T">
       <div class="dh"><span class="dic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3l2 1.5L9 3l3 1.5L15 3l2 1.5L19 3v18l-2-1.5L15 21l-3-1.5L9 21l-2-1.5L5 21z"/><path d="M9 12.5l2.2 2.2L15.5 10"/></svg></span><h2 id="d2T">להכין קבלה</h2></div>
-      <p>הלקוח שילם? מעלים את חשבון השכ"ט שלו, וממלאים איך הוא שילם.</p>
+      <p>מעלים חשבון שכ"ט ומקבלים קבלה.</p>
       <div class="uprow"><label class="upb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg><span>העלאת חשבון שכ"ט</span><input type="file" id="file" accept=".doc,.docx,.pdf,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label><bdi dir="ltr" class="dnote">PDF · DOC · DOCX</bdi></div>
     </section>
   </div>
