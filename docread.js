@@ -46,6 +46,45 @@
     return x.replace(/<w:tab\/>/g, '\t').replace(/<\/w:p>/g, '\n').replace(/<w:br[^>]*>/g, '\n')
       .replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   }
+  // ---- RTF (souvent nommé .doc) : texte du corps, cellules séparées par des tabulations ----
+  function rtfText(u) {
+    const dec = new TextDecoder('windows-1255');
+    const SKIP = /^(fonttbl|colortbl|stylesheet|info|pict|object|header[lrf]?|footer[lrf]?|footnote|themedata|colorschememapping|latentstyles|datastore|listtable|listoverridetable|rsidtbl|generator|xmlnstbl|fldinst|nonshppict|shprslt|sp)$/;
+    const PUT = { par: '\n', sect: '\n', page: '\n', line: '\n', row: '\n', cell: '\t', nestcell: '\t', nestrow: '\n', tab: '\t', emdash: '—', endash: '–', lquote: '‘', rquote: '’', ldblquote: '“', rdblquote: '”', bullet: '•' };
+    let out = '', bytes = [], skip = false, uc = 1, drop = 0, i = 0; const stack = [];
+    const flush = () => { if (bytes.length) { out += dec.decode(new Uint8Array(bytes)); bytes = []; } };
+    while (i < u.length) {
+      const c = u[i];
+      if (c === 0x7b) { flush(); stack.push([skip, uc]); drop = 0; i++; continue; }
+      if (c === 0x7d) { flush(); [skip, uc] = stack.pop() || [false, 1]; drop = 0; i++; continue; }
+      if (c === 0x0a || c === 0x0d) { i++; continue; }
+      if (c !== 0x5c) { if (drop) drop--; else if (!skip) bytes.push(c); i++; continue; }
+      const d = u[++i];
+      if (d === 0x27) { const v = parseInt(String.fromCharCode(u[i + 1], u[i + 2]), 16); i += 3; if (drop) drop--; else if (!skip && v) bytes.push(v); continue; }
+      if (!((d | 32) >= 97 && (d | 32) <= 122)) {
+        i++;
+        if (d === 0x2a) skip = true;
+        else if (!skip && d === 0x7e) { flush(); out += ' '; }
+        else if (!skip && d === 0x5f) { flush(); out += '-'; }
+        else if (!skip && (d === 0x5c || d === 0x7b || d === 0x7d)) bytes.push(d);
+        continue;
+      }
+      let w = '', n = '';
+      while ((u[i] | 32) >= 97 && (u[i] | 32) <= 122) w += String.fromCharCode(u[i++]);
+      if (u[i] === 0x2d) n += String.fromCharCode(u[i++]);
+      while (u[i] >= 48 && u[i] <= 57) n += String.fromCharCode(u[i++]);
+      if (u[i] === 0x20) i++;
+      if (w === 'bin') { i += Number(n) || 0; continue; }
+      if (w === 'shptxt') { skip = false; continue; } // zone de texte : c'est du contenu
+      if (SKIP.test(w)) { skip = true; continue; }
+      if (w === 'uc') { uc = Number(n); continue; }
+      if (skip) continue;
+      if (w === 'u') { flush(); out += String.fromCharCode(Number(n) & 0xffff); drop = uc; continue; }
+      if (PUT[w] && n !== '0') { flush(); out += PUT[w]; }
+    }
+    flush();
+    return out;
+  }
   async function readWord(buf, libs) { return (await readDoc(buf, libs)).text; }
   function unpack(s) {
     const m = String(s || '').match(/YAGEN1:([A-Za-z0-9+\/=]+)/);
@@ -84,6 +123,7 @@
       return { text: await docxText(buf, libs.JSZip), meta };
     }
     if (u[0] === 0xd0 && u[1] === 0xcf) return { text: docText(buf, libs.CFB), meta: null };
+    if (u[0] === 0x7b && u[1] === 0x5c && u[2] === 0x72 && u[3] === 0x74) return { text: rtfText(u), meta: null };
     if (u[0] === 0x25 && u[1] === 0x50 && u[2] === 0x44 && u[3] === 0x46) return pdfText(buf, libs.pdfjs);
     throw new Error('format');
   }

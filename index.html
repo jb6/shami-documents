@@ -8,7 +8,7 @@
 <title>חשבון וקבלה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="49">
+<meta name="build" content="50">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -527,7 +527,7 @@ body.short .ctab{display:none}
   <div class="lockfoot"><span dir="ltr">© 2026 <a class="mk" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce">Joyce Bessis</a></span><span aria-hidden="true">·</span><span>גרסה <bdi class="verTxt"></bdi></span></div>
 </div>
 <header class="bar" id="topbar"><div class="in">
-  <strong id="appName"><img src="logo-jb.svg?v=1" alt="" width="38" height="38">חשבון וקבלה</strong>
+  <strong id="appName"><img src="logo-jb.svg?v=2" alt="" width="38" height="38">חשבון וקבלה</strong>
   <button class="hbtn" id="backBtn" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>בית</button>
   <span class="barend">
     <button class="hbtn help" id="helpBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></svg>עזרה</button>
@@ -538,18 +538,18 @@ body.short .ctab{display:none}
 <main>
 <!-- ======== accueil ======== -->
 <section id="start">
-  <div class="ask"><h1>מה מכינים?</h1><p>את המסמכים מורידים ב-Word או ב-PDF.</p></div>
+  <div class="ask"><h1>מה מכינים?</h1><p>כל מסמך ניתן להורדה ב-PDF וב-Word.</p></div>
   <div class="doors">
     <section class="door" id="drop1" aria-labelledby="d1T">
       <div class="dh"><span class="dic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><h2 id="d1T">להכין חשבון שכ"ט</h2></div>
       <p>מעלים רישיון רכב ומקבלים חשבון שכ"ט.</p>
-      <div class="uprow"><label class="upb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg><span>העלאת רישיון רכב</span><input type="file" id="permisStartFile" accept="image/*,application/pdf"></label><bdi dir="ltr" class="dnote">PDF · JPG · PNG · WEBP · GIF · BMP</bdi></div>
+      <div class="uprow"><label class="upb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg><span>העלאת רישיון רכב</span><input type="file" id="permisStartFile" accept="image/*,.heic,.heif,application/pdf"></label><bdi dir="ltr" class="dnote">PDF · JPG · PNG · HEIC</bdi></div>
       <button type="button" class="manual" id="manualNew">אין רישיון? ממלאים ידנית</button>
     </section>
     <section class="door" id="drop" aria-labelledby="d2T">
       <div class="dh"><span class="dic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3l2 1.5L9 3l3 1.5L15 3l2 1.5L19 3v18l-2-1.5L15 21l-3-1.5L9 21l-2-1.5L5 21z"/><path d="M9 12.5l2.2 2.2L15.5 10"/></svg></span><h2 id="d2T">להכין קבלה</h2></div>
       <p>מעלים חשבון שכ"ט ומקבלים קבלה.</p>
-      <div class="uprow"><label class="upb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg><span>העלאת חשבון שכ"ט</span><input type="file" id="file" accept=".doc,.docx,.pdf,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label><bdi dir="ltr" class="dnote">PDF · DOC · DOCX</bdi></div>
+      <div class="uprow"><label class="upb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg><span>העלאת חשבון שכ"ט</span><input type="file" id="file" accept=".doc,.docx,.rtf,.pdf,application/rtf,text/rtf,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label><bdi dir="ltr" class="dnote">PDF · DOC · DOCX</bdi></div>
     </section>
   </div>
   <div class="msg" id="startMsg" role="status"></div>
@@ -642,7 +642,7 @@ body.short .ctab{display:none}
           <button type="button" data-pay="cash" aria-pressed="false">מזומן</button>
         </div>
         <div id="checkBox" style="display:flex;flex-direction:column;gap:12px">
-          <label class="zone small"><span class="zi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg></span><span class="ztx"><span class="zt">העלאת צילום השיק <small>(לא חובה)</small></span><span class="zs">ממלא את פרטי השיק לבד · או מקלידים למטה</span></span><input type="file" id="checkFile" accept="image/*,application/pdf"></label>
+          <label class="zone small"><span class="zi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg></span><span class="ztx"><span class="zt">העלאת צילום השיק <small>(לא חובה)</small></span><span class="zs">ממלא את פרטי השיק לבד · או מקלידים למטה</span></span><input type="file" id="checkFile" accept="image/*,.heic,.heif,application/pdf"></label>
           <div class="msg" id="checkMsg" role="status"></div>
           <div class="grid">
             <label class="f"><span>מס' שיק <span class="req">*</span></span><input id="k_chk" inputmode="numeric"></label>
@@ -756,7 +756,7 @@ body.short .ctab{display:none}
 <script src="vendor/cfb.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
-<script src="docread.js?v=5"></script>
+<script src="docread.js?v=6"></script>
 <script src="docmake.js?v=38"></script>
 <script src="sheet.js?v=39"></script>
 <script>
@@ -989,6 +989,17 @@ async function drawHero() {
 }
 
 // ---------- extraction des données de l'image (fonction en ligne) ----------
+// Photo d'iPhone (HEIC) : le navigateur ne sait pas toujours l'ouvrir ; le convertisseur n'est chargé que dans ce cas.
+async function isHeic(file) {
+  const b = new Uint8Array(await file.slice(0, 12).arrayBuffer()), t = String.fromCharCode(...b);
+  return t.slice(4, 8) === 'ftyp' && /^(hei|hev|mif1|msf1)/.test(t.slice(8, 12));
+}
+let heicLib = null;
+async function heicToJpeg(file) {
+  heicLib = heicLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'vendor/heic-to.js?v=1'; s.onload = ok; s.onerror = () => { heicLib = null; ko(new Error('heic')); }; document.head.appendChild(s); });
+  await heicLib;
+  return HeicTo({ blob: file, type: 'image/jpeg', quality: 0.9 });
+}
 async function shrink(file) {
   if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
@@ -1002,7 +1013,10 @@ async function shrink(file) {
   }
   const url = URL.createObjectURL(file);
   try {
-    const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
+    const open = (u) => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = u; });
+    let img;
+    try { img = await open(url); }
+    catch (e) { if (!(await isHeic(file))) throw e; const u2 = URL.createObjectURL(await heicToJpeg(file)); try { img = await open(u2); } finally { URL.revokeObjectURL(u2); } }
     const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
     const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
@@ -1076,7 +1090,7 @@ function hCheck() {
 // ---------- העלאת חשבון ----------
 async function readFile(f) {
   if (!f) return;
-  if (/^image\//.test(f.type)) { openNew(); onPermis(f); return; }
+  if (/^image\//.test(f.type) || /\.hei[cf]$/i.test(f.name)) { openNew(); onPermis(f); return; }
   msg('startMsg', 'קורא את הקובץ…');
   try {
     if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
