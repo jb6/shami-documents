@@ -8,7 +8,7 @@
 <title>חשבון וקבלה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="73">
+<meta name="build" content="74">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -235,53 +235,33 @@ label.f{font-size:13px;color:#374151}
 
 .helpbtn{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;z-index:8;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;border:1px solid #E3E6EB;background:rgba(255,255,255,.95);color:#374151;font:600 14px Heebo,Arial,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.06)}
 .helpbtn:hover{background:#F6F7F9}
-#help{width:min(640px,calc(100% - 24px));max-height:min(86vh,900px);padding:0;border:1px solid #E3E6EB;border-radius:16px;box-shadow:0 30px 80px -20px rgba(16,24,40,.35);color:#111827}
-#help::backdrop{background:rgba(17,24,39,.35)}
-#help .hd{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #EDEFF2}
-#help h2{margin:0;font-size:18px;font-weight:700}
-#help .x{border:0;background:#F1F3F6;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:14px;color:#374151}
-#help .hb{padding:6px 18px 20px;font-size:15px;line-height:1.6}
-#help h3{font-size:15px;margin:18px 0 6px;font-weight:700}
-#help p{margin:0}#help ol,#help ul{margin:0;padding-inline-start:20px}#help li{margin:3px 0}
-#help dl{margin:0}#help dt{font-weight:600;margin-top:10px}#help dd{margin:2px 0 0;color:#4B5563}
+/* aide : trois onglets, ouverte sur l'écran en cours */
+#help{width:min(560px,calc(100% - 24px));height:min(620px,calc(100dvh - 32px));max-height:none;padding:0;border:0;border-radius:22px;box-shadow:0 30px 80px -20px rgba(15,23,42,.4);color:var(--slate9);overflow:hidden}
+#help[open]{display:flex;flex-direction:column}
+#help::backdrop{background:rgba(15,23,42,.4)}
+#help .hd{flex:none;display:flex;align-items:center;justify-content:space-between;padding:16px 20px 10px}
+#help h2{margin:0;font-size:22px;font-weight:800}
+#help .x{border:0;background:var(--slate1);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:15px;color:var(--slate7)}
+#help .htabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 20px;padding:4px;background:var(--slate1);border-radius:999px}
+#help .htabs button{border:0;background:transparent;min-height:44px;border-radius:999px;font:600 15.5px Heebo,Arial,sans-serif;color:var(--slate7);cursor:pointer}
+#help .htabs button[aria-selected=true]{background:#fff;color:var(--pri2);font-weight:700;box-shadow:0 1px 3px rgba(15,23,42,.14)}
+#help .hb{flex:1;min-height:0;overflow:auto;padding:18px 20px 12px;font-size:16px;line-height:1.5}
+#help ol.hst{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}
+#help .hst li{counter-increment:s;position:relative;padding-inline-start:44px;min-height:32px}
+#help .hst li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;font:700 15px/32px Heebo,Arial,sans-serif;text-align:center}
+#help .hst b{display:block;font-size:16.5px}#help .hst span.d{display:block;color:var(--slate7);font-size:15px}
+#help .req{color:#B42318;font-weight:800}
+#help h3{margin:22px 0 4px;font-size:15px;font-weight:700;color:var(--slate5)}
+#help .hpan>h3:first-child{margin-top:0}
+#help details{border-bottom:1px solid var(--slate2)}#help details:last-child{border-bottom:0}
+#help summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-weight:600}
+#help summary::-webkit-details-marker{display:none}
+#help summary::after{content:'';flex:none;width:9px;height:9px;margin-inline-end:4px;border:solid var(--slate5);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#help details[open] summary::after{transform:translateY(3px) rotate(225deg)}
+#help details p{margin:0 0 8px;color:var(--slate7);font-size:15px}#help details p:last-child{margin-bottom:14px}
+#help .hask{flex:none;margin:0;padding:10px 20px 14px;border-top:1px solid var(--slate2);font-size:15px;color:var(--slate7);text-align:center}
+#help :focus-visible{outline:3px solid #A5B4FC;outline-offset:2px}
 .hlx{background:var(--hl);border:1px solid var(--hlb);border-radius:4px;padding:0 4px}
-#help .hd{z-index:3}
-#help .hb{padding:4px 20px 24px}
-#help .lead{font-size:15.5px;color:#374151;margin:12px 0 14px}
-#help .hflow{display:flex;align-items:stretch;gap:8px;margin-bottom:16px}
-#help .hstep{flex:1;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #E3E6EB;border-radius:12px;background:#FAFBFC;color:inherit;text-decoration:none}
-#help .hstep:hover{border-color:var(--pri,#4F46E5);background:var(--pri-soft,#EEF2FF)}
-#help .hstep b{display:block;font-size:15px}#help .hstep small{display:block;font-size:12.5px;color:#6B7280;line-height:1.3}
-#help .harr{align-self:center;color:#9CA3AF;font-weight:700}
-#help .hn{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pri,#4F46E5);color:#fff;font:800 13px/1 Heebo,Arial,sans-serif}
-#help .hnew{background:var(--okb,#EAF6EF);border:1px solid #C9E7D5;border-radius:12px;padding:10px 14px 12px;margin-bottom:6px}
-#help .hnt{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:4px}
-#help .hbadge{background:var(--ok,#137A3E);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 8px}
-#help .hnew ul{margin:0;padding-inline-start:18px}#help .hnew li{margin:2px 0;font-size:14.5px}
-#help .hnew a,#help .hsec a{color:var(--pri,#4F46E5)}
-#help .hsec{border-top:1px solid #EDEFF2;margin-top:18px;padding-top:4px;scroll-margin-top:64px}
-#help .hsec h3{display:flex;align-items:center;gap:10px;font-size:16px;margin:14px 0 10px}
-#help .hsteps{list-style:none;counter-reset:s;padding:0;margin:0}
-#help .hsteps li{counter-increment:s;position:relative;padding:6px 34px 6px 0;margin:0;border-bottom:1px dashed #EEF0F3}
-#help .hsteps li:last-child{border-bottom:0}
-#help .hsteps li::before{content:counter(s);position:absolute;right:0;top:7px;width:22px;height:22px;border-radius:50%;background:#F1F3F6;color:#374151;font:700 12px/22px Heebo,Arial,sans-serif;text-align:center}
-#help .hnote{margin-top:8px;font-size:14px;color:#4B5563;background:#F8FAFC;border-radius:10px;padding:8px 12px}
-#help .hcards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#help .hcard{border:1px solid #E3E6EB;border-radius:12px;padding:10px 12px;background:#fff}
-#help .hcard>b{display:block;margin-bottom:2px;color:var(--pri,#4F46E5)}#help .hcard>span{font-size:14px;color:#374151;line-height:1.55}
-#help .hcard q{font-weight:600}
-@media(max-width:520px){#help .hcards{grid-template-columns:1fr}#help .hflow{flex-direction:column}#help .harr{transform:rotate(-90deg)}}
-#help .hlegend{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-#help .hlegend li{display:flex;align-items:flex-start;gap:10px;margin:0;font-size:14.5px}
-#help .sw{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font:800 13px/1 Heebo,Arial,sans-serif;margin-top:2px}
-#help .sw-ok{background:var(--okb,#EAF6EF);color:var(--ok,#137A3E)}#help .sw-err{background:var(--errb,#FDF0EE);color:var(--err,#B42318);border:1px solid var(--err,#B42318)}
-#help .sw-hl{background:var(--hl,#FFF7DB);border:1px solid var(--hlb,#EFD27A)}#help .sw-warn{background:#FFF4E5;color:#B45309}
-#help .hplain{padding-inline-start:18px}#help .hplain li{margin:4px 0;font-size:14.5px}
-#help .hfaq details{border:1px solid #E3E6EB;border-radius:10px;margin-bottom:6px;background:#fff}
-#help .hfaq summary{cursor:pointer;padding:9px 12px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px}
-#help .hfaq summary::-webkit-details-marker{display:none}
-#help .hfaq summary::after{content:'+';color:#9CA3AF;font-weight:700}#help .hfaq details[open] summary::after{content:'–'}
-#help .hfaq p{padding:0 12px 10px;margin:0;color:#4B5563;font-size:14.5px}
 
 .bar{position:sticky;top:0;z-index:7;background:#fff;border-bottom:1px solid #E3E6EB;padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
 .bar .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:44px}
@@ -318,7 +298,6 @@ input:focus,select:focus{border-color:var(--pri)!important;box-shadow:0 0 0 3px 
 .banner:not(:empty){background:var(--pri-soft)!important;border-color:#C7D2FE!important;color:#312E81}
 .st{color:var(--slate9)}
 .foot2{color:var(--slate5)!important}
-#help .x{background:var(--slate1)}
 
 .hero2{max-width:720px;margin:6px auto 18px;display:flex;align-items:flex-start;gap:14px}
 .tic{width:52px;height:52px;border-radius:15px;background:linear-gradient(150deg,#6366F1,#4338CA);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 10px 22px -10px rgba(67,56,202,.7)}
@@ -499,8 +478,6 @@ body.short .ctab{display:none}
 .fact b{text-align:right}
 /* sortie du formulaire, toujours visible en haut */
 .mk{color:var(--pri);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
-#help .hask{margin-top:16px;padding:14px 16px;border-radius:12px;background:#F5F6FF;font-size:15.5px}
-#help .hfaq ol{margin:0;padding:0 34px 0 12px;font-size:14.5px;color:#374151}#help .req{color:#B42318;font-weight:800;font-size:1.15em}#help .hfaq p+p{margin-top:8px}
 .exit{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:5;display:flex;gap:8px;padding:8px 4px;margin:-4px;background:#F8FAFC}
 .exit .hbtn{height:44px;padding:0 14px;white-space:nowrap}
 .exit .hbtn.ok{background:var(--pri);border-color:var(--pri);color:#fff}.exit .hbtn.ok:hover{background:var(--pri2)}
@@ -685,54 +662,44 @@ body.short .ctab{display:none}
 
 
 <dialog id="help" aria-labelledby="helpT">
-  <div class="hd"><h2 id="helpT">מדריך למשתמש</h2><button class="x" id="helpClose" type="button" aria-label="סגירה">✕</button></div>
-  <div class="hb">
-    <p class="lead">קודם מכינים <b>חשבון שכ"ט</b>. אחרי שהלקוח משלם, מכינים <b>קבלה</b>.</p>
-
-    <section class="hsec" id="hs1">
-      <h3><span class="hn">1</span>איך מכינים חשבון שכ"ט?</h3>
-      <ol class="hsteps">
-        <li>במסך הראשי, לוחצים <b>העלאת רישיון רכב</b> ובוחרים צילום או PDF של הרישיון.</li>
-        <li>מחכים כמה שניות. הפרטים מתמלאים לבד, <span class="hlx">בצהוב</span>.</li>
-        <li>קוראים את הפרטים הצהובים ומשווים לרישיון. יש טעות? לוחצים על השדה ומתקנים.</li>
-        <li>ממלאים את כל השדות עם כוכבית אדומה <span class="req">*</span>. בלעדיהם אי אפשר להמשיך.</li>
-        <li>למטה, בוחרים <b>PDF</b> או <b>Word</b>.</li>
-        <li>לוחצים <b>יצירת חשבון שכ"ט</b>. זהו, החשבון מוכן.</li>
-      </ol>
-      <p class="hnote">אין צילום של הרישיון? לוחצים <b>אין רישיון? ממלאים ידנית</b>.</p>
-    </section>
-
-    <section class="hsec" id="hs2">
-      <h3><span class="hn">2</span>איך מכינים קבלה?</h3>
-      <ol class="hsteps">
-        <li>במסך הראשי, לוחצים <b>העלאת חשבון שכ"ט</b> ובוחרים את קובץ החשבון.</li>
-        <li>בוחרים איך הלקוח שילם: <b>שיק</b>, <b>העברה עתידית</b>, <b>העברה</b> או <b>מזומן</b>.</li>
-        <li>ממלאים את פרטי התשלום. בשיק, אפשר להעלות תמונה שלו והפרטים מתמלאים לבד.</li>
-        <li>בודקים שמספר הקבלה והסכום נכונים.</li>
-        <li>למטה, בוחרים <b>PDF</b> או <b>Word</b>.</li>
-        <li>לוחצים <b>יצירת קבלה</b>. זהו, הקבלה מוכנה.</li>
-      </ol>
-      <p class="hnote">החשבון נוצר במכשיר הזה? הוא מופיע במסך הראשי, ברשימה <b>ממתינים לקבלה</b>. לוחצים שם על <b>להכין קבלה</b>, ולא צריך להעלות קובץ.</p>
-    </section>
-
-    <section class="hsec">
-      <h3>יש בעיה? לוחצים על השאלה</h3>
-      <div class="hfaq">
-        <details><summary>איפה הקובץ שיצרתי?</summary><p><b>במחשב:</b> בתיקיית ההורדות, או בתיקייה שבחרתם בחלון השמירה.</p><p><b>בטלפון:</b> נפתח תפריט שיתוף. בוחרים שם אם לשמור את הקובץ או לשלוח אותו.</p></details>
-        <details><summary>הפרטים לא התמלאו מהתמונה</summary><p>מצלמים שוב: תמונה ישרה, חדה, בלי צל, וכל הרישיון בתוך התמונה. עדיין לא עובד? מקלידים את הפרטים ידנית.</p></details>
-        <details><summary>לחצתי על הכפתור ולא נוצר קובץ</summary><p>כנראה חסר פרט חובה. מחפשים שדה עם כוכבית אדומה <span class="req">*</span> שנשאר ריק, ממלאים אותו ולוחצים שוב.</p></details>
-        <details><summary>הכלי לא מצליח לקרוא את החשבון שהעליתי</summary><p>צריך להעלות את הקובץ המקורי, <b>Word</b> או <b>PDF</b>. צילום או סריקה של חשבון מודפס לא יעבדו.</p></details>
-        <details><summary>יש טעות בחשבון, ואני כבר בקבלה</summary><ol><li>לוחצים <b>עריכת חשבון השכ"ט</b>.</li><li>מתקנים את הטעות.</li><li>לוחצים <b>שמירה וחזרה לקבלה</b>.</li></ol><p>התחרטתם? לוחצים <b>ביטול השינויים</b>.</p><p>צריך גם חשבון מתוקן לשלוח ללקוח? לפני שחוזרים לקבלה, לוחצים <b>יצירת חשבון שכ"ט</b>.</p></details>
-        <details><summary>הלקוח שילם סכום אחר</summary><p>בשדה <b>סכום שהתקבל</b>, מוחקים את הסכום ומקלידים כמה הלקוח שילם. המע"מ מחושב לבד.</p></details>
-        <details id="hs3"><summary>מספר הקבלה לא נכון</summary><p>מוחקים אותו ומקלידים את המספר הנכון. הקבלה הבאה תמשיך ממנו לבד, בכל המכשירים במשרד.</p></details>
-        <details><summary>כתוב לי שמספר הקבלה כבר שומש</summary><p><b>רוצים מספר חדש?</b> לוחצים <b>ביטול</b> (Cancel). הכלי מכניס את המספר הבא, ואז לוחצים שוב <b>יצירת קבלה</b>.</p><p><b>רוצים להוציא שוב את אותה קבלה?</b> לוחצים <b>אישור</b> (OK).</p></details>
-        <details><summary>הלקוח איבד את הקבלה וצריך העתק</summary><ol><li>במסך הראשי, לוחצים <b>העלאת חשבון שכ"ט</b>, אבל בוחרים את קובץ <b>הקבלה</b>.</li><li>בודקים את הפרטים.</li><li>לוחצים <b>יצירת העתק</b>.</li></ol><p>המספר נשאר אותו מספר, ועל המסמך כתוב "העתק".</p></details>
-        <details><summary>איפה משנים צילומים, הוצאות משרד או מע"מ?</summary><p>במסך של חשבון השכ"ט, לוחצים <b>פרטים קבועים</b>.</p></details>
-        <details><summary>לאן נשלחים הפרטים?</summary><p><b>החשבון והקבלה</b> נוצרים במחשב או בטלפון שלכם, ולא נשלחים לשום מקום. גם רשימת המסמכים האחרונים נשמרת רק במכשיר.</p><p><b>תמונות של רישיון או שיק</b> נשלחות לשירות חיצוני שקורא מהן את הפרטים. הכלי לא שומר אותן.</p><p><b>באינטרנט נשמרים</b> רק מספר הקבלה האחרון וכמה פעמים השתמשו בכלי, בלי שמות ובלי סכומים.</p></details>
-      </div>
-      <p class="hask"><b>עדיין לא הסתדרתם?</b> לוחצים כאן וכותבים לי: <a class="mk" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce">Joyce Bessis</a></p>
-    </section>
+  <div class="hd"><h2 id="helpT">עזרה</h2><button class="x" id="helpClose" type="button" aria-label="סגירה">✕</button></div>
+  <div class="htabs" role="tablist" aria-label="נושא">
+    <button type="button" role="tab" id="htH" aria-controls="hpH" aria-selected="true">חשבון שכ"ט</button>
+    <button type="button" role="tab" id="htK" aria-controls="hpK" aria-selected="false" tabindex="-1">קבלה</button>
+    <button type="button" role="tab" id="htG" aria-controls="hpG" aria-selected="false" tabindex="-1">כללי</button>
   </div>
+  <div class="hb" id="helpB">
+    <div class="hpan" id="hpH" role="tabpanel" aria-labelledby="htH">
+      <ol class="hst">
+        <li><b>מעלים את רישיון הרכב</b><span class="d">צילום או PDF. אין רישיון? לוחצים <strong>ממלאים ידנית</strong>.</span></li>
+        <li><b>בודקים את הפרטים</b><span class="d">מה שמולא לבד מסומן <span class="hlx">בצהוב</span>. שדות עם <span class="req">*</span> הם חובה.</span></li>
+        <li><b>יוצרים את החשבון</b><span class="d">בוחרים PDF או Word, ולוחצים <strong>יצירת חשבון שכ"ט</strong>.</span></li>
+      </ol>
+      <h3>שאלות נפוצות</h3>
+      <details name="hq"><summary>הפרטים לא התמלאו מהתמונה</summary><p>מצלמים שוב: תמונה ישרה, חדה ובלי צל, עם כל הרישיון. עדיין לא עובד? מקלידים את הפרטים.</p></details>
+      <details name="hq"><summary>איפה משנים צילומים, הוצאות משרד או מע"מ?</summary><p>במסך של חשבון השכ"ט, לוחצים <b>פרטים קבועים</b>.</p></details>
+    </div>
+    <div class="hpan" id="hpK" role="tabpanel" aria-labelledby="htK" hidden>
+      <ol class="hst">
+        <li><b>בוחרים חשבון שכ"ט</b><span class="d">מהרשימה <strong>ממתינים לקבלה</strong>, או מעלים את הקובץ.</span></li>
+        <li><b>ממלאים איך הלקוח שילם</b><span class="d">בשיק, אפשר להעלות תמונה והפרטים מתמלאים לבד.</span></li>
+        <li><b>יוצרים את הקבלה</b><span class="d">בודקים את המספר והסכום, בוחרים PDF או Word, ולוחצים <strong>יצירת קבלה</strong>.</span></li>
+      </ol>
+      <h3>שאלות נפוצות</h3>
+      <details name="hq"><summary>הלקוח שילם סכום אחר</summary><p>משנים את <b>סכום שהתקבל</b>. המע"מ מחושב לבד.</p></details>
+      <details name="hq"><summary>יש טעות בחשבון השכ"ט</summary><p>לוחצים <b>עריכת חשבון השכ"ט</b>, מתקנים, ולוחצים <b>שמירה וחזרה לקבלה</b>. התחרטתם? לוחצים <b>ביטול השינויים</b>.</p><p>צריך לשלוח ללקוח חשבון מתוקן? לפני שחוזרים לקבלה, לוחצים <b>יצירת חשבון שכ"ט</b>.</p></details>
+      <details name="hq"><summary>מספר הקבלה לא נכון</summary><p>מקלידים את המספר הנכון. הקבלה הבאה תמשיך ממנו, בכל המכשירים במשרד.</p></details>
+      <details name="hq"><summary>כתוב שמספר הקבלה כבר שומש</summary><p><b>למספר חדש:</b> לוחצים <b>ביטול</b> (Cancel), ואז שוב <b>יצירת קבלה</b>.</p><p><b>לאותה קבלה שוב:</b> לוחצים <b>אישור</b> (OK).</p></details>
+      <details name="hq"><summary>הלקוח צריך העתק של הקבלה</summary><p>במסך הראשי, לוחצים <b>העלאת חשבון שכ"ט</b> ובוחרים את קובץ <b>הקבלה</b>. בודקים ולוחצים <b>יצירת העתק</b>.</p><p>המספר לא משתנה, ועל המסמך כתוב "העתק".</p></details>
+      <details name="hq"><summary>הכלי לא קורא את החשבון שהעליתי</summary><p>מעלים את הקובץ המקורי, <b>Word</b> או <b>PDF</b>. צילום או סריקה לא יעבדו.</p></details>
+    </div>
+    <div class="hpan" id="hpG" role="tabpanel" aria-labelledby="htG" hidden>
+      <details name="hq"><summary>איפה הקובץ שיצרתי?</summary><p><b>במחשב:</b> בתיקיית ההורדות, או בתיקייה שבחרתם.</p><p><b>בטלפון:</b> בתפריט שנפתח, בוחרים לשמור או לשלוח.</p></details>
+      <details name="hq"><summary>לחצתי על הכפתור ולא נוצר קובץ</summary><p>כנראה חסר פרט חובה. ממלאים את השדה הריק עם <span class="req">*</span> ולוחצים שוב.</p></details>
+      <details name="hq"><summary>לאן נשלחים הפרטים?</summary><p><b>החשבון והקבלה</b> נוצרים במכשיר שלכם ולא נשלחים לשום מקום. גם רשימת המסמכים נשמרת רק בו.</p><p><b>תמונות של רישיון או שיק</b> נשלחות לשירות חיצוני שקורא מהן את הפרטים. הכלי לא שומר אותן.</p><p><b>באינטרנט נשמרים</b> רק מספר הקבלה האחרון וכמה פעמים השתמשו בכלי, בלי שמות ובלי סכומים.</p></details>
+    </div>
+  </div>
+  <p class="hask">לא מצאתם תשובה? כותבים ל-<a class="mk" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce">Joyce Bessis</a></p>
 </dialog>
 
 <div class="dock" id="dock" hidden><div class="in">
@@ -1306,7 +1273,16 @@ async function checkBuild() {
   } catch (e) {}
 }
 checkBuild(); document.addEventListener('visibilitychange', checkBuild);
-$('helpBtn').addEventListener('click', () => { try { $('help').showModal(); } catch (e) { $('help').setAttribute('open', ''); } });
+const helpTabs = ['htH', 'htK', 'htG'].map($);
+function helpTab(t, focus) {
+  helpTabs.forEach((b) => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $(b.getAttribute('aria-controls')).hidden = !on; });
+  $('helpB').scrollTop = 0; if (focus) t.focus();
+}
+helpTabs.forEach((b, i) => {
+  b.addEventListener('click', () => helpTab(b));
+  b.addEventListener('keydown', (e) => { const d = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0; if (d) { e.preventDefault(); helpTab(helpTabs[(i + d + 3) % 3], true); } });
+});
+$('helpBtn').addEventListener('click', () => { helpTab($(view === 'k' ? 'htK' : 'htH')); document.querySelectorAll('#help details[open]').forEach((d) => { d.open = false; }); try { $('help').showModal(); } catch (e) { $('help').setAttribute('open', ''); } });
 $('helpClose').addEventListener('click', () => $('help').close());
 $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help').close(); });
 }
