@@ -8,7 +8,7 @@
 <title>חשבונות וקבלות לשמאי רכב</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="83">
+<meta name="build" content="84">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -75,7 +75,6 @@ h1 em{font-style:normal;color:var(--faint)}
 .linkbtn{background:none;border:0;color:var(--accent2);font-weight:600;font-size:15px;min-height:40px;cursor:pointer;align-self:center;padding:0 8px}
 .linkbtn:hover{text-decoration:underline}
 .h3{font-size:13px;font-weight:600;color:var(--mute);margin:18px 4px 8px}
-.recent .row b{font-variant-numeric:tabular-nums}
 .pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
 .pill.wait{background:#FFF4E0;color:#8A5300}.pill.done{background:var(--okb);color:var(--ok)}
 .trust{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--faint);font-size:13px;margin-top:18px}
@@ -172,7 +171,6 @@ body{background:radial-gradient(60% 40% at 85% -5%,#E8EEFF 0%,rgba(232,238,255,0
 .btn.pill{border-radius:999px;min-height:48px}
 .foot2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:560px;margin:26px auto 0;color:var(--faint);font-size:13px}
 .foot2 span{display:inline-flex;align-items:center;gap:6px}
-#recentWrap{margin-top:8px}
 
 /* compact */
 main{padding-top:14px}
@@ -210,7 +208,6 @@ body{background:#F6F7F9!important}
 .mini.wide{border:0!important;background:none;color:#2563EB;font-weight:600;min-height:36px;justify-content:flex-start;padding:0}
 .mini.wide:hover{background:none;text-decoration:underline}
 .foot2{max-width:720px!important;font-size:12px}
-#recentWrap{padding:0 20px 18px}
 
 /* formulaires — même style que l'accueil */
 #hForm,#kForm{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
@@ -235,6 +232,46 @@ label.f{font-size:13px;color:#374151}
 
 .helpbtn{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;z-index:8;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;border:1px solid #E3E6EB;background:rgba(255,255,255,.95);color:#374151;font:600 14px Heebo,Arial,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.06)}
 .helpbtn:hover{background:#F6F7F9}
+/* liste partagée : la liste défile, pas la page */
+#recentWrap{grid-column:1/-1;margin:0;background:#fff;border:1px solid var(--slate2);border-radius:24px;overflow:hidden}
+#recentWrap .ltop{display:flex;align-items:center;gap:14px;padding:16px 20px 14px}
+.ltabs{display:flex;gap:4px;padding:4px;background:var(--slate1);border-radius:999px}
+.ltabs button{border:0;background:transparent;height:40px;padding:0 18px;border-radius:999px;font:600 16px Heebo,Arial,sans-serif;color:var(--slate7);cursor:pointer;white-space:nowrap}
+.ltabs button[aria-selected=true]{background:#fff;color:var(--slate9);font-weight:700;box-shadow:0 1px 3px rgba(15,23,42,.14)}
+.rcount{color:var(--slate5);font-weight:500}
+.lsearch{margin:0;margin-inline-start:auto;display:flex;align-items:center;gap:8px;width:290px;height:46px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:999px;padding:0 16px;color:var(--slate5);background:#fff}
+.lsearch:focus-within{border-color:var(--pri);box-shadow:0 0 0 3px rgba(79,70,229,.16)}
+.lsearch svg{flex:none}.lsearch input{flex:1;min-width:0;width:auto;height:42px;margin:0;border:0;padding:0;background:none;outline:0;box-shadow:none;font:400 16px Heebo,Arial,sans-serif;color:var(--slate9)}
+.lclose{display:none;flex:none;border:0;background:var(--slate1);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:15px;color:var(--slate7)}
+.lcols,.rrow .ropen{display:grid;grid-template-columns:104px minmax(0,1fr) 116px 88px 96px 132px;align-items:center;gap:0 12px}
+.lcols{padding:9px 24px;padding-inline-end:73px;background:var(--slate0);border-block:1px solid var(--slate2);font-size:13.5px;font-weight:600;color:var(--slate5)}
+#recentWrap.all .lcols,#recentWrap.all .ropen{grid-template-columns:104px minmax(0,1fr) 116px 88px 96px 138px}#recentWrap.all .lcols{padding-inline-end:120px}
+#recent{max-height:338px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#94A3B8 transparent;outline:0}
+.rrow{display:flex;align-items:stretch;border-bottom:1px solid #EEF2F7;background:#fff}.rrow:last-child{border-bottom:0}
+.rrow .ropen{flex:1;min-width:0;min-height:60px;padding:6px 24px;padding-inline-end:12px;border:0;background:transparent;text-align:start;cursor:pointer;font:400 16px Heebo,Arial,sans-serif;color:var(--slate9)}
+.rrow .ropen:hover{background:var(--slate0)}.rrow .ropen:focus-visible,.rrow .rx:focus-visible,.rrow .rinv:focus-visible{outline:3px solid #A5B4FC;outline-offset:-3px}
+.rrow .ropen>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rrow b{font-weight:700;font-variant-numeric:tabular-nums}.rrow b i{display:none;font-style:normal}
+.rrow .rc,.rrow .rd{color:#475569;font-variant-numeric:tabular-nums}.rrow .rs{font-weight:600;font-variant-numeric:tabular-nums}
+.rrow .ropen .rgo{justify-self:end;height:42px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 16px;border:1px solid #C7D2FE;border-radius:999px;background:#EEF2FF;color:#3730A3;font-size:15px;font-weight:700}
+.rrow .rtag{grid-column:span 2;justify-self:start;padding:2px 11px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:13.5px;line-height:22px;font-weight:600}
+.rrow .rx,.rrow .rinv{flex:none;border:0;border-inline-start:1px solid #EEF2F7;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rrow .rx{width:49px;color:var(--slate5)}.rrow .rx:hover{background:#FEF2F2;color:#DC2626}
+.rrow .rinv{width:96px;font:600 15px Heebo,Arial,sans-serif;color:var(--pri2)}.rrow .rinv:hover{background:#EEF2FF}
+.rrow .rst{justify-self:start;padding:2px 11px;border-radius:999px;font-size:13.5px;line-height:22px;font-weight:600;background:#DCFCE7;color:#166534}.rrow .rst.w{background:#FEF3C7;color:#92400E}.rrow .rst.x{background:var(--slate1);color:#475569}
+.rnone{margin:0;padding:30px 24px;text-align:center;color:#475569;font-size:16px}
+#recentWrap .onlyhere{margin:0;padding:11px 24px 13px;border-top:1px solid var(--slate2);font-size:14px;color:var(--slate5)}
+.lall{display:block;width:calc(100% - 32px);margin:12px 16px;height:48px;border:1px solid #C7D2FE;background:#EEF2FF;color:#3730A3;border-radius:999px;font:700 16px Heebo,Arial,sans-serif;cursor:pointer}.lall[hidden]{display:none}
+#listDlg{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff}
+@media(max-width:759px){
+  #recentWrap .ltop{flex-wrap:wrap;gap:12px;padding:16px 16px 12px}.ltabs{flex:1}.ltabs button{flex:1 1 auto;padding:0 10px;font-size:15.5px}.lsearch{width:100%;margin:0}.lcols{display:none}
+  #recent{max-height:none;overflow:visible;border-top:1px solid #EEF2F7}
+  .rrow .ropen,#recentWrap.all .ropen{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"tik tag sum" "cli cli go";gap:2px 8px;min-height:70px;padding:9px 16px;padding-inline-end:12px}
+  .rrow b{grid-area:tik}.rrow b i{display:inline}.rrow .rn{grid-area:cli;font-size:14.5px;color:#475569}.rrow .rn::after{content:attr(data-car)}.rrow .rc,.rrow .rd{display:none}
+  .rrow .rs{grid-area:sum}.rrow .rtag,.rrow .rst{grid-area:tag;grid-column:auto;font-size:12.5px;line-height:20px;padding:0 9px}
+  .rrow .ropen .rgo{grid-area:go;height:auto;padding:0;border:0;background:none;font-size:14.5px}.rrow .rs{justify-self:end}#recent{scrollbar-gutter:auto}.rrow .rinv{width:74px}#recentWrap .onlyhere{padding:11px 16px 13px}
+  #listDlg[open]{display:flex}#listDlg #recentWrap{flex:1;min-width:0;border:0;border-radius:0;display:flex;flex-direction:column}#listDlg .lclose{display:block}#listDlg .lall{display:none}#listDlg #recent{flex:1;min-height:0;overflow-y:auto}
+}
 /* aide : trois onglets, ouverte sur l'écran en cours */
 #help{width:min(560px,calc(100% - 24px));height:min(620px,calc(100dvh - 32px));max-height:none;padding:0;border:0;border-radius:22px;box-shadow:0 30px 80px -20px rgba(15,23,42,.4);color:var(--slate9);overflow:hidden}
 #help[open]{display:flex;flex-direction:column}
@@ -363,20 +400,10 @@ body:not(.editing) .bar .in{max-width:960px}
 .door:not(:has(.manual)){padding-bottom:22px}
 @media(min-width:760px){.door,.door:not(:has(.manual)){padding:26px 28px 14px}@supports(grid-template-rows:subgrid){.door{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}.uprow{margin:0}.doors{row-gap:0}}}
 #start .msg:empty{display:none}#start .msg{margin:0;text-align:center}
-#recentWrap{margin:0;padding:18px 20px 14px;background:#fff;border:1px solid var(--slate2);border-radius:24px}
-@media(min-width:760px){#recentWrap{padding:22px 28px 16px}}
-#recentWrap .rhead{margin:0 0 12px;font-size:19px;font-weight:700;color:var(--slate9)}
-#recent{display:flex;flex-direction:column;gap:10px;border:0;border-radius:0;overflow:visible;background:none}
-#recent .rrow{border:1px solid var(--slate2);border-radius:18px;overflow:hidden;background:#fff}
-#recent .t b{font-size:18px}#recent .t small{font-size:15.5px;color:#475569}
-#recent .rgo{min-height:44px;box-sizing:border-box;padding:0 18px;font-size:16px;border:1px solid #C7D2FE;color:#3730A3}
-#recent .rx{width:48px}
-#start .onlyhere{margin:10px 2px 0;font-size:14px}
 #start .foot2 .sig{color:inherit;font-weight:400;text-decoration:none;padding:12px 0}#start .foot2 .sig:hover{color:var(--pri);text-decoration:underline}
 #start .foot2{max-width:none!important;width:100%;margin:8px 0 0;padding-top:14px;border-top:1px solid #DDE4F3;font-size:13px;line-height:20px;font-weight:400;gap:4px 16px}
 #start .foot2 p{margin:0;display:flex;align-items:center}#start .foot2 p svg{margin-inline-end:6px}
 @media(max-width:560px){#start .foot2{flex-direction:column;justify-content:center}}
-@media(max-width:520px){#recent .ropen{flex-direction:column;align-items:flex-start;gap:10px}#recent .t{width:100%}#recent .t small{white-space:normal}}
 
 .calc{margin-top:12px;border:1px solid var(--slate2);border-radius:14px;background:var(--slate0);padding:10px 14px;font-variant-numeric:tabular-nums}
 .calc .r{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:14.5px;color:var(--slate7)}
@@ -417,21 +444,9 @@ body:not(.editing) .bar .in{max-width:960px}
 .copyrow span{font-size:15px;font-weight:600;line-height:1.35}
 .copyrow:has(input:checked){border-color:var(--pri);background:#F5F6FF}
 .amtnote{display:block;margin-top:6px;font-size:13px;color:#B45309;font-weight:500}
-.rrow{padding:0;gap:0;cursor:default}
-.rrow .ropen{flex:1;display:flex;align-items:center;gap:12px;padding:14px 16px;border:0;background:transparent;text-align:right;cursor:pointer;font:inherit;color:inherit;min-height:64px}
-.rrow .ropen:hover{background:var(--slate0)}
-.rrow .t{min-width:0}.rrow .t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rrow .rgo{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;color:var(--pri);background:var(--pri-soft);border-radius:999px;padding:6px 12px;white-space:nowrap}
-.rrow .rx{flex:none;width:44px;align-self:stretch;border:0;border-inline-start:1px solid var(--line);background:transparent;color:var(--slate5);cursor:pointer;display:flex;align-items:center;justify-content:center}
-.rrow.draft b{display:inline-block;margin-inline-end:8px}
-.rrow .rtag{display:inline-block;padding:1px 10px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:13px;line-height:20px;font-weight:600;white-space:nowrap}
-.rrow .rx:hover{background:#FEF2F2;color:#DC2626}
 .toast .tact{margin-inline-start:10px;background:transparent;border:0;color:#A5B4FC;font:700 14px Heebo,Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
 .rmore{width:100%;border:0;border-top:1px solid var(--line);background:#fff;color:var(--pri);font:600 14.5px Heebo,Arial,sans-serif;padding:13px;cursor:pointer}.rmore:hover{background:var(--slate0)}
 .rcount{color:var(--slate5);font-weight:500}
-.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.rshow{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--slate5);font-weight:500}
-.rshow select{font:600 13.5px Heebo,Arial,sans-serif;border:1px solid var(--slate2);border-radius:8px;padding:3px 6px;background:#fff;color:var(--slate9);width:auto;height:auto;margin:0}
 .lockfoot{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:8px;color:#94A3B8;font-size:12.5px}
 
 /* aperçu en direct */
@@ -540,12 +555,18 @@ body.short .ctab{display:none}
   </div>
   <div class="msg" id="startMsg" role="status"></div>
     <div id="recentWrap" hidden>
-      <div class="h3 rhead"><span><span id="recentTitle">ממתינים לקבלה</span> <span id="recentCount" class="rcount"></span></span>
-        <label class="rshow">להציג
-          <select id="recentN" aria-label="כמה חשבונות להציג"><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="0">הכל</option></select>
-        </label></div>
-      <div class="rows recent" id="recent"></div>
-      <p class="onlyhere">הרשימה נשמרת במכשיר הזה בלבד<span id="draftNote" hidden>. חשבון שעוד לא מוכן נשאר עד סגירת הדף או רענון שלו.</span></p>
+      <div class="ltop">
+        <div class="ltabs" role="tablist" aria-label="רשימת החשבונות">
+          <button type="button" role="tab" id="tabW" aria-controls="recent" aria-selected="true"><span id="recentTitle">ממתינים לקבלה</span> <span id="recentCount" class="rcount"></span></button>
+          <button type="button" role="tab" id="tabA" aria-controls="recent" aria-selected="false">היסטוריה</button>
+        </div>
+        <button type="button" class="lclose" id="listClose" aria-label="סגירה">✕</button>
+        <label class="lsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="recentQ" type="search" placeholder="חיפוש: תיק, שם או רכב" aria-label="חיפוש ברשימה" autocomplete="off"></label>
+      </div>
+      <div class="lcols" aria-hidden="true"><span>תיק</span><span>לקוח</span><span>רכב</span><span>תאריך</span><span>סכום</span></div>
+      <div class="recent" id="recent" role="tabpanel" aria-labelledby="tabW" tabindex="-1"></div>
+      <button type="button" class="lall" id="listAll" hidden></button>
+      <p class="onlyhere"><span id="shareNote"></span><span id="draftNote" hidden> חשבון שעוד לא מוכן נשאר עד סגירת הדף או רענון שלו.</span></p>
     </div>
   <footer class="foot2">
     <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>המסמכים נוצרים במכשיר</p>
@@ -554,6 +575,7 @@ body.short .ctab{display:none}
 </section>
 
 <!-- ======== חשבון חדש ======== -->
+<dialog id="listDlg" aria-label="רשימת החשבונות"></dialog>
 <section id="hForm" hidden>
   <div class="ftitle"><h2>חשבון שכ"ט</h2><p class="fsub" id="hSub">ממלאים את הפרטים ומורידים</p></div>
   <div class="exit"><button class="hbtn" id="exitH" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span id="exitLbl"></span></button><button class="hbtn ok" id="saveH" type="button" hidden>שמירה וחזרה לקבלה</button></div>
@@ -696,16 +718,20 @@ body.short .ctab{display:none}
       <details name="hq"><summary>הלקוח שילם סכום אחר</summary><p>משנים את <b>סכום שהתקבל</b>. המע"מ מחושב לבד.</p></details>
       <details name="hq"><summary>יש טעות בחשבון השכ"ט</summary><p>לוחצים <b>עריכת חשבון השכ"ט</b>, מתקנים, ולוחצים <b>שמירה וחזרה לקבלה</b>. התחרטתם? לוחצים <b>ביטול השינויים</b>.</p><p>צריך לשלוח ללקוח חשבון מתוקן? לפני שחוזרים לקבלה, לוחצים <b>יצירת חשבון שכ"ט</b>.</p></details>
       <details name="hq"><summary>יש בעיה עם מספר הקבלה</summary><p><b>המספר לא נכון?</b> מקלידים את המספר הנכון. הקבלה הבאה תמשיך ממנו, בכל המכשירים במשרד.</p><p><b>כתוב שהמספר כבר שומש?</b> למספר חדש: לוחצים <b>ביטול</b> (Cancel), ואז שוב <b>יצירת קבלה</b>. לאותה קבלה שוב: לוחצים <b>אישור</b> (OK).</p></details>
-      <details name="hq"><summary>הלקוח צריך העתק של הקבלה</summary><p>במסך הראשי, לוחצים <b>העלאת חשבון שכ"ט</b> ובוחרים את קובץ <b>הקבלה</b>. בודקים ולוחצים <b>יצירת העתק</b>.</p><p>המספר לא משתנה, ועל המסמך כתוב "העתק".</p></details>
+      <details name="hq"><summary>הלקוח צריך העתק של הקבלה</summary><p>במסך הראשי, לוחצים <b>היסטוריה</b> ובוחרים את התיק. בודקים ולוחצים <b>יצירת העתק</b>.</p><p>התיק לא מופיע? לוחצים <b>העלאת חשבון שכ"ט</b> ובוחרים את קובץ <b>הקבלה</b>.</p><p>הקבלה נעשתה במכשיר אחר? פרטי השיק לא מופיעים, וממלאים אותם שוב.</p><p>המספר לא משתנה, ועל המסמך כתוב "העתק".</p></details>
       <details name="hq"><summary>הכלי לא קורא את החשבון שהעליתי</summary><p>מעלים את הקובץ המקורי, <b>Word</b> או <b>PDF</b>. צילום או סריקה לא יעבדו.</p></details>
     </div>
     <div class="hpan" id="hpG" role="tabpanel" aria-labelledby="htG" hidden>
+      <details name="hq"><summary>מה יש ברשימה שבמסך הראשי?</summary><p><b>ממתינים לקבלה:</b> חשבונות שעוד אין להם קבלה. לוחצים על שורה כדי להכין אותה.</p><p><b>היסטוריה:</b> כל החשבונות והקבלות. לחיצה על שורה פותחת את הקבלה, ולחיצה על <b>חשבון</b> פותחת את חשבון השכ"ט.</p><p><b>חיפוש:</b> לפי מספר תיק, שם או מספר רכב.</p></details>
+      <details name="hq"><summary>אפשר לעבוד מכמה מחשבים יחד?</summary><p>כן. הרשימה משותפת לכל המכשירים במשרד, ומתעדכנת לבד תוך כמה שניות.</p><p>שניים עובדים על אותו תיק באותו זמן? הכלי מודיע לפני שמכינים את אותו מסמך פעמיים.</p><p>אין אינטרנט? אפשר להמשיך. הרשימה מתעדכנת כשהחיבור חוזר.</p></details>
+      <details name="hq"><summary>הפסקתי באמצע חשבון</summary><p>הוא מחכה בראש הרשימה. לוחצים <b>להמשיך</b>. הוא נשאר רק במכשיר הזה, ונמחק כשסוגרים או מרעננים את הדף.</p></details>
+      <details name="hq"><summary>הסרתי תיק מהרשימה בטעות</summary><p>לוחצים <b>ביטול</b> בהודעה שמופיעה. ההודעה נעלמה? התיק נמצא ב<b>היסטוריה</b>.</p></details>
       <details name="hq"><summary>איפה הקובץ שיצרתי?</summary><p><b>במחשב:</b> בתיקיית ההורדות, או בתיקייה שבחרתם.</p><p><b>בטלפון:</b> בתפריט שנפתח, בוחרים לשמור או לשלוח.</p></details>
       <details name="hq"><summary>לחצתי על הכפתור ולא נוצר קובץ</summary><p>כנראה חסר פרט חובה. ממלאים את השדה הריק עם <span class="req">*</span> ולוחצים שוב.</p></details>
-      <details name="hq"><summary>לאן נשלחים הפרטים?</summary><p><b>החשבון והקבלה</b> נוצרים במכשיר שלכם ולא נשלחים לשום מקום. גם רשימת המסמכים נשמרת רק בו.</p><p><b>תמונות של רישיון או שיק</b> נשלחות לשירות חיצוני שקורא מהן את הפרטים. הכלי לא שומר אותן.</p><p><b>באינטרנט נשמרים</b> רק מספר הקבלה האחרון וכמה פעמים השתמשו בכלי, בלי שמות ובלי סכומים.</p></details>
+      <details name="hq"><summary>לאן נשלחים הפרטים?</summary><p><b>החשבון והקבלה</b> נוצרים במכשיר שלכם ולא נשלחים לשום מקום.</p><p><b>רשימת החשבונות</b> (שמות, כתובות, רכבים, סכומים ומספרי קבלות) נשמרת באינטרנט, כדי שכל המשרד יראה אותה. רק מי שיש לו את הקוד יכול לפתוח אותה. פרטי השיקים לא נשמרים שם.</p><p><b>תמונות של רישיון או שיק</b> נשלחות לשירות חיצוני שקורא מהן את הפרטים. הכלי לא שומר אותן.</p><p><b>נשמרים גם</b> מספר הקבלה האחרון וכמה פעמים השתמשו בכלי.</p></details>
     </div>
   </div>
-  <p class="hver">גרסה <bdi id="appVer" class="verTxt">1.3 · 24.12.2026</bdi></p>
+  <p class="hver">גרסה <bdi id="appVer" class="verTxt">1.3 · 25.12.2026</bdi></p>
 </dialog>
 
 <div class="dock" id="dock" hidden><div class="in">
@@ -836,7 +862,7 @@ const MSGS = ['hMsg', 'permisMsg', 'kMsg', 'checkMsg', 'hSub', 'kSub'];
 function keepDraft() {
   const d = hData();
   drafts = drafts.filter((x) => x.id !== formId);
-  drafts.unshift({ id: formId, d, from, current, pay, hSnap, y: window.scrollY, h: fieldsOf('hForm'), k: fieldsOf('kForm'), toK: $('toKabala').hidden, msgs: MSGS.map((m) => [m, $(m).textContent, $(m).className]) });
+  drafts.unshift({ id: formId, d, from, current, pay, mineTik, hSnap, y: window.scrollY, h: fieldsOf('hForm'), k: fieldsOf('kForm'), toK: $('toKabala').hidden, msgs: MSGS.map((m) => [m, $(m).textContent, $(m).className]) });
 }
 function openDraft(x) {
   drafts = drafts.filter((q) => q !== x);
@@ -845,7 +871,7 @@ function openDraft(x) {
     x.msgs.forEach(([id, t, cl]) => { $(id).textContent = t; $(id).className = cl; });
     if (x.from) { kFacts(x.from); setPay(x.pay); }
   }
-  formId = x.id; from = x.from; current = x.current; hSnap = x.hSnap; $('toKabala').hidden = x.toK;
+  formId = x.id; mineTik = x.mineTik; from = x.from; current = x.current; hSnap = x.hSnap; $('toKabala').hidden = x.toK;
   show('h'); requestAnimationFrame(() => window.scrollTo({ top: x.y, behavior: 'instant' }));
 }
 // Retour au reçu : tout ce qui y était rempli reste ; avec keep, les montants et le client suivent la facture corrigée.
@@ -864,7 +890,7 @@ $('saveH').addEventListener('click', () => {
   if (hCheck()) return;
   const d = hData(); current = merged(d);
   const all = store.get('docs', []), i = all.findIndex((x) => x.tik === from.tik);
-  if (i >= 0) { all[i] = { ...all[i], ...d }; store.set('docs', all); }
+  if (i >= 0) { all[i] = { ...all[i], ...d }; store.set('docs', all); share(d.tik); }
   backToReceipt(true); toast('הפרטים עודכנו בקבלה');
 });
 // facture corrigée, avec ce que l'ancienne savait du reçu si c'est le même dossier
@@ -875,24 +901,102 @@ function fillLists() {
   for (const [k, id] of [['sochen', 'l_sochen'], ['makom', 'l_makom']]) { $(id).innerHTML = ''; for (const v of store.get(k, [])) { const o = document.createElement('option'); o.value = v; $(id).appendChild(o); } }
 }
 function remember(k, v) { v = (v || '').trim(); if (!v) return; const a = store.get(k, []).filter((x) => x !== v); a.unshift(v); store.set(k, a.slice(0, 30)); }
+const MAX_DOCS = 3000;
 function keepDoc(d, kabalaNo, kab) {
   const list = store.get('docs', []).filter((x) => x.tik !== d.tik);
   const prev = store.get('docs', []).find((x) => x.tik === d.tik) || {};
   const { hidden, ...keep } = prev;
   list.unshift({ ...keep, ...d, kind: 'heshbon', kabalaNo: kabalaNo || prev.kabalaNo || null, ...(kab || prev.kab ? { kab: kab || prev.kab } : {}), at: Date.now() });
-  store.set('docs', list.slice(0, 150));
+  store.set('docs', list.slice(0, MAX_DOCS)); share(d.tik);
+}
+function hideDoc(tik, on) {
+  const all = store.get('docs', []), k = all.findIndex((z) => z.tik === tik); if (k < 0) return;
+  all[k].hidden = on; store.set('docs', all); share(tik); renderRecent();
+}
+
+// ---------- liste partagée du bureau ----------
+// Le téléphone ou l'ordinateur garde une copie : on peut travailler sans internet, et les changements partent ensuite.
+let shared = false, rev = 0, syncing = null;
+const docsCall = (body) => fetch(READER, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Access': window.LH_TOKEN || '' }, body: JSON.stringify({ kind: 'docs', ...body }) }).then((r) => r.json());
+// Les détails du chèque (banque, compte, numéro) restent sur l'appareil.
+const forAll = (d) => { const { kab, ...x } = d; return { ...x, hidden: !!d.hidden, ...(kab ? { kab: { no: kab.no, date: kab.date, amount: kab.amount } } : {}) }; };
+function share(tik) { const q = store.get('toSend', []); if (!q.includes(tik)) store.set('toSend', [...q, tik]); sync(); }
+async function pushAll() {
+  const all = store.get('docs', []);
+  if (!store.get('joined', false)) { // première fois sur cet appareil : sa liste rejoint celle du bureau
+    for (let i = 0; i < all.length; i += 50) { const j = await docsCall({ op: 'put', docs: all.slice(i, i + 50).map((d) => ({ ...forAll(d), first: true })) }); if (!j.ok) return false; }
+    store.set('joined', true);
+  }
+  const q = store.get('toSend', []).slice(0, 50); if (!q.length) return true;
+  const docs = q.map((t) => store.get('docs', []).find((d) => d.tik === t)).filter(Boolean).map(forAll);
+  const j = await docsCall({ op: 'put', docs }); if (!j.ok) return false;
+  const sent = new Map(docs.map((d) => [d.tik, JSON.stringify(d)]));
+  store.set('toSend', store.get('toSend', []).filter((t) => { if (!q.includes(t)) return true; const d = store.get('docs', []).find((x) => x.tik === t); return d && sent.get(t) !== JSON.stringify(forAll(d)); }));
+  return true;
+}
+async function pull() {
+  let more = true, changed = false;
+  while (more) {
+    const j = await docsCall({ op: 'list', since: rev }); if (!j.ok) return null;
+    rev = j.rev; more = j.more;
+    if (!j.docs.length) continue;
+    const wait = store.get('toSend', []), by = new Map(store.get('docs', []).map((d) => [d.tik, d]));
+    for (const d of j.docs) {
+      if (wait.includes(d.tik)) continue; // notre propre changement n'est pas encore parti
+      const old = by.get(d.tik) || {}, kab = d.kab || old.kab ? { ...(d.kab || {}), ...(old.kab && (!d.kab || String(old.kab.no) === String(d.kab.no)) ? old.kab : {}) } : null;
+      by.set(d.tik, { ...old, ...d, kind: 'heshbon', kabalaNo: d.kabalaNo || null, ...(kab ? { kab } : {}) });
+    }
+    store.set('docs', [...by.values()].sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, MAX_DOCS)); changed = true;
+  }
+  return changed;
+}
+function sync() {
+  if (!READER || !window.LH_TOKEN) return Promise.resolve();
+  if (syncing) { syncing.again = true; return syncing; }
+  const run = (async () => {
+    const was = shared; let changed = false;
+    try { const sent = await pushAll(); const got = sent ? await pull() : null; shared = got !== null; changed = !!got; } catch (e) { shared = false; }
+    if (view === 'start' && (changed || was !== shared)) renderRecent();
+  })();
+  syncing = run;
+  return run.finally(() => { const again = run.again; syncing = null; if (again) return sync(); });
+}
+document.addEventListener('unlocked', sync);
+// À la sortie, la liste du bureau est effacée de l'appareil : elle revient avec le code. On garde seulement ce qui n'est pas encore envoyé, et les reçus faits ici (détails du chèque).
+document.addEventListener('leaving', () => {
+  if (!store.get('joined', false)) return;
+  const wait = store.get('toSend', []);
+  store.set('docs', store.get('docs', []).filter((d) => wait.includes(d.tik) || (d.kab && d.kab.pay)));
+});
+addEventListener('online', sync);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+setInterval(() => { if (view === 'start' && !document.hidden) sync(); }, 15000);
+
+// ---------- la liste ----------
+let tab = 'w';
+const PHONE = matchMedia('(max-width:759px)');
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const shortDate = (x) => String(x || '').replace(/^(\d{2})\/(\d{2})\/\d{2}(\d{2})$/, '$1/$2/$3');
+const norm = (x) => String(x || '').toLowerCase().replace(/["״'׳]/g, '');
+const digits = (x) => String(x || '').replace(/\D/g, '');
+function found(d, q) {
+  if (!q) return true;
+  const n = digits(q);
+  if (n && n.length === q.replace(/[\s\-]/g, '').length) return [d.tik, d.rechev, d.kabalaNo].some((x) => digits(x).includes(n));
+  const text = norm([d.tik, d.mevutach, ...(d.lechvod || []), d.rechev, d.sochen].join(' '));
+  return norm(q).split(/\s+/).every((w) => text.includes(w));
+}
+function cells(d) {
+  const b = el('button', 'ropen'); b.type = 'button';
+  const t = el('b'); if (d.tik) t.append(el('i', '', 'תיק '), d.tik); else t.textContent = 'חשבון חדש';
+  const who = (d.lechvod && d.lechvod[0]) || d.mevutach || '', n = el('span', 'rn', who); n.title = who; if (d.rechev) n.dataset.car = (who ? ' · ' : '') + '\u2066' + d.rechev + '\u2069';
+  const c = el('span', 'rc'); const v = el('bdi', '', d.rechev || ''); c.append(v);
+  b.append(t, n, c); return b;
 }
 function draftRow(x) {
-  const d = x.d, row = document.createElement('div'); row.className = 'row rrow draft';
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'ropen';
-  const t = document.createElement('span'); t.className = 't';
-  const s1 = document.createElement('b'); s1.textContent = d.tik ? 'תיק ' + d.tik : 'חשבון חדש';
-  const tag = document.createElement('span'); tag.className = 'rtag'; tag.textContent = x.from ? 'התיקון עוד לא הסתיים' : 'החשבון עוד לא מוכן';
-  const s2 = document.createElement('small'), who = d.mevutach || (d.lechvod && d.lechvod[0]); s2.textContent = who || '';
-  if (d.rechev) { const v = document.createElement('bdi'); v.style.whiteSpace = 'nowrap'; v.textContent = d.rechev; if (who) s2.append(' · '); s2.append(v); }
-  t.append(s1, tag); if (s2.textContent) t.append(s2);
-  const go = document.createElement('span'); go.className = 'rgo'; go.innerHTML = 'להמשיך <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
-  b.append(t, go); b.addEventListener('click', () => openDraft(x));
+  const row = el('div', 'rrow draft'), b = cells({ ...x.d, lechvod: [x.d.mevutach || (x.d.lechvod || [])[0]] });
+  b.append(el('span', 'rtag', x.from ? 'התיקון עוד לא הסתיים' : 'החשבון עוד לא מוכן'), el('span', 'rgo', 'להמשיך'));
+  b.addEventListener('click', () => { closeList(); openDraft(x); });
   const c = document.createElement('button'); c.type = 'button'; c.className = 'rx'; c.title = 'הסרה מהרשימה'; c.setAttribute('aria-label', 'הסרה מהרשימה');
   c.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   c.addEventListener('click', () => {
@@ -901,35 +1005,51 @@ function draftRow(x) {
   });
   row.append(b, c); return row;
 }
-function renderRecent() {
-  const pending = store.get('docs', []).filter((d) => !d.kabalaNo && !d.hidden && !drafts.some((x) => x.from && x.from.tik === d.tik));
-  const N = Number(store.get('recentN', 5)); $('recentN').value = String(N);
-  const list = N ? pending.slice(0, N) : pending;
-  $('recentWrap').hidden = !pending.length && !drafts.length; $('recentTitle').textContent = drafts.length ? 'ממשיכים מכאן' : 'ממתינים לקבלה'; $('draftNote').hidden = !drafts.length; const box = $('recent'); box.innerHTML = '';
-  const total = pending.length + drafts.length; $('recentCount').textContent = total > 1 ? '(' + total + ')' : '';
-  for (const d of [...drafts, ...list]) {
-    const draft = drafts.includes(d) ? d : null;
-    const row = document.createElement('div'); row.className = 'row rrow';
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'ropen';
-    const t = document.createElement('span'); t.className = 't';
-    if (draft) { box.appendChild(draftRow(draft)); continue; }
-    const s1 = document.createElement('b'); s1.textContent = 'תיק ' + d.tik;
-    const s2 = document.createElement('small'); s2.textContent = [money(d.total) + ' ₪', d.lechvod && d.lechvod[0]].filter(Boolean).join(' · ') + (d.rechev ? ' · ' : '');
-    if (d.rechev) { const v = document.createElement('bdi'); v.style.whiteSpace = 'nowrap'; v.textContent = d.rechev; s2.append(v); }
-    t.append(s1, s2);
-    const go = document.createElement('span'); go.className = 'rgo'; go.innerHTML = 'להכין קבלה <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
-    b.append(t, go); b.addEventListener('click', () => openKabala(d));
-    const x = document.createElement('button'); x.type = 'button'; x.className = 'rx'; x.setAttribute('aria-label', 'הסרה מהרשימה'); x.title = 'הסרה מהרשימה';
+function docRow(d) {
+  const row = el('div', 'rrow'), b = cells(d), all = tab === 'a', open = (f) => () => { closeList(); f(); };
+  b.append(el('span', 'rd', shortDate(d.date)), el('span', 'rs', money(d.total) + ' ₪'));
+  if (!all) {
+    b.append(el('span', 'rgo', 'להכין קבלה')); b.setAttribute('aria-label', 'להכין קבלה, תיק ' + d.tik + ', ' + ((d.lechvod || [])[0] || ''));
+    b.addEventListener('click', open(() => openKabala(d)));
+    const x = el('button', 'rx'); x.type = 'button'; x.title = 'הסרה מהרשימה'; x.setAttribute('aria-label', 'הסרה מהרשימה, תיק ' + d.tik);
     x.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-    x.addEventListener('click', () => {
-      const all = store.get('docs', []); const k = all.findIndex((z) => z.tik === d.tik); if (k < 0) return;
-      all[k].hidden = true; store.set('docs', all); renderRecent();
-      toast('תיק ' + d.tik + ' הוסר מהרשימה', false, { label: 'ביטול', run: () => { const a2 = store.get('docs', []); const k2 = a2.findIndex((z) => z.tik === d.tik); if (k2 >= 0) { delete a2[k2].hidden; store.set('docs', a2); renderRecent(); } } });
-    });
-    row.append(b, x); box.appendChild(row);
+    x.addEventListener('click', () => { hideDoc(d.tik, true); toast('תיק ' + d.tik + ' הוסר מהרשימה', false, { label: 'ביטול', run: () => hideDoc(d.tik, false) }); });
+    row.append(b, x); return row;
   }
-  $('recentN').closest('.rshow').hidden = pending.length <= 5;
+  b.append(el('span', 'rst' + (d.kabalaNo ? '' : d.hidden ? ' x' : ' w'), d.kabalaNo ? 'קבלה ' + d.kabalaNo : d.hidden ? 'הוסר' : 'ממתין לקבלה'));
+  b.setAttribute('aria-label', (d.kabalaNo ? 'העתק קבלה' : 'להכין קבלה') + ', תיק ' + d.tik); b.title = d.kabalaNo ? 'העתק של הקבלה' : 'להכין קבלה';
+  b.addEventListener('click', open(() => { openKabala(d); if (d.kabalaNo) { $('k_copy').checked = true; setCopy(true); } }));
+  const inv = el('button', 'rinv', 'חשבון'); inv.type = 'button'; inv.title = 'לפתוח את חשבון השכ"ט'; inv.setAttribute('aria-label', 'לפתוח את חשבון השכ"ט, תיק ' + d.tik);
+  inv.addEventListener('click', open(() => { editHeshbon(d); from = null; current = d; $('toKabala').hidden = !!d.kabalaNo; $('toKabalaLbl').textContent = 'להכין קבלה לתיק הזה'; exitBar(); }));
+  row.append(b, inv); return row;
 }
+function renderRecent() {
+  const docs = store.get('docs', []), q = $('recentQ').value.trim(), all = tab === 'a', big = $('listDlg').open;
+  const pending = docs.filter((d) => !d.kabalaNo && !d.hidden && !drafts.some((x) => x.from && x.from.tik === d.tik));
+  $('recentWrap').hidden = !docs.length && !drafts.length; $('recentWrap').classList.toggle('all', all);
+  $('recentTitle').textContent = drafts.length ? 'ממשיכים מכאן' : 'ממתינים לקבלה';
+  const total = pending.length + drafts.length; $('recentCount').textContent = total ? '(' + total + ')' : '';
+  $('tabW').setAttribute('aria-selected', String(!all)); $('tabA').setAttribute('aria-selected', String(all)); $('recent').setAttribute('aria-labelledby', all ? 'tabA' : 'tabW');
+  $('shareNote').textContent = shared ? 'הרשימה משותפת לכל המשרד.' : READER && store.get('joined', false) ? 'אין כרגע חיבור. השינויים יישלחו למשרד כשהחיבור יחזור.' : 'הרשימה נשמרת במכשיר הזה בלבד.';
+  $('draftNote').hidden = !drafts.length;
+  const list = [...(all ? [] : drafts), ...(all ? docs : pending)].filter((x) => found(drafts.includes(x) ? x.d : x, q));
+  const max = PHONE.matches && !big ? 4 : 200, box = $('recent'), top = box.scrollTop; box.textContent = '';
+  for (const x of list.slice(0, max)) box.append(drafts.includes(x) ? draftRow(x) : docRow(x));
+  if (!list.length) box.append(el('p', 'rnone', q ? 'לא נמצא "' + q + '"' : all ? 'עוד אין חשבונות' : 'אין חשבונות שממתינים לקבלה'));
+  else if (list.length > max && max === 200) box.append(el('p', 'rnone', 'מוצגים 200 האחרונים. לישנים יותר: חיפוש.'));
+  box.scrollTop = top;
+  $('listAll').hidden = !(PHONE.matches && !big && list.length > max); $('listAll').textContent = 'לכל הרשימה (' + list.length + ')';
+}
+function setTab(t) { tab = t; $('recent').scrollTop = 0; renderRecent(); }
+$('tabW').addEventListener('click', () => setTab('w')); $('tabA').addEventListener('click', () => setTab('a'));
+$('recentQ').addEventListener('input', () => { $('recent').scrollTop = 0; renderRecent(); });
+// téléphone : la liste complète s'ouvre sur son propre écran
+const listHome = document.createComment('liste'); $('recentWrap').before(listHome);
+$('listAll').addEventListener('click', () => { $('listDlg').append($('recentWrap')); $('listDlg').showModal(); renderRecent(); });
+$('listDlg').addEventListener('close', () => { listHome.after($('recentWrap')); $('recentQ').value = ''; renderRecent(); });
+function closeList() { if ($('listDlg').open) $('listDlg').close(); }
+$('listClose').addEventListener('click', closeList);
+PHONE.addEventListener('change', () => { closeList(); renderRecent(); });
 
 // ---------- calculs ----------
 function vatRate() { const v = String($('h_vat').value).trim(); return v === '' ? VAT : numv('h_vat'); }
@@ -1076,8 +1196,8 @@ async function onCheck(e) {
 
 // ---------- חשבון חדש ----------
 function openNew() {
-  from = null; formId++; ['h_schar', 'h_tzil', 'h_hotz'].forEach((id) => { $(id).value = $(id).defaultValue; });
-  const last = store.get('lastTik', null);
+  from = null; mineTik = null; formId++; ['h_schar', 'h_tzil', 'h_hotz'].forEach((id) => { $(id).value = $(id).defaultValue; });
+  const last = (store.get('docs', [])[0] || {}).tik || store.get('lastTik', null);
   ['h_rechev', 'h_tozeret', 'h_shana', 'h_mevutach', 'h_l1', 'h_l2', 'h_l3', 'h_sochen', 'h_makom'].forEach((id) => { $(id).value = ''; });
   let next = last ? Number(last) + 1 : 0; while (next && drafts.some((x) => Number(x.d.tik) === next)) next++; // numéro déjà pris par une facture commencée
   $('h_tik').value = next ? String(next) : '';
@@ -1239,6 +1359,24 @@ function count(doc, f) {
   if (!READER) return;
   try { fetch(READER, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-Access': window.LH_TOKEN || '' }, body: JSON.stringify({ kind: 'count', doc, fmt: f }) }).catch(() => {}); } catch (e) {}
 }
+// À deux : quelqu'un a peut-être déjà fait ce document sur un autre appareil. Renvoie true si on s'arrête.
+let mineTik = null;
+const DEV = Math.random().toString(36).slice(2);
+const soon = (p) => Promise.race([p.catch(() => null), new Promise((r) => setTimeout(() => r(null), 4000))]);
+async function clash(d, kab) {
+  await soon(sync());
+  const x = store.get('docs', []).find((z) => z.tik === d.tik);
+  if (kab) {
+    if (current && current.kabalaNo) return false;
+    if (x && x.kabalaNo) return !confirm('לתיק ' + d.tik + ' כבר יש קבלה מס\' ' + x.kabalaNo + '. להכין קבלה נוספת?');
+  } else {
+    if (mineTik === d.tik) return false; // on corrige cette facture-là, exprès
+    if (x) return digits(x.rechev) !== digits(d.rechev) && !confirm('תיק ' + d.tik + ' כבר קיים: ' + ((x.lechvod || [])[0] || x.mevutach || '') + ', רכב ' + x.rechev + '. להחליף אותו?');
+  }
+  // Quelqu'un fait ce document à cet instant même, et il n'est pas encore dans la liste.
+  const j = await soon(docsCall({ op: 'claim', id: (kab ? 'k:' : 'h:') + d.tik, dev: DEV }));
+  return !!(j && j.busy) && !confirm('מישהו אחר במשרד מכין עכשיו ' + (kab ? 'קבלה' : 'חשבון') + ' לתיק ' + d.tik + '. להמשיך בכל זאת?');
+}
 async function make(fmt) {
   const kab = view === 'k';
   const err = kab ? kCheck() : hCheck();
@@ -1246,6 +1384,7 @@ async function make(fmt) {
   const d = kab ? kData() : hData();
   const btn = $('makeBtn'); btn.disabled = true;
   try {
+    if (!d.copy) { const no = await clash(d, kab); if (no) return; }
     if (kab && !d.copy && String(current && current.kabalaNo) !== String(d.kabalaNo)) {
       const free = await takeKabala(d.kabalaNo);
       store.set('lastKabala', Math.max(free - 1, Number(store.get('lastKabala', 0))));
@@ -1268,7 +1407,7 @@ async function make(fmt) {
       keepDoc(current, d.kabalaNo, d.kab); current.kabalaNo = d.kabalaNo; current.kab = d.kab;
     } else {
       store.set('lastTik', d.tik); remember('sochen', d.sochen); remember('makom', d.makom);
-      keepDoc(d, null); current = merged(d); hSnap = JSON.stringify(hData()); $('toKabala').hidden = false; $('toKabalaLbl').textContent = from ? 'חזרה לקבלה' : 'להכין קבלה לתיק הזה'; exitBar();
+      keepDoc(d, null); mineTik = d.tik; current = merged(d); hSnap = JSON.stringify(hData()); $('toKabala').hidden = false; $('toKabalaLbl').textContent = from ? 'חזרה לקבלה' : 'להכין קבלה לתיק הזה'; exitBar();
     }
   } catch (e) { console.error(e); toast('משהו השתבש בהכנת הקובץ. נסו שוב.', true); }
   finally { btn.disabled = false; }
@@ -1283,9 +1422,8 @@ function editHeshbon(d) {
   if (d.schar) set('h_schar', d.schar); if (d.tzilumim != null) set('h_tzil', d.tzilumim); if (d.hotzaot != null) set('h_hotz', d.hotzaot);
   const L = d.lechvod || []; if (L[0] && L[0] !== d.mevutach) set('h_l1', L[0]); set('h_l2', L.length > 2 ? L[1] : ''); set('h_l3', L.length > 2 ? L[2] : (L[1] || ''));
   $('hSub').textContent = 'עריכת חשבון קיים — תיק ' + d.tik;
-  from = d; hSnap = JSON.stringify(hData()); exitBar(); refresh();
+  from = d; mineTik = d.tik; hSnap = JSON.stringify(hData()); exitBar(); refresh();
 }
-$('recentN').addEventListener('change', (e) => { store.set('recentN', Number(e.target.value)); renderRecent(); });
 $('editH').addEventListener('click', () => { if (current) editHeshbon(current); });
 let fmt = store.get('fmt', 'pdf') === 'docx' ? 'docx' : 'pdf';
 function setFmt(f) { fmt = f; store.set('fmt', f); document.querySelectorAll('.fmt [data-fmt]').forEach((b) => b.setAttribute('aria-checked', b.dataset.fmt === f)); }
@@ -1366,7 +1504,7 @@ $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help
     if (e) window.LH.en[0] = ['', e[1].replace(/P\.?O\.?B\.?\s*/i, 'P.O.B. ').replace(/ZIP\s*(\d+)/i, cap(e[0]) + ' $1'), e[2].replace(/Tel\s*:?\s*/i, 'Tel: ').replace(/Fax\s*:?\s*/i, 'Fax: ').replace(/\s*·\s*/, '  |  ')]; }
     }
     window.LH_TOKEN = hex(bits.slice(32));
-    document.body.classList.remove('locked');
+    document.body.classList.remove('locked'); document.dispatchEvent(new Event('unlocked'));
   }
   async function derive(pw) {
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
@@ -1377,7 +1515,7 @@ $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help
   if (saved) open(saved).then(() => document.body.classList.remove('checking')).catch(() => { document.body.classList.remove('checking'); try { localStorage.removeItem(KEY); } catch (e) {} document.getElementById('lockPw').focus(); });
   else setTimeout(() => document.getElementById('lockPw').focus(), 50);
   document.getElementById('logoutBtn').addEventListener('click', () => {
-    try { localStorage.removeItem(KEY); } catch (e) {}
+    try { localStorage.removeItem(KEY); document.dispatchEvent(new Event('leaving')); } catch (e) {}
     window.LH = null; window.LH_TOKEN = '';
     location.replace(location.pathname + '?out=' + Date.now());
   });

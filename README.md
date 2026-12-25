@@ -8,19 +8,21 @@
 1. Upload a photo or PDF of the vehicle registration: the fields are filled in automatically by image data extraction, and stay editable.
 2. Upload the fee statement (.doc, .docx or PDF): the receipt is generated from it.
 3. Check the live preview of the document, then download it as .docx or PDF. Documents are generated in the browser.
+4. Find it again: the whole office shares one list, with a "waiting for a receipt" tab, a history tab and search by file, name or plate.
 
 **Tech**
-- Static web app, no backend or accounts: vanilla JavaScript, HTML, CSS, Hebrew right-to-left UI, mobile-first
+- Static web app, no user accounts: vanilla JavaScript, HTML, CSS, Hebrew right-to-left UI, mobile-first
 - Document parsing: pdf.js (PDF), JSZip (.docx), cfb (legacy .doc)
 - Document generation: .docx built from scratch with JSZip, PDF rendering in the browser
 - Security: access code; the letterhead contact details are encrypted with AES-GCM (key derived with PBKDF2 via the Web Crypto API) and only decrypted with the code
-- Image data extraction through a small serverless endpoint
+- Image data extraction through a small serverless endpoint (Cloudflare Worker)
+- Shared invoice list and receipt numbers in Cloudflare D1, behind the same access code; each device keeps a copy, works offline and syncs later. Cheque details stay on the device
 
 ---
 
 ## Version française
 
-Page web statique, sans serveur ni compte : elle tourne dans le navigateur (iPhone, Android, Mac, PC).
+Page web statique, sans compte utilisateur : elle tourne dans le navigateur, avec un petit service en ligne (Cloudflare) pour lire les photos et partager la liste des factures (iPhone, Android, Mac, PC).
 L'accès est protégé par un code ; les coordonnées de l'en-tête sont chiffrées (`lh.enc.js`) et ne s'ouvrent qu'avec ce code.
 
 ## Fichiers
