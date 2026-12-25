@@ -92,13 +92,13 @@
       { c: P(k, { size: 9.5, color: C.gray }) }, { c: P(v, { size: 11, bold: true }) }]), { pad: 0, vpad: 3.2 }) + rule(6, C.rule, 4);
   }
   function amounts(rows, totalLabel, total) {
-    const N = 108, line = { bottom: C.rule };
-    const tr = [[{ c: P('פירוט', { size: 9.5, bold: true, color: C.gray }), bottom: C.navy, bsz: 8 }, { c: P('סכום (₪)', { size: 9.5, bold: true, color: C.gray }), bottom: C.navy, bsz: 8 }]];
-    rows.forEach(([l, v, b]) => tr.push([{ c: P(l, { size: 11, bold: !!b }), ...line }, { c: P(v, { size: 11, bold: !!b }), ...line }]));
+    const M = 82, A = 260, N = W - 2 * M - A, line = { bottom: C.rule }, no = { c: P('') }; // marge, libellé, montant, marge : aligné sur les colonnes du dessus
+    const tr = [[no, { c: P('פירוט', { size: 9.5, bold: true, color: C.gray }), bottom: C.navy, bsz: 8 }, { c: P('סכום (₪)', { size: 9.5, bold: true, color: C.gray }), bottom: C.navy, bsz: 8 }, no]];
+    rows.forEach(([l, v, b]) => tr.push([no, { c: P(l, { size: 11, bold: !!b }), ...line }, { c: P(v, { size: 11, bold: !!b }), ...line }, no]));
     // double trait sous le montant : bordure de cellule (un soulignement se casserait au changement de police du ₪)
     const ts = 16, TW = Math.min(N, [...total].reduce((a, c) => a + (/\d/.test(c) ? 0.5 : c === '₪' ? 0.74 : 0.25), 0) * ts + 1.5);
-    const bar = [[{ c: P(totalLabel, { size: 14, bold: true, color: C.navy, align: 'end' }) }, { c: P('') }, { c: P(total, { size: ts, bold: true, color: C.navy }), dbl: C.navy }, { c: P('') }]];
-    return table([W - N, N], tr, { pad: 0, vpad: 3.8 }) + spacer(6) + table([W - N - 18, 18, TW, Math.max(0.5, N - TW)], bar, { pad: 0, vpad: 2 });
+    const bar = [[no, { c: P(totalLabel, { size: 14, bold: true, color: C.navy }) }, { c: P(total, { size: ts, bold: true, color: C.navy }), dbl: C.navy }, { c: P('') }]];
+    return table([M, A, N, M], tr, { pad: 0, vpad: 3.8 }) + spacer(6) + table([M, A, TW, W - M - A - TW], bar, { pad: 0, vpad: 2 });
   }
   function signature(gap) {
     tone(HEAD);

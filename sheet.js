@@ -119,16 +119,16 @@
     }
 
     // ---- montants ----
-    const XN = L + 108;
+    const RT = R - 82, XN = R - 344, XE = L + 82; // tableau court et centré, aligné sur les colonnes de « פרטי התיק » et « פרטי הרכב »
     const rows = kab ? [['סה"כ חייב במע"מ', d.net], ['מע"מ ' + d.vatRate + '%', d.vat]]
       : [['שכר טרחה', d.schar], ['צילומים', d.tzilumim], ['הוצאות משרד', d.hotzaot], ['סה"כ ללא מע"מ', d.net, true], ['מע"מ ' + d.vatRate + '%', d.vat]];
-    t('פירוט', R, y, { ...gray(9.5), bold: true }); t('סכום (₪)', XN, y, { ...gray(9.5), bold: true });
-    y += 7; hline(L, R, y, C.navy, 1);
+    t('פירוט', RT, y, { ...gray(9.5), bold: true }); t('סכום (₪)', XN, y, { ...gray(9.5), bold: true });
+    y += 7; hline(XE, RT, y, C.navy, 1);
     rows.forEach(([k, v, b]) => {
-      t(k, R, y + 15.5, { size: 11, bold: b }); t(money(v), XN, y + 15.5, { size: 11, bold: b, en: true, align: 'right' });
-      y += 22; hline(L, R, y);
+      t(k, RT, y + 15.5, { size: 11, bold: b }); t(money(v), XN, y + 15.5, { size: 11, bold: b, en: true, align: 'right' });
+      y += 22; hline(XE, RT, y);
     });
-    t(kab ? 'סה"כ' : 'סה"כ לתשלום', XN + 18, y + 26, { size: 14, bold: true, color: C.navy, align: 'left' }); // juste à côté du montant
+    t(kab ? 'סה"כ' : 'סה"כ לתשלום', RT, y + 26, { size: 14, bold: true, color: C.navy });
     // RTL : le ₪ se place à gauche du montant
     const tw = t(money(d.total) + ' ₪', XN, y + 26, { size: 16, bold: true, color: C.navy, max: XN - L });
     hline(XN - tw, XN, y + 30.7, C.navy, 0.8); hline(XN - tw, XN, y + 32.9, C.navy, 0.8); // double trait : total final
