@@ -27,6 +27,7 @@
     return `<w:p><w:pPr>${o.ltr ? '<w:bidi w:val="0"/>' : '<w:bidi/>'}${sp}${o.ind ? `<w:ind w:left="${tw(o.ind)}"/>` : ''}<w:jc w:val="${jc}"/></w:pPr>${r}</w:p>`;
   }
   const P = (text, o = {}) => para(run(text, o), o);
+  const keep = (x) => x.replace(/<w:pPr>/g, '<w:pPr><w:keepNext/>'); // reste sur la même page que la suite
   const border = (side, color, sz) => `<w:${side} w:val="single" w:sz="${sz}" w:space="0" w:color="${color}"/>`;
   // cellule : { c: contenu, fill, bottom: couleur du filet, bsz, box: cadre, side: filet vertical au début, span, vAlign }
   function table(cols, rows, o = {}) {
@@ -67,13 +68,15 @@
       { c: offices(LH().en, l), vAlign: va }]], { pad: 0, vpad: 5 });
     return wrap('hdr', spacer(6) + names + rule(7, C.navy, 12) + addr + spacer(two ? 10 : 2));
   }
-  function footerXml() {
+  const field = (code, o) => ['begin', 0, 'separate', 1, 'end'].map((q) => run('', o).replace(/<w:t .*<\/w:t>/, q === 0 ? `<w:instrText xml:space="preserve"> ${code} </w:instrText>` : q === 1 ? '<w:t>1</w:t>' : `<w:fldChar w:fldCharType="${q}"/>`)).join('');
+  function footerXml(pageNo) {
     const g = { size: 9, color: C.gray };
     const he = P('איגוד השמאים בישראל', { ...g, size: 11.8, bold: true, color: C.navy }) + P('חבר בענפים: רכב ורכוש', { ...g, size: 10, before: 1 });
     const en = P('ISRAEL ADJUSTERS ASSOCIATION', { ...g, bold: true, color: C.navy, ltr: true }) + P('Member of the Motor and Property branches', { ...g, ltr: true, before: 2 });
     const E = 46 * 12700;
     const logo = `<w:p><w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${E}" cy="${E}"/><wp:docPr id="2" name="Logo"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="2" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${E}" cy="${E}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
-    return wrap('ftr', rule(2, C.navy, 8) + table([210, 232, 57], [[{ c: he }, { c: en }, { c: logo }]], { pad: 0, vpad: 4 }) + spacer(1));
+    const no = pageNo ? para([run('עמוד ', g), field('PAGE', g), run(' מתוך ', g), field('NUMPAGES', g)], { align: 'center' }) : '';
+    return wrap('ftr', no + rule(2, C.navy, 8) + table([210, 232, 57], [[{ c: he }, { c: en }, { c: logo }]], { pad: 0, vpad: 4 }) + spacer(1));
   }
 
   // ---- corps ----
@@ -98,14 +101,14 @@
     // double trait sous le montant : bordure de cellule (un soulignement se casserait au changement de police du ₪)
     const ts = 16, TW = Math.min(N, [...total].reduce((a, c) => a + (/\d/.test(c) ? 0.5 : c === '₪' ? 0.74 : 0.25), 0) * ts + 1.5);
     const bar = [[no, { c: P(totalLabel, { size: 14, bold: true, color: C.navy }) }, { c: P(total, { size: ts, bold: true, color: C.navy }), dbl: C.navy }, { c: P('') }]];
-    return table([M, A, N, M], tr, { pad: 0, vpad: 3.8 }) + spacer(6) + table([M, A, TW, W - M - A - TW], bar, { pad: 0, vpad: 2 });
+    return keep(table([M, A, N, M], tr, { pad: 0, vpad: 3.8 }) + spacer(6)) + table([M, A, TW, W - M - A - TW], bar, { pad: 0, vpad: 2 });
   }
   function signature(gap) {
     tone(HEAD);
     const s = P('בכבוד רב,', { size: 10.5, after: 9 });
     const n = P(LH().heName, { font: SERIF, size: 13.5, bold: true, color: C.navy }) + P(LH().heSub, { font: SERIF, size: 10.5, bold: true, color: C.gray });
     tone(BODY);
-    return spacer(gap) + table([W - 170, 34, 136], [[{ c: P('') }, { c: s, span: 2 }], [{ c: P('') }, { c: P('') }, { c: n }]], { pad: 0, vpad: 0 }) + spacer(1);
+    return keep(spacer(gap)) + table([W - 170, 34, 136], [[{ c: P('') }, { c: s, span: 2 }], [{ c: P('') }, { c: P('') }, { c: n }]], { pad: 0, vpad: 0 }) + spacer(1);
   }
   // textes longs, qui passent sur deux lignes : espacements réduits pour rester sur une page
   function squeeze(d, inv) {
@@ -125,7 +128,7 @@
     return titleBlock('חשבון שכ"ט', d.tik) + infoBlock(d) + spacer(10 * k) +
       table([82, 157, 21, 82, 157], grid, { pad: 0, vpad: 3.6 * (k < 1 ? 0.7 : 1) }) + spacer(14 * k) +
       amounts([['שכר טרחה', money(d.schar)], ['צילומים', money(d.tzilumim)], ['הוצאות משרד', money(d.hotzaot)], ['סה"כ ללא מע"מ', money(d.net), true], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ לתשלום', money(d.total) + ' ₪') +
-      P('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', { size: 10.5, before: 35 * k }) + signature(37 * k);
+      keep(P('חשבון זה אינו מהווה חשבונית מס. חשבונית מס תומצא לאחר קבלת התשלום.', { size: 10.5, before: 35 * k })) + signature(37 * k);
   }
   function bodyKabala(d) {
     const cell = (k, v) => ({ c: P(k, { size: 9, color: C.gray }) + P(v || '—', { size: 11.5, bold: true, before: 2 })});
@@ -134,7 +137,7 @@
     const end = (pt) => rule(pt, C.rule, 4);
     return titleBlock('קבלה זמנית', d.kabalaNo, d.copy ? 'העתק' : 'מקור') + infoBlock(d) + spacer(14) + facts + end(12) + spacer(18) +
       amounts([['סה"כ חייב במע"מ', money(d.net)], ['מע"מ ' + d.vatRate + '%', money(d.vat)]], 'סה"כ', money(d.total) + ' ₪') +
-      P('אופן התשלום', { size: 13, bold: true, before: 69 * squeeze(d), u: true }) + P(stop(d.payLine), { size: 10.5, before: 5 }) + signature(74 * squeeze(d));
+      keep(P('אופן התשלום', { size: 13, bold: true, before: 69 * squeeze(d), u: true }) + P(stop(d.payLine), { size: 10.5, before: 5 })) + signature(74 * squeeze(d));
   }
   const documentXml = (body) => wrap('document', '<w:body>' + body +
     '<w:sectPr><w:headerReference w:type="default" r:id="rIdHdr"/><w:footerReference w:type="default" r:id="rIdFtr"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="2800" w:right="960" w:bottom="1660" w:left="960" w:header="440" w:footer="440" w:gutter="0"/><w:bidi/></w:sectPr></w:body>');
@@ -154,7 +157,7 @@
     z.file('word/styles.xml', STYLES);
     tone(HEAD);
     z.file('word/header1.xml', headerXml());
-    z.file('word/footer1.xml', footerXml());
+    z.file('word/footer1.xml', footerXml(d.pageNo));
     z.file('word/media/logo.png', logoPng);
     tone(BODY);
     z.file('word/document.xml', documentXml(kind === 'kabala' ? bodyKabala(d) : bodyHeshbon(d)));
