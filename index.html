@@ -8,7 +8,7 @@
 <title>חשבון וקבלה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="77">
+<meta name="build" content="78">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -259,6 +259,7 @@ label.f{font-size:13px;color:#374151}
 #help summary::after{content:'';flex:none;width:9px;height:9px;margin-inline-end:4px;border:solid var(--slate5);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 #help details[open] summary::after{transform:translateY(3px) rotate(225deg)}
 #help details p{margin:0 0 8px;color:var(--slate7);font-size:15px}#help details p:last-child{margin-bottom:14px}
+#help .hver{margin:20px 0 0;font-size:13px;color:var(--slate5)}
 #help :focus-visible{outline:3px solid #A5B4FC;outline-offset:2px}
 .hlx{background:var(--hl);border:1px solid var(--hlb);border-radius:4px;padding:0 4px}
 
@@ -369,7 +370,7 @@ body:not(.editing) .bar .in{max-width:960px}
 #start .onlyhere{margin:10px 2px 0;font-size:14px}
 #start .foot2 .sig{color:inherit;font-weight:400;text-decoration:none;padding:12px 0}#start .foot2 .sig:hover{color:var(--pri);text-decoration:underline}
 #start .foot2{max-width:none!important;width:100%;margin:8px 0 0;padding-top:14px;border-top:1px solid #DDE4F3;font-size:13px;line-height:20px;font-weight:400;gap:4px 16px}
-#start .foot2 p{margin:0;display:flex;align-items:center}#start .foot2 p svg{margin-inline-end:6px}#start .foot2 i{font-style:normal;margin:0 8px}#start .foot2 .ver{display:inline}
+#start .foot2 p{margin:0;display:flex;align-items:center}#start .foot2 p svg{margin-inline-end:6px}
 @media(max-width:560px){#start .foot2{flex-direction:column;justify-content:center}}
 @media(max-width:520px){#recent .ropen{flex-direction:column;align-items:flex-start;gap:10px}#recent .t{width:100%}#recent .t small{white-space:normal}}
 
@@ -503,10 +504,10 @@ body.short .ctab{display:none}
     <button class="lockgo" type="submit">כניסה</button>
     <div class="lockerr" id="lockErr" role="alert"></div>
   </form>
-  <div class="lockfoot"><span dir="ltr">© 2026 <a class="mk" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce">Joyce Bessis</a></span><span aria-hidden="true">·</span><span>גרסה <bdi class="verTxt"></bdi></span></div>
+  <div class="lockfoot"><span dir="ltr">© 2026 <a class="mk" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce">Joyce Bessis</a></span></div>
 </div>
 <header class="bar" id="topbar"><div class="in">
-  <strong id="appName"><img src="logo-cle.svg?v=18" alt="ב״ה" width="48" height="48">חשבון וקבלה</strong>
+  <strong id="appName"><img src="logo-cle.svg?v=19" alt="ב״ה" width="48" height="48">חשבון וקבלה</strong>
   <button class="hbtn" id="backBtn" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>בית</button>
   <span class="barend">
     <button class="hbtn help" id="helpBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></svg>עזרה</button>
@@ -541,8 +542,8 @@ body.short .ctab{display:none}
       <p class="onlyhere">הרשימה נשמרת במכשיר הזה בלבד</p>
     </div>
   <footer class="foot2">
-    <p><bdi dir="ltr">© 2026 <a class="mk sig" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce Bessis">Joyce Bessis</a></bdi><i aria-hidden="true">·</i><span class="ver">גרסה <bdi id="appVer" class="verTxt">1.3 · 24.12.2026</bdi></span></p>
     <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>הקבצים נשארים במכשיר</p>
+    <p><bdi dir="ltr">© 2026 <a class="mk sig" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce Bessis">Joyce Bessis</a></bdi></p>
   </footer>
 </section>
 
@@ -697,6 +698,7 @@ body.short .ctab{display:none}
       <details name="hq"><summary>איפה הקובץ שיצרתי?</summary><p><b>במחשב:</b> בתיקיית ההורדות, או בתיקייה שבחרתם.</p><p><b>בטלפון:</b> בתפריט שנפתח, בוחרים לשמור או לשלוח.</p></details>
       <details name="hq"><summary>לחצתי על הכפתור ולא נוצר קובץ</summary><p>כנראה חסר פרט חובה. ממלאים את השדה הריק עם <span class="req">*</span> ולוחצים שוב.</p></details>
       <details name="hq"><summary>לאן נשלחים הפרטים?</summary><p><b>החשבון והקבלה</b> נוצרים במכשיר שלכם ולא נשלחים לשום מקום. גם רשימת המסמכים נשמרת רק בו.</p><p><b>תמונות של רישיון או שיק</b> נשלחות לשירות חיצוני שקורא מהן את הפרטים. הכלי לא שומר אותן.</p><p><b>באינטרנט נשמרים</b> רק מספר הקבלה האחרון וכמה פעמים השתמשו בכלי, בלי שמות ובלי סכומים.</p></details>
+      <p class="hver">גרסה <bdi id="appVer" class="verTxt">1.3 · 24.12.2026</bdi></p>
     </div>
   </div>
 </dialog>
@@ -1289,7 +1291,6 @@ $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help
 <script>
 (function () {
   const KEY = 'yagen.access';
-  try { const v = document.getElementById('appVer').textContent; document.querySelectorAll('#lock .verTxt').forEach((e) => { e.textContent = v; }); } catch (e) {}
   const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
   const hex = (u) => Array.from(u, (x) => x.toString(16).padStart(2, '0')).join('');
   async function open(raw) {
