@@ -8,7 +8,7 @@
 <title>חשבון וקבלה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="75">
+<meta name="build" content="76">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -368,8 +368,10 @@ body:not(.editing) .bar .in{max-width:960px}
 #recent .rgo{min-height:44px;box-sizing:border-box;padding:0 18px;font-size:16px;border:1px solid #C7D2FE;color:#3730A3}
 #recent .rx{width:48px}
 #start .onlyhere{margin:10px 2px 0;font-size:14px}
-#start .sig{padding:11px 4px;margin:0 -4px;border-radius:8px;color:var(--slate7);text-decoration:none}#start .sig:hover{color:var(--pri);text-decoration:underline}#start .sig:focus-visible{outline:3px solid rgba(79,70,229,.4)}
-#start .foot2{max-width:none!important;width:100%;margin:0;font-size:14px}
+#start .foot2 .sig{color:inherit;font-weight:400;text-decoration:none;padding:12px 0}#start .foot2 .sig:hover{color:var(--pri);text-decoration:underline}
+#start .foot2{max-width:none!important;width:100%;margin:8px 0 0;padding-top:14px;border-top:1px solid #DDE4F3;font-size:13px;line-height:20px;font-weight:400;gap:4px 16px}
+#start .foot2 p{margin:0;display:flex;align-items:center}#start .foot2 p svg{margin-inline-end:6px}#start .foot2 i{font-style:normal;margin:0 8px}#start .foot2 .ver{display:inline}
+@media(max-width:560px){#start .foot2{flex-direction:column;justify-content:center}}
 @media(max-width:520px){#recent .ropen{flex-direction:column;align-items:flex-start;gap:10px}#recent .t{width:100%}#recent .t small{white-space:normal}}
 
 .calc{margin-top:12px;border:1px solid var(--slate2);border-radius:14px;background:var(--slate0);padding:10px 14px;font-variant-numeric:tabular-nums}
@@ -540,8 +542,8 @@ body.short .ctab{display:none}
       <p class="onlyhere">הרשימה נשמרת במכשיר הזה בלבד</p>
     </div>
   <footer class="foot2">
-    <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>הקבצים נשארים במכשיר</span>
-    <span class="who"><span dir="ltr">© 2026 <a class="mk sig" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce Bessis">Joyce Bessis</a></span><span aria-hidden="true">·</span><span class="ver">גרסה <bdi id="appVer" class="verTxt">1.3 · 24.12.2026</bdi></span></span>
+    <p><bdi dir="ltr">© 2026 <a class="mk sig" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce Bessis">Joyce Bessis</a></bdi><i aria-hidden="true">·</i><span class="ver">גרסה <bdi id="appVer" class="verTxt">1.3 · 24.12.2026</bdi></span></p>
+    <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>הקבצים נשארים במכשיר</p>
   </footer>
 </section>
 
