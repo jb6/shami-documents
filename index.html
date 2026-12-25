@@ -1098,19 +1098,20 @@ const monthOf = (il) => { const m = String(il || '').match(/^(\d{2})\/(\d{2})\/(
 function xlRows(when) {
   const docs = store.get('docs', []).filter((d) => d.kabalaNo || !d.hidden), hit = (il) => when === 'all' || monthOf(il).startsWith(when);
   const who = (d) => (d.lechvod || [])[0] || d.mevutach || '', num = (x) => { const s = String(x == null ? '' : x); return /^\d{1,15}$/.test(s) && !/^0\d/.test(s) ? Number(s) : s; };
+  const pr = (x) => ({ sum: x == null || x === '' ? null : Number(x) || 0 });
   // Reçu fait avant la liste partagée : sa date n'est pas connue, on le range à la date de la facture et la case reste vide.
   const kabs = docs.filter((d) => d.kabalaNo && hit(kabDate(d) || d.date)).sort((a, b) => Number(a.kabalaNo) - Number(b.kabalaNo));
   const invs = docs.filter((d) => hit(d.date)).sort((a, b) => String(toISO(a.date)).localeCompare(String(toISO(b.date))) || String(a.tik).localeCompare(String(b.tik), 'he', { numeric: true }));
   return {
-    kabs: kabs.map((d) => [num(d.kabalaNo), { date: kabDate(d) }, num(d.tik), who(d), d.rechev || '', { sum: Number(String((d.kab || {}).amount || d.total || 0).replace(/,/g, '')) }]),
-    invs: invs.map((d) => [num(d.tik), { date: d.date }, who(d), d.mevutach || '', d.rechev || '', { sum: Number(d.net) || 0 }, { sum: Number(d.vat) || 0 }, { sum: Number(d.total) || 0 }, d.kabalaNo ? num(d.kabalaNo) : 'ממתין לקבלה']),
+    kabs: kabs.map((d) => [num(d.kabalaNo), { date: kabDate(d) }, num(d.tik), who(d), pr(d.total), { sum: Number(String((d.kab || {}).amount || d.total || 0).replace(/,/g, '')) }, d.rechev || '']),
+    invs: invs.map((d) => [num(d.tik), { date: d.date }, who(d), pr(d.schar), pr(d.tzilumim), pr(d.hotzaot), pr(d.net), pr(d.vat), pr(d.total), d.kabalaNo ? num(d.kabalaNo) : 'ממתין לקבלה', d.rechev || '', d.mevutach || '']),
   };
 }
 function xlSheet(head, widths, rows) {
   const esc = (x) => String(x).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), at = (c, r) => String.fromCharCode(65 + c) + r;
   const str = (c, r, v, s) => '<c r="' + at(c, r) + '" t="inlineStr" s="' + s + '"><is><t xml:space="preserve">' + esc(v) + '</t></is></c>', n = (c, r, v, s) => '<c r="' + at(c, r) + '" s="' + s + '"><v>' + v + '</v></c>';
   const cell = (v, c, r) => {
-    if (v && typeof v === 'object' && 'sum' in v) return n(c, r, v.sum, 3);
+    if (v && typeof v === 'object' && 'sum' in v) return v.sum == null ? str(c, r, '', 0) : n(c, r, v.sum, 3);
     if (v && typeof v === 'object') { const m = String(v.date || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/); return m ? n(c, r, Math.round(Date.UTC(+m[3], m[2] - 1, +m[1]) / 864e5) + 25569, 2) : str(c, r, v.date || '', 0); }
     return typeof v === 'number' ? n(c, r, v, 5) : str(c, r, v, 0);
   };
@@ -1128,8 +1129,8 @@ function makeXlsx(R) {
   z.file('xl/workbook.xml', H + '<workbook xmlns="' + M + 'spreadsheetml/2006/main" xmlns:r="' + D + '"><sheets><sheet name="קבלות" sheetId="1" r:id="rId1"/><sheet name="חשבונות" sheetId="2" r:id="rId2"/></sheets></workbook>');
   const xf = (nf, f, fl, b, al) => '<xf numFmtId="' + nf + '" fontId="' + f + '" fillId="' + fl + '" borderId="' + b + '" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="' + al + '" vertical="center"/></xf>';
   z.file('xl/styles.xml', H + '<styleSheet xmlns="' + M + 'spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/><numFmt numFmtId="165" formatCode="#,##0.00&quot; ₪&quot;"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF000080"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEEF2FF"/></patternFill></fill></fills><borders count="2"><border/><border><top style="thin"><color rgb="FF000080"/></top></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="7">' + xf(0, 0, 0, 0, 'right') + xf(0, 1, 2, 0, 'right') + xf(164, 0, 0, 0, 'right') + xf(165, 0, 0, 0, 'right') + xf(165, 2, 3, 1, 'right') + xf(1, 0, 0, 0, 'right') + xf(0, 2, 3, 1, 'right') + '</cellXfs></styleSheet>');
-  z.file('xl/worksheets/sheet1.xml', xlSheet(['מס\' קבלה', 'תאריך קבלה', 'תיק', 'לקוח', 'רכב', 'סכום שהתקבל'], [12, 14, 12, 32, 14, 17], R.kabs));
-  z.file('xl/worksheets/sheet2.xml', xlSheet(['תיק', 'תאריך חשבון', 'לכבוד', 'מבוטח', 'רכב', 'לפני מע"מ', 'מע"מ', 'סה"כ', 'קבלה'], [12, 14, 32, 26, 14, 13, 12, 13, 15], R.invs));
+  z.file('xl/worksheets/sheet1.xml', xlSheet(['מס\' קבלה', 'תאריך קבלה', 'תיק', 'לקוח', 'מחיר (כולל מע"מ)', 'סכום שהתקבל', 'רכב'], [12, 14, 12, 32, 18, 17, 14], R.kabs));
+  z.file('xl/worksheets/sheet2.xml', xlSheet(['תיק', 'תאריך חשבון', 'לכבוד', 'שכר טרחה', 'צילומים', 'הוצאות משרד', 'לפני מע"מ', 'מע"מ', 'מחיר (כולל מע"מ)', 'קבלה', 'רכב', 'מבוטח'], [12, 14, 32, 14, 13, 14, 14, 13, 18, 15, 14, 26], R.invs));
   return z.generateAsync({ type: 'blob', mimeType: T + 'sheet', compression: 'DEFLATE' });
 }
 function xlCount() { const R = xlRows($('xlWhen').value), k = R.kabs.length, i = R.invs.length; $('xlN').textContent = (k === 1 ? 'קבלה אחת' : k + ' קבלות') + ', ' + (i === 1 ? 'חשבון אחד' : i + ' חשבונות'); $('xlGo').disabled = !(k + i); }
