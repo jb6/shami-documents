@@ -8,7 +8,7 @@
 <title>חשבונות וקבלות לשמאי רכב</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="84">
+<meta name="build" content="85">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -239,14 +239,24 @@ label.f{font-size:13px;color:#374151}
 .ltabs button{border:0;background:transparent;height:40px;padding:0 18px;border-radius:999px;font:600 16px Heebo,Arial,sans-serif;color:var(--slate7);cursor:pointer;white-space:nowrap}
 .ltabs button[aria-selected=true]{background:#fff;color:var(--slate9);font-weight:700;box-shadow:0 1px 3px rgba(15,23,42,.14)}
 .rcount{color:var(--slate5);font-weight:500}
+.ltabs button[hidden]{display:none}#recentWrap.one .ltabs{background:none;padding:0;flex:none}#recentWrap.one .ltabs button{background:none;box-shadow:none;padding:0 4px;font-size:18px;cursor:default}
 .lsearch{margin:0;margin-inline-start:auto;display:flex;align-items:center;gap:8px;width:290px;height:46px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:999px;padding:0 16px;color:var(--slate5);background:#fff}
 .lsearch:focus-within{border-color:var(--pri);box-shadow:0 0 0 3px rgba(79,70,229,.16)}
-.lsearch svg{flex:none}.lsearch input{flex:1;min-width:0;width:auto;height:42px;margin:0;border:0;padding:0;background:none;outline:0;box-shadow:none;font:400 16px Heebo,Arial,sans-serif;color:var(--slate9)}
+.lsearch input:focus,.lsearch input:focus-visible{box-shadow:none!important;outline:0!important;border:0!important}.lsearch svg{flex:none}.lsearch input{flex:1;min-width:0;width:auto;height:42px;margin:0;border:0;padding:0;background:none;outline:0;box-shadow:none;font:400 16px Heebo,Arial,sans-serif;color:var(--slate9)}
 .lclose{display:none;flex:none;border:0;background:var(--slate1);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:15px;color:var(--slate7)}
 .lcols,.rrow .ropen{display:grid;grid-template-columns:104px minmax(0,1fr) 116px 88px 96px 132px;align-items:center;gap:0 12px}
-.lcols{padding:9px 24px;padding-inline-end:73px;background:var(--slate0);border-block:1px solid var(--slate2);font-size:13.5px;font-weight:600;color:var(--slate5)}
-#recentWrap.all .lcols,#recentWrap.all .ropen{grid-template-columns:104px minmax(0,1fr) 116px 88px 96px 138px}#recentWrap.all .lcols{padding-inline-end:120px}
-#recent{max-height:338px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#94A3B8 transparent;outline:0}
+.lcols{padding:9px 24px;padding-inline-end:77px;background:var(--slate0);border-block:1px solid var(--slate2);font-size:13.5px;font-weight:600;color:var(--slate5)}
+#recentWrap.all .lcols,#recentWrap.all .ropen{grid-template-columns:104px minmax(0,1fr) 116px 88px 96px 138px}#recentWrap.all .lcols{padding-inline-end:173px}
+#recent{max-height:338px;overflow-y:scroll;overscroll-behavior:contain;outline:0}
+/* barre toujours visible, même sur Mac où elle se cache d'habitude */
+#recent::-webkit-scrollbar{width:16px}#recent::-webkit-scrollbar-track{background:transparent;margin:6px 0}
+#recent::-webkit-scrollbar-thumb{background:#8290AB;background-clip:padding-box;border:4px solid transparent;border-radius:999px;min-height:56px}
+#recent::-webkit-scrollbar-thumb:hover{background-color:var(--pri);border-width:3px}#recent::-webkit-scrollbar-thumb:active{background-color:var(--pri2);border-width:3px}
+@supports not selector(::-webkit-scrollbar){#recent{scrollbar-width:thin;scrollbar-color:#8290AB transparent}}
+/* il y a encore des lignes : léger fondu en bas ; déjà descendu : ombre sous les titres */
+#recentWrap .onlyhere{position:relative}#recentWrap .onlyhere::before{content:"";position:absolute;bottom:100%;margin-bottom:1px;inset-inline:0 16px;height:36px;background:linear-gradient(rgba(255,255,255,0),#fff);opacity:0;transition:opacity .15s;pointer-events:none}
+#recentWrap.more .onlyhere::before{opacity:1}
+.lcols{position:relative;z-index:1;transition:box-shadow .15s}#recentWrap.down .lcols{box-shadow:0 6px 10px -6px rgba(15,23,42,.22)}
 .rrow{display:flex;align-items:stretch;border-bottom:1px solid #EEF2F7;background:#fff}.rrow:last-child{border-bottom:0}
 .rrow .ropen{flex:1;min-width:0;min-height:60px;padding:6px 24px;padding-inline-end:12px;border:0;background:transparent;text-align:start;cursor:pointer;font:400 16px Heebo,Arial,sans-serif;color:var(--slate9)}
 .rrow .ropen:hover{background:var(--slate0)}.rrow .ropen:focus-visible,.rrow .rx:focus-visible,.rrow .rinv:focus-visible{outline:3px solid #A5B4FC;outline-offset:-3px}
@@ -258,7 +268,7 @@ label.f{font-size:13px;color:#374151}
 .rrow .rx,.rrow .rinv{flex:none;border:0;border-inline-start:1px solid #EEF2F7;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .rrow .rx{width:49px;color:var(--slate5)}.rrow .rx:hover{background:#FEF2F2;color:#DC2626}
 .rrow .rinv{width:96px;font:600 15px Heebo,Arial,sans-serif;color:var(--pri2)}.rrow .rinv:hover{background:#EEF2FF}
-.rrow .rst{justify-self:start;padding:2px 11px;border-radius:999px;font-size:13.5px;line-height:22px;font-weight:600;background:#DCFCE7;color:#166534}.rrow .rst.w{background:#FEF3C7;color:#92400E}.rrow .rst.x{background:var(--slate1);color:#475569}
+.rrow .ropen .rgo.ok{background:#F0FDF4;border-color:#BBF7D0;color:#166534}.rrow .ropen .rgo.back{background:#fff;border-color:#CBD5E1;color:#475569;padding:0 12px;font-size:14px}.rrow .rx0{flex:none;width:49px;border-inline-start:1px solid #EEF2F7}
 .rnone{margin:0;padding:30px 24px;text-align:center;color:#475569;font-size:16px}
 #recentWrap .onlyhere{margin:0;padding:11px 24px 13px;border-top:1px solid var(--slate2);font-size:14px;color:var(--slate5)}
 .lall{display:block;width:calc(100% - 32px);margin:12px 16px;height:48px;border:1px solid #C7D2FE;background:#EEF2FF;color:#3730A3;border-radius:999px;font:700 16px Heebo,Arial,sans-serif;cursor:pointer}.lall[hidden]{display:none}
@@ -267,9 +277,9 @@ label.f{font-size:13px;color:#374151}
   #recentWrap .ltop{flex-wrap:wrap;gap:12px;padding:16px 16px 12px}.ltabs{flex:1}.ltabs button{flex:1 1 auto;padding:0 10px;font-size:15.5px}.lsearch{width:100%;margin:0}.lcols{display:none}
   #recent{max-height:none;overflow:visible;border-top:1px solid #EEF2F7}
   .rrow .ropen,#recentWrap.all .ropen{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"tik tag sum" "cli cli go";gap:2px 8px;min-height:70px;padding:9px 16px;padding-inline-end:12px}
-  .rrow b{grid-area:tik}.rrow b i{display:inline}.rrow .rn{grid-area:cli;font-size:14.5px;color:#475569}.rrow .rn::after{content:attr(data-car)}.rrow .rc,.rrow .rd{display:none}
-  .rrow .rs{grid-area:sum}.rrow .rtag,.rrow .rst{grid-area:tag;grid-column:auto;font-size:12.5px;line-height:20px;padding:0 9px}
-  .rrow .ropen .rgo{grid-area:go;height:auto;padding:0;border:0;background:none;font-size:14.5px}.rrow .rs{justify-self:end}#recent{scrollbar-gutter:auto}.rrow .rinv{width:74px}#recentWrap .onlyhere{padding:11px 16px 13px}
+  .rrow b{grid-area:tik}.rrow b i{display:inline}.rrow .rn{grid-area:cli;font-size:14.5px;color:#475569}.rrow .rn::after{content:attr(data-car)}#recentWrap.all .rn::after{content:none}.rrow .rc,.rrow .rd{display:none}
+  .rrow .rs{grid-area:sum}.rrow .rtag{grid-area:tag;grid-column:auto;font-size:12.5px;line-height:20px;padding:0 9px}
+  .rrow .ropen .rgo{grid-area:go;height:auto;padding:0;border:0;background:none;font-size:14.5px}.rrow .rs{justify-self:end}#recent::-webkit-scrollbar{width:6px}.rrow .rinv{width:62px}.rrow .rx,.rrow .rx0{width:44px}.rrow .ropen .rgo.ok,.rrow .ropen .rgo.back{background:none;padding:0}#recentWrap .onlyhere{padding:11px 16px 13px}
   #listDlg[open]{display:flex}#listDlg #recentWrap{flex:1;min-width:0;border:0;border-radius:0;display:flex;flex-direction:column}#listDlg .lclose{display:block}#listDlg .lall{display:none}#listDlg #recent{flex:1;min-height:0;overflow-y:auto}
 }
 /* aide : trois onglets, ouverte sur l'écran en cours */
@@ -702,7 +712,7 @@ body.short .ctab{display:none}
       <ol class="hst">
         <li><b>מעלים את רישיון הרכב</b><span class="d">צילום או PDF. אין רישיון? לוחצים <strong>ממלאים ידנית</strong>.</span></li>
         <li><b>בודקים את הפרטים</b><span class="d">מה שמולא לבד מסומן <span class="hlx">בצהוב</span>. שדות עם <span class="req">*</span> הם חובה.</span></li>
-        <li><b>יוצרים את החשבון</b><span class="d">בוחרים PDF או Word, ולוחצים <strong>יצירת חשבון שכ"ט</strong>.</span></li>
+        <li><b>יוצרים את החשבון</b><span class="d">לוחצים <strong>יצירת חשבון שכ"ט</strong>. הקובץ יוצא ב-PDF, ואפשר לבחור Word.</span></li>
       </ol>
       <h3>שאלות נפוצות</h3>
       <details name="hq"><summary>הפרטים לא התמלאו מהתמונה</summary><p>מצלמים שוב: תמונה ישרה, חדה ובלי צל, עם כל הרישיון. עדיין לא עובד? מקלידים את הפרטים.</p></details>
@@ -712,7 +722,7 @@ body.short .ctab{display:none}
       <ol class="hst">
         <li><b>בוחרים חשבון שכ"ט</b><span class="d">מהרשימה <strong>ממתינים לקבלה</strong>, או מעלים את הקובץ.</span></li>
         <li><b>ממלאים איך הלקוח שילם</b><span class="d">בשיק, אפשר להעלות תמונה והפרטים מתמלאים לבד.</span></li>
-        <li><b>יוצרים את הקבלה</b><span class="d">בודקים את המספר והסכום, בוחרים PDF או Word, ולוחצים <strong>יצירת קבלה</strong>.</span></li>
+        <li><b>יוצרים את הקבלה</b><span class="d">בודקים את המספר והסכום, ולוחצים <strong>יצירת קבלה</strong>. הקובץ יוצא ב-PDF, ואפשר לבחור Word.</span></li>
       </ol>
       <h3>שאלות נפוצות</h3>
       <details name="hq"><summary>הלקוח שילם סכום אחר</summary><p>משנים את <b>סכום שהתקבל</b>. המע"מ מחושב לבד.</p></details>
@@ -722,10 +732,10 @@ body.short .ctab{display:none}
       <details name="hq"><summary>הכלי לא קורא את החשבון שהעליתי</summary><p>מעלים את הקובץ המקורי, <b>Word</b> או <b>PDF</b>. צילום או סריקה לא יעבדו.</p></details>
     </div>
     <div class="hpan" id="hpG" role="tabpanel" aria-labelledby="htG" hidden>
-      <details name="hq"><summary>מה יש ברשימה שבמסך הראשי?</summary><p><b>ממתינים לקבלה:</b> חשבונות שעוד אין להם קבלה. לוחצים על שורה כדי להכין אותה.</p><p><b>היסטוריה:</b> כל החשבונות והקבלות. לחיצה על שורה פותחת את הקבלה, ולחיצה על <b>חשבון</b> פותחת את חשבון השכ"ט.</p><p><b>חיפוש:</b> לפי מספר תיק, שם או מספר רכב.</p></details>
-      <details name="hq"><summary>אפשר לעבוד מכמה מחשבים יחד?</summary><p>כן. הרשימה משותפת לכל המכשירים במשרד, ומתעדכנת לבד תוך כמה שניות.</p><p>שניים עובדים על אותו תיק באותו זמן? הכלי מודיע לפני שמכינים את אותו מסמך פעמיים.</p><p>אין אינטרנט? אפשר להמשיך. הרשימה מתעדכנת כשהחיבור חוזר.</p></details>
+      <details name="hq"><summary>מה יש ברשימה שבמסך הראשי?</summary><p><b>ממתינים לקבלה:</b> חשבונות שעוד אין להם קבלה. לוחצים על שורה כדי להכין אותה.</p><p><b>היסטוריה:</b> כל החשבונות והקבלות. לוחצים על <b>קבלה</b> כדי לפתוח אותה, או על <b>חשבון</b> כדי לפתוח את חשבון השכ"ט.</p><p><b>✕</b> מסיר תיק שאין לו קבלה, אצל כל המשרד.</p><p><b>חיפוש:</b> לפי מספר תיק, שם או מספר רכב.</p></details>
+      <details name="hq"><summary>אפשר לעבוד מכמה מחשבים יחד?</summary><p>כן. הרשימה משותפת לכל המכשירים במשרד, ומתעדכנת לבד תוך כמה שניות.</p><p>שניים עובדים על אותו תיק באותו זמן? הכלי מודיע לפני שמכינים את אותו מסמך פעמיים.</p><p>אין אינטרנט? אפשר להמשיך. הרשימה מתעדכנת כשהחיבור חוזר, ואם מספר קבלה יצא פעמיים, הכלי מודיע.</p></details>
       <details name="hq"><summary>הפסקתי באמצע חשבון</summary><p>הוא מחכה בראש הרשימה. לוחצים <b>להמשיך</b>. הוא נשאר רק במכשיר הזה, ונמחק כשסוגרים או מרעננים את הדף.</p></details>
-      <details name="hq"><summary>הסרתי תיק מהרשימה בטעות</summary><p>לוחצים <b>ביטול</b> בהודעה שמופיעה. ההודעה נעלמה? התיק נמצא ב<b>היסטוריה</b>.</p></details>
+      <details name="hq"><summary>הסרתי תיק מהרשימה בטעות</summary><p>לוחצים <b>ביטול</b> בהודעה שמופיעה. ההודעה נעלמה? בהיסטוריה, מחפשים את מספר התיק ולוחצים <b>להחזיר לרשימה</b>.</p></details>
       <details name="hq"><summary>איפה הקובץ שיצרתי?</summary><p><b>במחשב:</b> בתיקיית ההורדות, או בתיקייה שבחרתם.</p><p><b>בטלפון:</b> בתפריט שנפתח, בוחרים לשמור או לשלוח.</p></details>
       <details name="hq"><summary>לחצתי על הכפתור ולא נוצר קובץ</summary><p>כנראה חסר פרט חובה. ממלאים את השדה הריק עם <span class="req">*</span> ולוחצים שוב.</p></details>
       <details name="hq"><summary>לאן נשלחים הפרטים?</summary><p><b>החשבון והקבלה</b> נוצרים במכשיר שלכם ולא נשלחים לשום מקום.</p><p><b>רשימת החשבונות</b> (שמות, כתובות, רכבים, סכומים ומספרי קבלות) נשמרת באינטרנט, כדי שכל המשרד יראה אותה. רק מי שיש לו את הקוד יכול לפתוח אותה. פרטי השיקים לא נשמרים שם.</p><p><b>תמונות של רישיון או שיק</b> נשלחות לשירות חיצוני שקורא מהן את הפרטים. הכלי לא שומר אותן.</p><p><b>נשמרים גם</b> מספר הקבלה האחרון וכמה פעמים השתמשו בכלי.</p></details>
@@ -825,7 +835,7 @@ async function save(blob, name) {
 const savedText = (how, fem, what) => how === 'shared' ? what + (fem ? ' מוכנה — לשמור או לשלוח מהתפריט' : ' מוכן — לשמור או לשלוח מהתפריט') : how === 'saved' ? what + (fem ? ' נשמרה' : ' נשמר') : what + (fem ? ' הורדה' : ' הורד');
 
 // ---------- navigation ----------
-function show(which) {
+function show(which) { setFmt('pdf');
   view = which;
   $('start').hidden = which !== 'start'; $('hForm').hidden = which !== 'h'; $('kForm').hidden = which !== 'k';
   dockMsg('');
@@ -888,9 +898,18 @@ function backToReceipt(keep) {
 $('exitH').addEventListener('click', () => (from ? backToReceipt(current !== from) : goHome()));
 $('saveH').addEventListener('click', () => {
   if (hCheck()) return;
-  const d = hData(); current = merged(d);
-  const all = store.get('docs', []), i = all.findIndex((x) => x.tik === from.tik);
-  if (i >= 0) { all[i] = { ...all[i], ...d }; store.set('docs', all); share(d.tik); }
+  const d = hData(), old = from.tik, moved = d.tik !== old;
+  let all = store.get('docs', []);
+  const there = moved && all.find((x) => x.tik === d.tik);
+  if (there && !confirm(sameNo(there))) return;
+  current = merged(d);
+  const mine = all.find((x) => x.tik === old);
+  if (mine) {
+    // Numéro de dossier corrigé : la ligne change de numéro et l'ancien numéro est retiré, chez tout le monde.
+    all = all.filter((x) => x.tik !== d.tik || x === mine).map((x) => (x === mine ? { ...x, ...d } : x));
+    if (moved) { all.push({ ...mine, hidden: true }); }
+    store.set('docs', all); share(d.tik); if (moved) share(old);
+  }
   backToReceipt(true); toast('הפרטים עודכנו בקבלה');
 });
 // facture corrigée, avec ce que l'ancienne savait du reçu si c'est le même dossier
@@ -924,10 +943,10 @@ function share(tik) { const q = store.get('toSend', []); if (!q.includes(tik)) s
 async function pushAll() {
   const all = store.get('docs', []);
   if (!store.get('joined', false)) { // première fois sur cet appareil : sa liste rejoint celle du bureau
-    for (let i = 0; i < all.length; i += 50) { const j = await docsCall({ op: 'put', docs: all.slice(i, i + 50).map((d) => ({ ...forAll(d), first: true })) }); if (!j.ok) return false; }
+    for (let i = 0; i < all.length; i += 15) { const j = await docsCall({ op: 'put', docs: all.slice(i, i + 15).map((d) => ({ ...forAll(d), first: true })) }); if (!j.ok) return false; }
     store.set('joined', true);
   }
-  const q = store.get('toSend', []).slice(0, 50); if (!q.length) return true;
+  const q = store.get('toSend', []).slice(0, 15); if (!q.length) return true;
   const docs = q.map((t) => store.get('docs', []).find((d) => d.tik === t)).filter(Boolean).map(forAll);
   const j = await docsCall({ op: 'put', docs }); if (!j.ok) return false;
   const sent = new Map(docs.map((d) => [d.tik, JSON.stringify(d)]));
@@ -950,12 +969,21 @@ async function pull() {
   }
   return changed;
 }
+// Reçus faits sans internet : on déclare leurs numéros, et on prévient si un collègue a pris le même entre-temps.
+async function declare() {
+  for (const no of store.get('toTake', [])) {
+    const j = await kabalaCall({ op: 'take', no: Number(no) }); if (!j.ok && !j.taken) return;
+    store.set('toTake', store.get('toTake', []).filter((x) => x !== no));
+    const same = store.get('docs', []).filter((d) => String(d.kabalaNo) === no);
+    if (same.length > 1) alert('מס\' קבלה ' + no + ' נמצא בשני תיקים: ' + same.map((d) => d.tik).join(', ') + '. צריך להכין לאחד מהם קבלה עם מספר חדש.');
+  }
+}
 function sync() {
   if (!READER || !window.LH_TOKEN) return Promise.resolve();
   if (syncing) { syncing.again = true; return syncing; }
   const run = (async () => {
     const was = shared; let changed = false;
-    try { const sent = await pushAll(); const got = sent ? await pull() : null; shared = got !== null; changed = !!got; } catch (e) { shared = false; }
+    try { const sent = await pushAll(); const got = sent ? await pull() : null; shared = got !== null; changed = !!got; if (shared) await declare(); } catch (e) { shared = false; }
     if (view === 'start' && (changed || was !== shared)) renderRecent();
   })();
   syncing = run;
@@ -973,7 +1001,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sync
 setInterval(() => { if (view === 'start' && !document.hidden) sync(); }, 15000);
 
 // ---------- la liste ----------
-let tab = 'w';
+let tab = 'w', hist = false; // hist : l'onglet affiché est l'historique
 const PHONE = matchMedia('(max-width:759px)');
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const shortDate = (x) => String(x || '').replace(/^(\d{2})\/(\d{2})\/\d{2}(\d{2})$/, '$1/$2/$3');
@@ -1006,40 +1034,47 @@ function draftRow(x) {
   row.append(b, c); return row;
 }
 function docRow(d) {
-  const row = el('div', 'rrow'), b = cells(d), all = tab === 'a', open = (f) => () => { closeList(); f(); };
+  const row = el('div', 'rrow'), b = cells(d), all = hist, open = (f) => () => { closeList(); f(); };
   b.append(el('span', 'rd', shortDate(d.date)), el('span', 'rs', money(d.total) + ' ₪'));
-  if (!all) {
-    b.append(el('span', 'rgo', 'להכין קבלה')); b.setAttribute('aria-label', 'להכין קבלה, תיק ' + d.tik + ', ' + ((d.lechvod || [])[0] || ''));
-    b.addEventListener('click', open(() => openKabala(d)));
-    const x = el('button', 'rx'); x.type = 'button'; x.title = 'הסרה מהרשימה'; x.setAttribute('aria-label', 'הסרה מהרשימה, תיק ' + d.tik);
-    x.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-    x.addEventListener('click', () => { hideDoc(d.tik, true); toast('תיק ' + d.tik + ' הוסר מהרשימה', false, { label: 'ביטול', run: () => hideDoc(d.tik, false) }); });
-    row.append(b, x); return row;
+  // Chaque bouton dit ce qu'il fait : préparer le reçu, rouvrir le reçu, ou remettre dans la liste (trouvé par la recherche).
+  const gone = d.hidden && !d.kabalaNo, act = d.kabalaNo ? 'קבלה ' + d.kabalaNo : gone ? 'להחזיר לרשימה' : 'להכין קבלה';
+  b.append(el('span', 'rgo' + (d.kabalaNo ? ' ok' : gone ? ' back' : ''), act));
+  b.setAttribute('aria-label', act + ', תיק ' + d.tik + ', ' + ((d.lechvod || [])[0] || '')); b.title = d.kabalaNo ? 'העתק של הקבלה' : act;
+  b.addEventListener('click', gone ? () => { hideDoc(d.tik, false); toast('תיק ' + d.tik + ' חזר לרשימה'); } : open(() => { openKabala(d); if (d.kabalaNo) { $('k_copy').checked = true; setCopy(true); } }));
+  row.append(b);
+  if (all) {
+    const inv = el('button', 'rinv', 'חשבון'); inv.type = 'button'; inv.title = 'לפתוח את חשבון השכ"ט'; inv.setAttribute('aria-label', 'לפתוח את חשבון השכ"ט, תיק ' + d.tik);
+    inv.addEventListener('click', open(() => { editHeshbon(d); from = null; current = d; $('toKabala').hidden = !!d.kabalaNo; $('toKabalaLbl').textContent = 'להכין קבלה לתיק הזה'; exitBar(); }));
+    row.append(inv);
   }
-  b.append(el('span', 'rst' + (d.kabalaNo ? '' : d.hidden ? ' x' : ' w'), d.kabalaNo ? 'קבלה ' + d.kabalaNo : d.hidden ? 'הוסר' : 'ממתין לקבלה'));
-  b.setAttribute('aria-label', (d.kabalaNo ? 'העתק קבלה' : 'להכין קבלה') + ', תיק ' + d.tik); b.title = d.kabalaNo ? 'העתק של הקבלה' : 'להכין קבלה';
-  b.addEventListener('click', open(() => { openKabala(d); if (d.kabalaNo) { $('k_copy').checked = true; setCopy(true); } }));
-  const inv = el('button', 'rinv', 'חשבון'); inv.type = 'button'; inv.title = 'לפתוח את חשבון השכ"ט'; inv.setAttribute('aria-label', 'לפתוח את חשבון השכ"ט, תיק ' + d.tik);
-  inv.addEventListener('click', open(() => { editHeshbon(d); from = null; current = d; $('toKabala').hidden = !!d.kabalaNo; $('toKabalaLbl').textContent = 'להכין קבלה לתיק הזה'; exitBar(); }));
-  row.append(b, inv); return row;
+  if (d.kabalaNo || gone) { row.append(el('span', 'rx0')); return row; } // un reçu fait reste toujours dans l'historique
+  const x = el('button', 'rx'); x.type = 'button'; x.title = 'הסרה מהרשימה'; x.setAttribute('aria-label', 'הסרה מהרשימה, תיק ' + d.tik);
+  x.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  x.addEventListener('click', () => { hideDoc(d.tik, true); toast('תיק ' + d.tik + ' הוסר מהרשימה', false, { label: 'ביטול', run: () => hideDoc(d.tik, false) }); });
+  row.append(x); return row;
 }
 function renderRecent() {
-  const docs = store.get('docs', []), q = $('recentQ').value.trim(), all = tab === 'a', big = $('listDlg').open;
+  const docs = store.get('docs', []), q = $('recentQ').value.trim(), big = $('listDlg').open;
   const pending = docs.filter((d) => !d.kabalaNo && !d.hidden && !drafts.some((x) => x.from && x.from.tik === d.tik));
-  $('recentWrap').hidden = !docs.length && !drafts.length; $('recentWrap').classList.toggle('all', all);
+  // Rien en attente : pas de tableau vide, on montre directement l'historique. Rien du tout : pas de liste.
+  const total = pending.length + drafts.length, all = hist = tab === 'a' || !total; $('tabW').hidden = !total; $('recentWrap').classList.toggle('one', !total);
+  const seen = docs.filter((d) => d.kabalaNo || !d.hidden); // les dossiers retirés ne reviennent que par la recherche
+  $('recentWrap').hidden = !seen.length && !drafts.length; $('recentWrap').classList.toggle('all', all);
   $('recentTitle').textContent = drafts.length ? 'ממשיכים מכאן' : 'ממתינים לקבלה';
-  const total = pending.length + drafts.length; $('recentCount').textContent = total ? '(' + total + ')' : '';
+  $('recentCount').textContent = total ? '(' + total + ')' : '';
   $('tabW').setAttribute('aria-selected', String(!all)); $('tabA').setAttribute('aria-selected', String(all)); $('recent').setAttribute('aria-labelledby', all ? 'tabA' : 'tabW');
   $('shareNote').textContent = shared ? 'הרשימה משותפת לכל המשרד.' : READER && store.get('joined', false) ? 'אין כרגע חיבור. השינויים יישלחו למשרד כשהחיבור יחזור.' : 'הרשימה נשמרת במכשיר הזה בלבד.';
   $('draftNote').hidden = !drafts.length;
-  const list = [...(all ? [] : drafts), ...(all ? docs : pending)].filter((x) => found(drafts.includes(x) ? x.d : x, q));
+  const list = [...(all ? [] : drafts), ...(all ? (q ? docs : seen) : pending)].filter((x) => found(drafts.includes(x) ? x.d : x, q));
   const max = PHONE.matches && !big ? 4 : 200, box = $('recent'), top = box.scrollTop; box.textContent = '';
   for (const x of list.slice(0, max)) box.append(drafts.includes(x) ? draftRow(x) : docRow(x));
   if (!list.length) box.append(el('p', 'rnone', q ? 'לא נמצא "' + q + '"' : all ? 'עוד אין חשבונות' : 'אין חשבונות שממתינים לקבלה'));
   else if (list.length > max && max === 200) box.append(el('p', 'rnone', 'מוצגים 200 האחרונים. לישנים יותר: חיפוש.'));
-  box.scrollTop = top;
+  box.scrollTop = top; edges();
   $('listAll').hidden = !(PHONE.matches && !big && list.length > max); $('listAll').textContent = 'לכל הרשימה (' + list.length + ')';
 }
+function edges() { const b = $('recent'); $('recentWrap').classList.toggle('more', b.scrollHeight - b.clientHeight - b.scrollTop > 4); $('recentWrap').classList.toggle('down', b.scrollTop > 4); }
+$('recent').addEventListener('scroll', edges, { passive: true });
 function setTab(t) { tab = t; $('recent').scrollTop = 0; renderRecent(); }
 $('tabW').addEventListener('click', () => setTab('w')); $('tabA').addEventListener('click', () => setTab('a'));
 $('recentQ').addEventListener('input', () => { $('recent').scrollTop = 0; renderRecent(); });
@@ -1280,7 +1315,7 @@ function openKabala(d) {
   const L = d.lechvod || [];
   $('k_l1').value = L[0] || ''; $('k_l2').value = L.length > 2 ? L[1] : ''; $('k_l3').value = L.length > 2 ? L[2] : (L[1] || '');
   ['k_l1', 'k_l2', 'k_l3'].forEach((id) => { if ($(id).value) $(id).classList.add('hl'); });
-  $('k_no').value = d.kabalaNo ? d.kabalaNo : String(Number(store.get('lastKabala', 11888)) + 1);
+  $('k_no').value = d.kabalaNo ? d.kabalaNo : String(lastNo() + 1);
   $('noNote').hidden = true;
   if (!d.kabalaNo) peekKabala();
   $('k_date').value = today(); $('k_payDate').value = today();
@@ -1347,10 +1382,13 @@ async function peekKabala() {
   const next = String(Math.max(Number(j.last) + 1, Number(before) || 0));
   if ($('k_no').value === before && next !== before) $('k_no').value = next;
 }
+// dernier numéro connu : le compteur, ou les reçus de la liste partagée (utile sans internet)
+function lastNo() { return Math.max(Number(store.get('lastKabala', 11888)) || 0, ...store.get('docs', []).map((d) => Number(d.kabalaNo) || 0)); }
 // Réserve le numéro avant de fabriquer le fichier. Renvoie le prochain libre s'il est déjà pris.
 async function takeKabala(no) {
   if (!READER) return 0;
   const j = await kabalaCall({ op: 'take', no: Number(no) });
+  if (!j.ok && !j.taken) store.set('toTake', [...store.get('toTake', []), String(no)]); // sans internet : à déclarer plus tard
   return j.taken && Number(j.last) ? Number(j.last) + 1 : 0;
 }
 
@@ -1363,15 +1401,17 @@ function count(doc, f) {
 let mineTik = null;
 const DEV = Math.random().toString(36).slice(2);
 const soon = (p) => Promise.race([p.catch(() => null), new Promise((r) => setTimeout(() => r(null), 4000))]);
+const sameNo = (x) => 'תיק ' + x.tik + ' כבר קיים: ' + ((x.lechvod || [])[0] || x.mevutach || '') + ', רכב ' + x.rechev + '. להחליף אותו?';
 async function clash(d, kab) {
   await soon(sync());
   const x = store.get('docs', []).find((z) => z.tik === d.tik);
   if (kab) {
     if (current && current.kabalaNo) return false;
     if (x && x.kabalaNo) return !confirm('לתיק ' + d.tik + ' כבר יש קבלה מס\' ' + x.kabalaNo + '. להכין קבלה נוספת?');
+    if (x && current && current.at && x.at > current.at && Number(x.total) !== Number(current.total)) return !confirm('חשבון השכ"ט של תיק ' + d.tik + ' השתנה בינתיים: עכשיו ' + money(x.total) + ' ₪. להכין קבלה לפי הסכום הקודם?');
   } else {
     if (mineTik === d.tik) return false; // on corrige cette facture-là, exprès
-    if (x) return digits(x.rechev) !== digits(d.rechev) && !confirm('תיק ' + d.tik + ' כבר קיים: ' + ((x.lechvod || [])[0] || x.mevutach || '') + ', רכב ' + x.rechev + '. להחליף אותו?');
+    if (x) return digits(x.rechev) !== digits(d.rechev) && !confirm(sameNo(x));
   }
   // Quelqu'un fait ce document à cet instant même, et il n'est pas encore dans la liste.
   const j = await soon(docsCall({ op: 'claim', id: (kab ? 'k:' : 'h:') + d.tik, dev: DEV }));
@@ -1425,8 +1465,8 @@ function editHeshbon(d) {
   from = d; mineTik = d.tik; hSnap = JSON.stringify(hData()); exitBar(); refresh();
 }
 $('editH').addEventListener('click', () => { if (current) editHeshbon(current); });
-let fmt = store.get('fmt', 'pdf') === 'docx' ? 'docx' : 'pdf';
-function setFmt(f) { fmt = f; store.set('fmt', f); document.querySelectorAll('.fmt [data-fmt]').forEach((b) => b.setAttribute('aria-checked', b.dataset.fmt === f)); }
+let fmt = 'pdf'; // PDF par défaut à chaque document ; Word seulement si on le choisit
+function setFmt(f) { fmt = f; document.querySelectorAll('.fmt [data-fmt]').forEach((b) => b.setAttribute('aria-checked', b.dataset.fmt === f)); }
 document.querySelectorAll('.fmt [data-fmt]').forEach((b) => b.addEventListener('click', () => setFmt(b.dataset.fmt)));
 setFmt(fmt);
 // ---------- aperçu et étape suivante ----------
