@@ -7,15 +7,17 @@
 **How it works**
 1. Upload a photo or PDF of the vehicle registration: the fields are filled in automatically by image data extraction, and stay editable.
 2. Upload the fee statement (.doc, .docx or PDF): the receipt is generated from it.
-3. Check the live preview of the document, then download it as .docx or PDF. Documents are generated in the browser.
+3. Check the live preview of the document, then download it as PDF (default) or .docx. Documents are generated in the browser.
 4. Find it again: the whole office shares one list, with a "waiting for a receipt" tab, a history tab and search by file, name or plate.
+5. Download the history to Excel, by month or year, with prices, VAT and totals.
 
 **Tech**
 - Static web app, no user accounts: vanilla JavaScript, HTML, CSS, Hebrew right-to-left UI, mobile-first
 - Document parsing: pdf.js (PDF), JSZip (.docx), cfb (legacy .doc)
-- Document generation: .docx built from scratch with JSZip, PDF rendering in the browser
+- Document generation: .docx and .xlsx built from scratch with JSZip, PDF rendering in the browser
 - Security: access code; the letterhead contact details are encrypted with AES-GCM (key derived with PBKDF2 via the Web Crypto API) and only decrypted with the code
 - Image data extraction through a small serverless endpoint (Cloudflare Worker)
+- Several people at once: atomic receipt numbers, short reservations and warnings when two people start the same document
 - Shared invoice list and receipt numbers in Cloudflare D1, behind the same access code; each device keeps a copy, works offline and syncs later. Cheque details stay on the device
 
 ---
