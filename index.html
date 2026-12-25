@@ -8,7 +8,7 @@
 <title>חשבונות וקבלות לשמאי רכב</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="88">
+<meta name="build" content="89">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -991,7 +991,7 @@ async function declare() {
   for (const no of store.get('toTake', [])) {
     const j = await kabalaCall({ op: 'take', no: Number(no) }); if (!j.ok && !j.taken) return;
     store.set('toTake', store.get('toTake', []).filter((x) => x !== no));
-    const same = store.get('docs', []).filter((d) => String(d.kabalaNo) === no);
+    const same = store.get('docs', []).filter((d) => String(d.kabalaNo) === no && !d.hidden);
     if (same.length > 1) alert('מס\' קבלה ' + no + ' נמצא בשני תיקים: ' + same.map((d) => d.tik).join(', ') + '. צריך להכין לאחד מהם קבלה עם מספר חדש.');
   }
 }
@@ -1461,12 +1461,14 @@ async function peekKabala() {
   const before = $('k_no').value;
   const j = await kabalaCall({ op: 'peek' });
   if (!j.ok || !Number(j.last)) return;
-  store.set('lastKabala', Math.max(Number(j.last), Number(store.get('lastKabala', 0))));
-  const next = String(Math.max(Number(j.last) + 1, Number(before) || 0));
+  // Le compteur en ligne fait foi, même s'il a été remis en arrière ; on compte aussi les reçus faits sans internet, pas encore déclarés.
+  const last = Math.max(Number(j.last), ...store.get('toTake', []).map(Number));
+  store.set('lastKabala', last);
+  const next = String(last + 1);
   if ($('k_no').value === before && next !== before) $('k_no').value = next;
 }
 // dernier numéro connu : le compteur, ou les reçus de la liste partagée (utile sans internet)
-function lastNo() { return Math.max(Number(store.get('lastKabala', 11888)) || 0, ...store.get('docs', []).map((d) => Number(d.kabalaNo) || 0)); }
+function lastNo() { return Math.max(Number(store.get('lastKabala', 11888)) || 0, ...store.get('docs', []).filter((d) => !d.hidden).map((d) => Number(d.kabalaNo) || 0)); }
 // Réserve le numéro avant de fabriquer le fichier. Renvoie le prochain libre s'il est déjà pris.
 async function takeKabala(no) {
   if (!READER) return 0;
