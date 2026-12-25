@@ -8,7 +8,7 @@
 <title>חשבון וקבלה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="78">
+<meta name="build" content="79">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -243,23 +243,26 @@ label.f{font-size:13px;color:#374151}
 #help h2{margin:0;font-size:22px;font-weight:800}
 #help .x{border:0;background:var(--slate1);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:15px;color:var(--slate7)}
 #help .htabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 20px;padding:4px;background:var(--slate1);border-radius:999px}
-#help .htabs button{border:0;background:transparent;min-height:44px;border-radius:999px;font:600 15.5px Heebo,Arial,sans-serif;color:var(--slate7);cursor:pointer}
+#help .htabs button{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;min-height:44px;border-radius:999px;font:600 15.5px Heebo,Arial,sans-serif;color:var(--slate7);cursor:pointer}
 #help .htabs button[aria-selected=true]{background:#fff;color:var(--pri2);font-weight:700;box-shadow:0 1px 3px rgba(15,23,42,.14)}
 #help .hb{flex:1;min-height:0;overflow:auto;padding:18px 20px 20px;font-size:16px;line-height:1.5}
 #help ol.hst{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}
 #help .hst li{counter-increment:s;position:relative;padding-inline-start:44px;min-height:32px}
+#help .hst li:not(:last-child)::after{content:'';position:absolute;inset-inline-start:15px;top:36px;bottom:-10px;width:2px;border-radius:2px;background:#C7D2FE}
 #help .hst li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;font:700 15px/32px Heebo,Arial,sans-serif;text-align:center}
 #help .hst b{display:block;font-size:16.5px}#help .hst span.d{display:block;color:var(--slate7);font-size:15px}
 #help .req{color:#B42318;font-weight:800}
 #help h3{margin:22px 0 4px;font-size:15px;font-weight:700;color:var(--slate5)}
 #help .hpan>h3:first-child{margin-top:0}
 #help details{border-bottom:1px solid var(--slate2)}#help details:last-child{border-bottom:0}
+#help .hpan>details:first-child{margin-top:-8px}
+@media(max-width:480px){#help .htabs svg{display:none}#help .htabs{grid-template-columns:1.35fr 1fr 1fr}#help .htabs button{white-space:nowrap;padding:0 4px;font-size:15px}}
 #help summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-weight:600}
 #help summary::-webkit-details-marker{display:none}
 #help summary::after{content:'';flex:none;width:9px;height:9px;margin-inline-end:4px;border:solid var(--slate5);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 #help details[open] summary::after{transform:translateY(3px) rotate(225deg)}
 #help details p{margin:0 0 8px;color:var(--slate7);font-size:15px}#help details p:last-child{margin-bottom:14px}
-#help .hver{margin:20px 0 0;font-size:13px;color:var(--slate5)}
+#help .hver{flex:none;margin:0;padding:9px 20px 11px;border-top:1px solid var(--slate1);font-size:12.5px;line-height:18px;color:var(--slate5);text-align:center}
 #help :focus-visible{outline:3px solid #A5B4FC;outline-offset:2px}
 .hlx{background:var(--hl);border:1px solid var(--hlb);border-radius:4px;padding:0 4px}
 
@@ -542,7 +545,7 @@ body.short .ctab{display:none}
       <p class="onlyhere">הרשימה נשמרת במכשיר הזה בלבד</p>
     </div>
   <footer class="foot2">
-    <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>הקבצים נשארים במכשיר</p>
+    <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>המסמכים נוצרים במכשיר</p>
     <p><bdi dir="ltr">© 2026 <a class="mk sig" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce Bessis">Joyce Bessis</a></bdi></p>
   </footer>
 </section>
@@ -665,9 +668,9 @@ body.short .ctab{display:none}
 <dialog id="help" aria-labelledby="helpT">
   <div class="hd"><h2 id="helpT">עזרה</h2><button class="x" id="helpClose" type="button" aria-label="סגירה">✕</button></div>
   <div class="htabs" role="tablist" aria-label="נושא">
-    <button type="button" role="tab" id="htH" aria-controls="hpH" aria-selected="true">חשבון שכ"ט</button>
-    <button type="button" role="tab" id="htK" aria-controls="hpK" aria-selected="false" tabindex="-1">קבלה</button>
-    <button type="button" role="tab" id="htG" aria-controls="hpG" aria-selected="false" tabindex="-1">כללי</button>
+    <button type="button" role="tab" id="htH" aria-controls="hpH" aria-selected="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span>חשבון שכ"ט</span></button>
+    <button type="button" role="tab" id="htK" aria-controls="hpK" aria-selected="false" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3l2 1.5L9 3l3 1.5L15 3l2 1.5L19 3v18l-2-1.5L15 21l-3-1.5L9 21l-2-1.5L5 21z"/><path d="M9 12.5l2.2 2.2L15.5 10"/></svg><span>קבלה</span></button>
+    <button type="button" role="tab" id="htG" aria-controls="hpG" aria-selected="false" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></svg><span>כללי</span></button>
   </div>
   <div class="hb" id="helpB">
     <div class="hpan" id="hpH" role="tabpanel" aria-labelledby="htH">
@@ -689,8 +692,7 @@ body.short .ctab{display:none}
       <h3>שאלות נפוצות</h3>
       <details name="hq"><summary>הלקוח שילם סכום אחר</summary><p>משנים את <b>סכום שהתקבל</b>. המע"מ מחושב לבד.</p></details>
       <details name="hq"><summary>יש טעות בחשבון השכ"ט</summary><p>לוחצים <b>עריכת חשבון השכ"ט</b>, מתקנים, ולוחצים <b>שמירה וחזרה לקבלה</b>. התחרטתם? לוחצים <b>ביטול השינויים</b>.</p><p>צריך לשלוח ללקוח חשבון מתוקן? לפני שחוזרים לקבלה, לוחצים <b>יצירת חשבון שכ"ט</b>.</p></details>
-      <details name="hq"><summary>מספר הקבלה לא נכון</summary><p>מקלידים את המספר הנכון. הקבלה הבאה תמשיך ממנו, בכל המכשירים במשרד.</p></details>
-      <details name="hq"><summary>כתוב שמספר הקבלה כבר שומש</summary><p><b>למספר חדש:</b> לוחצים <b>ביטול</b> (Cancel), ואז שוב <b>יצירת קבלה</b>.</p><p><b>לאותה קבלה שוב:</b> לוחצים <b>אישור</b> (OK).</p></details>
+      <details name="hq"><summary>יש בעיה עם מספר הקבלה</summary><p><b>המספר לא נכון?</b> מקלידים את המספר הנכון. הקבלה הבאה תמשיך ממנו, בכל המכשירים במשרד.</p><p><b>כתוב שהמספר כבר שומש?</b> למספר חדש: לוחצים <b>ביטול</b> (Cancel), ואז שוב <b>יצירת קבלה</b>. לאותה קבלה שוב: לוחצים <b>אישור</b> (OK).</p></details>
       <details name="hq"><summary>הלקוח צריך העתק של הקבלה</summary><p>במסך הראשי, לוחצים <b>העלאת חשבון שכ"ט</b> ובוחרים את קובץ <b>הקבלה</b>. בודקים ולוחצים <b>יצירת העתק</b>.</p><p>המספר לא משתנה, ועל המסמך כתוב "העתק".</p></details>
       <details name="hq"><summary>הכלי לא קורא את החשבון שהעליתי</summary><p>מעלים את הקובץ המקורי, <b>Word</b> או <b>PDF</b>. צילום או סריקה לא יעבדו.</p></details>
     </div>
@@ -698,9 +700,9 @@ body.short .ctab{display:none}
       <details name="hq"><summary>איפה הקובץ שיצרתי?</summary><p><b>במחשב:</b> בתיקיית ההורדות, או בתיקייה שבחרתם.</p><p><b>בטלפון:</b> בתפריט שנפתח, בוחרים לשמור או לשלוח.</p></details>
       <details name="hq"><summary>לחצתי על הכפתור ולא נוצר קובץ</summary><p>כנראה חסר פרט חובה. ממלאים את השדה הריק עם <span class="req">*</span> ולוחצים שוב.</p></details>
       <details name="hq"><summary>לאן נשלחים הפרטים?</summary><p><b>החשבון והקבלה</b> נוצרים במכשיר שלכם ולא נשלחים לשום מקום. גם רשימת המסמכים נשמרת רק בו.</p><p><b>תמונות של רישיון או שיק</b> נשלחות לשירות חיצוני שקורא מהן את הפרטים. הכלי לא שומר אותן.</p><p><b>באינטרנט נשמרים</b> רק מספר הקבלה האחרון וכמה פעמים השתמשו בכלי, בלי שמות ובלי סכומים.</p></details>
-      <p class="hver">גרסה <bdi id="appVer" class="verTxt">1.3 · 24.12.2026</bdi></p>
     </div>
   </div>
+  <p class="hver">גרסה <bdi id="appVer" class="verTxt">1.3 · 24.12.2026</bdi></p>
 </dialog>
 
 <div class="dock" id="dock" hidden><div class="in">
