@@ -8,7 +8,7 @@
 <title>חשבונות וקבלות לשמאי רכב</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="86">
+<meta name="build" content="87">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -800,6 +800,8 @@ const numv = (id) => { const v = Number(String($(id).value).replace(/[,\s₪]/g,
 const money = DocMake.money;
 const fmtPlate = (s) => { const d = String(s || '').replace(/\D/g, ''); return d.length === 8 ? d.slice(0, 3) + '-' + d.slice(3, 5) + '-' + d.slice(5) : d.length === 7 ? d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5) : String(s || '').trim(); };
 const msg = (id, t, cls) => { const e = $(id); e.textContent = t; e.className = 'msg' + (e.id === 'permisMsg' ? ' banner' : '') + (cls ? ' ' + cls : ''); };
+// Une fenêtre ouverte bloque tout ce qui est derrière elle : liens de téléchargement et messages vont donc dans la fenêtre.
+const topLayer = () => [...document.querySelectorAll('dialog[open]')].pop() || document.body;
 let toastT;
 const OK_ICO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const ERR_ICO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>';
@@ -812,7 +814,7 @@ const dockMsg = (t, err) => {
 };
 const toast = (t, err, act) => {
   if (!act && !$('dock').hidden) { dockMsg(t, err); return; }
-  const e = $('toast'); e.textContent = t; e.className = 'toast' + (err ? ' err' : ''); e.hidden = false; clearTimeout(toastT);
+  const e = $('toast'); topLayer().append(e); e.textContent = t; e.className = 'toast' + (err ? ' err' : ''); e.hidden = false; clearTimeout(toastT);
   if (act) { const u = document.createElement('button'); u.type = 'button'; u.className = 'tact'; u.textContent = act.label; u.addEventListener('click', () => { e.hidden = true; act.run(); }); e.append(' ', u); }
   toastT = setTimeout(() => { e.hidden = true; }, act ? 6000 : 3200);
 };
@@ -844,7 +846,7 @@ async function save(blob, name) {
     } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; }
   }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  topLayer().appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
   return 'downloaded';
 }
 const savedText = (how, fem, what) => how === 'shared' ? what + (fem ? ' מוכנה — לשמור או לשלוח מהתפריט' : ' מוכן — לשמור או לשלוח מהתפריט') : how === 'saved' ? what + (fem ? ' נשמרה' : ' נשמר') : what + (fem ? ' הורדה' : ' הורד');
@@ -1133,7 +1135,7 @@ function makeXlsx(R) {
   z.file('xl/worksheets/sheet2.xml', xlSheet(['תיק', 'תאריך חשבון', 'לכבוד', 'שכר טרחה', 'צילומים', 'הוצאות משרד', 'לפני מע"מ', 'מע"מ', 'מחיר (כולל מע"מ)', 'קבלה', 'רכב', 'מבוטח'], [12, 14, 32, 14, 13, 14, 14, 13, 18, 15, 14, 26], R.invs));
   return z.generateAsync({ type: 'blob', mimeType: T + 'sheet', compression: 'DEFLATE' });
 }
-function xlCount() { const R = xlRows($('xlWhen').value), k = R.kabs.length, i = R.invs.length; $('xlN').textContent = (k === 1 ? 'קבלה אחת' : k + ' קבלות') + ', ' + (i === 1 ? 'חשבון אחד' : i + ' חשבונות'); $('xlGo').disabled = !(k + i); }
+function xlCount() { const R = xlRows($('xlWhen').value), k = R.kabs.length, i = R.invs.length; $('xlN').textContent = (k === 1 ? 'קבלה אחת' : k + ' קבלות') + ', ' + (i === 1 ? 'חשבון אחד' : i + ' חשבונות'); $('xlGo').disabled = !(k + i); xlFile = makeXlsx(R); xlFile.catch(() => {}); }
 $('xlOpen').addEventListener('click', () => {
   const months = new Set(); for (const d of store.get('docs', [])) if (d.kabalaNo || !d.hidden) for (const m of [monthOf(d.date), d.kabalaNo && monthOf(kabDate(d))]) if (m) months.add(m);
   const M = [...months].sort().reverse(), years = [...new Set(M.map((m) => m.slice(0, 4)))], box = $('xlWhen'), add = (v, t) => { const o = el('option', '', t); o.value = v; box.append(o); };
@@ -1142,14 +1144,16 @@ $('xlOpen').addEventListener('click', () => {
 });
 $('xlWhen').addEventListener('change', xlCount); $('xlClose').addEventListener('click', () => $('xlDlg').close());
 $('xlDlg').addEventListener('click', (e) => { if (e.target === $('xlDlg')) $('xlDlg').close(); });
+let xlFile = null; // préparé dès l'ouverture : le téléchargement part au clic, sans attente
+const xlName = () => 'חשבונות וקבלות ' + ($('xlWhen').value === 'all' ? 'הכול' : $('xlWhen').value) + '.xlsx';
 $('xlGo').addEventListener('click', async () => {
-  const w = $('xlWhen'), label = w.value === 'all' ? 'הכול' : w.value;
-  $('xlGo').disabled = true;
+  const name = xlName(), file = xlFile;
   try {
-    const how = await save(await makeXlsx(xlRows(w.value)), 'חשבונות וקבלות ' + label + '.xlsx');
-    if (how !== 'cancel') { $('xlDlg').close(); toast(savedText(how, false, 'קובץ ה-Excel')); }
-  } catch (e) { console.error(e); toast('משהו השתבש בהכנת הקובץ. נסו שוב.', true); }
-  finally { $('xlGo').disabled = false; }
+    const blob = await file;
+    $('xlDlg').close(); // on ferme d'abord : Safari ne télécharge pas depuis une page bloquée par une fenêtre
+    const how = await save(blob, name);
+    toast(how === 'cancel' ? 'הקובץ לא הורד' : savedText(how, false, 'קובץ ה-Excel'));
+  } catch (e) { console.error(e); $('xlDlg').close(); toast('משהו השתבש בהכנת הקובץ. נסו שוב.', true); }
 });
 
 function setTab(t) { tab = t; $('recent').scrollTop = 0; renderRecent(); }
@@ -1158,7 +1162,7 @@ $('recentQ').addEventListener('input', () => { $('recent').scrollTop = 0; render
 // téléphone : la liste complète s'ouvre sur son propre écran
 const listHome = document.createComment('liste'); $('recentWrap').before(listHome);
 $('listAll').addEventListener('click', () => { $('listDlg').append($('recentWrap')); $('listDlg').showModal(); renderRecent(); });
-$('listDlg').addEventListener('close', () => { listHome.after($('recentWrap')); $('recentQ').value = ''; renderRecent(); });
+$('listDlg').addEventListener('close', () => { document.body.append($('toast')); listHome.after($('recentWrap')); $('recentQ').value = ''; renderRecent(); });
 function closeList() { if ($('listDlg').open) $('listDlg').close(); }
 $('listClose').addEventListener('click', closeList);
 PHONE.addEventListener('change', () => { closeList(); renderRecent(); });
