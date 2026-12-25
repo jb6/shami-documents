@@ -15,26 +15,7 @@ A web tool that turns a photo of a vehicle registration into a fee statement (ח
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  subgraph Browser["Browser (GitHub Pages)"]
-    UI["index.html<br/>screens, list, sync"]
-    GEN["sheet.js · docmake.js<br/>PDF · Word"]
-    READ["docread.js<br/>reads PDF · DOC · DOCX"]
-    LOCAL[("localStorage<br/>local copy + send queue")]
-  end
-  subgraph Cloud["Cloudflare"]
-    W["Worker<br/>checks the access code"]
-    D1[("D1 database<br/>shared list, receipt numbers")]
-  end
-  AI["Image data extraction"]
-  UI --> GEN
-  UI --> READ
-  UI <--> LOCAL
-  UI <-->|"HTTPS + access token"| W
-  W <--> D1
-  W -->|"registration or cheque photo"| AI
-```
+![Architecture: the browser app talks to a Cloudflare Worker, which uses a D1 database and an image data extraction service](docs/architecture.svg)
 
 - **Front end:** plain JavaScript, HTML and CSS. No framework and no build step.
 - **Back end:** one small Cloudflare Worker with a D1 (SQLite) database. Its code is kept outside this repository.

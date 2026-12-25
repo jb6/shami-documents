@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Architecture: the browser app talks to a Cloudflare Worker, which uses a D1 database and an image data extraction service">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="1078" height="558" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="32" y="32" width="500" height="496" rx="18" fill="#F1F5FF" stroke="#D9E0FA" stroke-width="1.5"/><text x="56" y="70" font-size="20" font-weight="700" fill="#0F172A">Browser</text><text x="56" y="93" font-size="14" fill="#475569">Static site on GitHub Pages, computer and phone</text>
+<rect x="56" y="250" width="190" height="100" rx="12" fill="#4F46E5" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="151.0" y="286.0" font-size="16" font-weight="700" text-anchor="middle" fill="#FFFFFF">index.html</text>
+<text x="151.0" y="307.0" font-size="14" text-anchor="middle" fill="#E0E7FF">screens, shared list,</text>
+<text x="151.0" y="328.0" font-size="14" text-anchor="middle" fill="#E0E7FF">sync, Excel export</text>
+<rect x="318" y="118" width="190" height="84" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+<text x="413.0" y="156.0" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A">docread.js</text>
+<text x="413.0" y="177.0" font-size="14" text-anchor="middle" fill="#475569">reads PDF, DOC, DOCX</text>
+<rect x="318" y="258" width="190" height="84" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+<text x="413.0" y="296.0" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A">sheet.js, docmake.js</text>
+<text x="413.0" y="317.0" font-size="14" text-anchor="middle" fill="#475569">make PDF and Word</text>
+<rect x="318" y="398" width="190" height="100" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+<text x="413.0" y="434.0" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A">localStorage</text>
+<text x="413.0" y="455.0" font-size="14" text-anchor="middle" fill="#475569">local copy and</text>
+<text x="413.0" y="476.0" font-size="14" text-anchor="middle" fill="#475569">queue of unsent changes</text>
+<path d="M246 280H270Q282 280 282 268V172Q282 160 294 160H316" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#a)"/>
+<path d="M246 300H316" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#a)"/>
+<path d="M248 320H270Q282 320 282 332V436Q282 448 294 448H316" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="688" y="32" width="360" height="316" rx="18" fill="#F1F5FF" stroke="#D9E0FA" stroke-width="1.5"/><text x="712" y="70" font-size="20" font-weight="700" fill="#0F172A">Cloudflare</text><text x="712" y="93" font-size="14" fill="#475569">Online service, free plan</text>
+<rect x="712" y="118" width="312" height="76" rx="12" fill="#4F46E5" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="868.0" y="152.0" font-size="16" font-weight="700" text-anchor="middle" fill="#FFFFFF">Worker</text>
+<text x="868.0" y="173.0" font-size="14" text-anchor="middle" fill="#E0E7FF">checks the access token on every request</text>
+<rect x="712" y="248" width="312" height="76" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+<text x="868.0" y="282.0" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A">D1 database (SQLite)</text>
+<text x="868.0" y="303.0" font-size="14" text-anchor="middle" fill="#475569">shared list, receipt numbers</text>
+<path d="M868 196V246" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="712" y="428" width="312" height="76" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+<text x="868.0" y="462.0" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A">Image data extraction</text>
+<text x="868.0" y="483.0" font-size="14" text-anchor="middle" fill="#475569">returns the fields as JSON</text>
+<path d="M534 156H710" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="610" y="128" font-size="13.5" font-weight="600" text-anchor="middle" fill="#3730A3">HTTPS + token</text>
+<path d="M868 350V426" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="958" y="384" font-size="13.5" font-weight="600" text-anchor="middle" fill="#3730A3">registration or</text>
+<text x="958" y="402" font-size="13.5" font-weight="600" text-anchor="middle" fill="#3730A3">cheque photo</text>
+</svg>

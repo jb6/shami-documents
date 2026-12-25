@@ -8,7 +8,7 @@
 <title>חשבונות וקבלות לשמאי רכב</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="87">
+<meta name="build" content="88">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -746,7 +746,7 @@ body.short .ctab{display:none}
       <details name="hq"><summary>הכלי לא קורא את החשבון שהעליתי</summary><p>מעלים את הקובץ המקורי, <b>Word</b> או <b>PDF</b>. צילום או סריקה לא יעבדו.</p></details>
     </div>
     <div class="hpan" id="hpG" role="tabpanel" aria-labelledby="htG" hidden>
-      <details name="hq"><summary>מה יש ברשימה שבמסך הראשי?</summary><p><b>ממתינים לקבלה:</b> חשבונות שעוד אין להם קבלה. לוחצים על שורה כדי להכין אותה.</p><p><b>היסטוריה:</b> כל החשבונות והקבלות. לוחצים על <b>קבלה</b> כדי לפתוח אותה, או על <b>חשבון</b> כדי לפתוח את חשבון השכ"ט.</p><p><b>✕</b> מסיר תיק שאין לו קבלה, אצל כל המשרד.</p><p><b>חיפוש:</b> לפי מספר תיק, שם או מספר רכב.</p></details>
+      <details name="hq"><summary>מה יש ברשימה שבמסך הראשי?</summary><p><b>ממתינים לקבלה:</b> חשבונות שעוד אין להם קבלה. לוחצים על שורה כדי להכין אותה.</p><p><b>היסטוריה:</b> כל החשבונות והקבלות. לוחצים על <b>קבלה</b> כדי לפתוח אותה, או על <b>חשבון</b> כדי לפתוח את חשבון השכ"ט.</p><p><b>✕</b> מסיר תיק מהרשימה, אצל כל המשרד. אם יש לו קבלה, הכלי שואל קודם.</p><p><b>חיפוש:</b> לפי מספר תיק, שם או מספר רכב.</p></details>
       <details name="hq"><summary>אפשר לעבוד מכמה מחשבים יחד?</summary><p>כן. הרשימה משותפת לכל המכשירים במשרד, ומתעדכנת לבד תוך כמה שניות.</p><p>שניים עובדים על אותו תיק באותו זמן? הכלי מודיע לפני שמכינים את אותו מסמך פעמיים.</p><p>אין אינטרנט? אפשר להמשיך. הרשימה מתעדכנת כשהחיבור חוזר, ואם מספר קבלה יצא פעמיים, הכלי מודיע.</p></details>
       <details name="hq"><summary>הפסקתי באמצע חשבון</summary><p>הוא מחכה בראש הרשימה. לוחצים <b>להמשיך</b>. הוא נשאר רק במכשיר הזה, ונמחק כשסוגרים או מרעננים את הדף.</p></details>
       <details name="hq"><summary>הסרתי תיק מהרשימה בטעות</summary><p>לוחצים <b>ביטול</b> בהודעה שמופיעה. ההודעה נעלמה? בהיסטוריה, מחפשים את מספר התיק ולוחצים <b>להחזיר לרשימה</b>.</p></details>
@@ -1054,9 +1054,9 @@ function docRow(d) {
   const row = el('div', 'rrow'), b = cells(d), all = hist, open = (f) => () => { closeList(); f(); };
   b.append(el('span', 'rd', shortDate(d.date)), el('span', 'rs', money(d.total) + ' ₪'));
   // Chaque bouton dit ce qu'il fait : préparer le reçu, rouvrir le reçu, ou remettre dans la liste (trouvé par la recherche).
-  const gone = d.hidden && !d.kabalaNo, act = d.kabalaNo ? 'קבלה ' + d.kabalaNo : gone ? 'להחזיר לרשימה' : 'להכין קבלה';
-  b.append(el('span', 'rgo' + (d.kabalaNo ? ' ok' : gone ? ' back' : ''), act));
-  b.setAttribute('aria-label', act + ', תיק ' + d.tik + ', ' + ((d.lechvod || [])[0] || '')); b.title = d.kabalaNo ? 'העתק של הקבלה' : act;
+  const gone = !!d.hidden, act = gone ? 'להחזיר לרשימה' : d.kabalaNo ? 'קבלה ' + d.kabalaNo : 'להכין קבלה';
+  b.append(el('span', 'rgo' + (gone ? ' back' : d.kabalaNo ? ' ok' : ''), act));
+  b.setAttribute('aria-label', act + ', תיק ' + d.tik + ', ' + ((d.lechvod || [])[0] || '')); b.title = d.kabalaNo && !gone ? 'העתק של הקבלה' : act;
   b.addEventListener('click', gone ? () => { hideDoc(d.tik, false); toast('תיק ' + d.tik + ' חזר לרשימה'); } : open(() => { openKabala(d); if (d.kabalaNo) { $('k_copy').checked = true; setCopy(true); } }));
   row.append(b);
   if (all) {
@@ -1064,10 +1064,12 @@ function docRow(d) {
     inv.addEventListener('click', open(() => { editHeshbon(d); from = null; current = d; $('toKabala').hidden = !!d.kabalaNo; $('toKabalaLbl').textContent = 'להכין קבלה לתיק הזה'; exitBar(); }));
     row.append(inv);
   }
-  if (d.kabalaNo || gone) { row.append(el('span', 'rx0')); return row; } // un reçu fait reste toujours dans l'historique
+  if (gone) { row.append(el('span', 'rx0')); return row; }
   const x = el('button', 'rx'); x.type = 'button'; x.title = 'הסרה מהרשימה'; x.setAttribute('aria-label', 'הסרה מהרשימה, תיק ' + d.tik);
   x.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  x.addEventListener('click', () => { hideDoc(d.tik, true); toast('תיק ' + d.tik + ' הוסר מהרשימה', false, { label: 'ביטול', run: () => hideDoc(d.tik, false) }); });
+  x.addEventListener('click', () => {
+    if (d.kabalaNo && !confirm('להסיר את תיק ' + d.tik + ' מההיסטוריה של כל המשרד?\nקבלה מס\' ' + d.kabalaNo + ' לא מתבטלת, אבל לא תופיע ברשימה ולא ב-Excel.')) return;
+    hideDoc(d.tik, true); toast('תיק ' + d.tik + ' הוסר מהרשימה', false, { label: 'ביטול', run: () => hideDoc(d.tik, false) }); });
   row.append(x); return row;
 }
 function renderRecent() {
@@ -1075,7 +1077,7 @@ function renderRecent() {
   const pending = docs.filter((d) => !d.kabalaNo && !d.hidden && !drafts.some((x) => x.from && x.from.tik === d.tik));
   // Rien en attente : pas de tableau vide, on montre directement l'historique. Rien du tout : pas de liste.
   const total = pending.length + drafts.length, all = hist = tab === 'a' || !total; $('tabW').hidden = !total; $('recentWrap').classList.toggle('one', !total);
-  const seen = docs.filter((d) => d.kabalaNo || !d.hidden); // les dossiers retirés ne reviennent que par la recherche
+  const seen = docs.filter((d) => !d.hidden); // les dossiers retirés ne reviennent que par la recherche
   $('recentWrap').hidden = !seen.length && !drafts.length; $('recentWrap').classList.toggle('all', all);
   $('recentTitle').textContent = drafts.length ? 'ממשיכים מכאן' : 'ממתינים לקבלה';
   $('recentCount').textContent = total ? '(' + total + ')' : '';
@@ -1098,7 +1100,7 @@ const HE_MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי
 const kabDate = (d) => { const x = (d.kab || {}).date || ''; return /^\d{4}-/.test(x) ? toIL(x) : x; };
 const monthOf = (il) => { const m = String(il || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/); return m ? m[3] + '-' + m[2] : ''; };
 function xlRows(when) {
-  const docs = store.get('docs', []).filter((d) => d.kabalaNo || !d.hidden), hit = (il) => when === 'all' || monthOf(il).startsWith(when);
+  const docs = store.get('docs', []).filter((d) => !d.hidden), hit = (il) => when === 'all' || monthOf(il).startsWith(when);
   const who = (d) => (d.lechvod || [])[0] || d.mevutach || '', num = (x) => { const s = String(x == null ? '' : x); return /^\d{1,15}$/.test(s) && !/^0\d/.test(s) ? Number(s) : s; };
   const pr = (x) => ({ sum: x == null || x === '' ? null : Number(x) || 0 });
   // Reçu fait avant la liste partagée : sa date n'est pas connue, on le range à la date de la facture et la case reste vide.
@@ -1137,7 +1139,7 @@ function makeXlsx(R) {
 }
 function xlCount() { const R = xlRows($('xlWhen').value), k = R.kabs.length, i = R.invs.length; $('xlN').textContent = (k === 1 ? 'קבלה אחת' : k + ' קבלות') + ', ' + (i === 1 ? 'חשבון אחד' : i + ' חשבונות'); $('xlGo').disabled = !(k + i); xlFile = makeXlsx(R); xlFile.catch(() => {}); }
 $('xlOpen').addEventListener('click', () => {
-  const months = new Set(); for (const d of store.get('docs', [])) if (d.kabalaNo || !d.hidden) for (const m of [monthOf(d.date), d.kabalaNo && monthOf(kabDate(d))]) if (m) months.add(m);
+  const months = new Set(); for (const d of store.get('docs', [])) if (!d.hidden) for (const m of [monthOf(d.date), d.kabalaNo && monthOf(kabDate(d))]) if (m) months.add(m);
   const M = [...months].sort().reverse(), years = [...new Set(M.map((m) => m.slice(0, 4)))], box = $('xlWhen'), add = (v, t) => { const o = el('option', '', t); o.value = v; box.append(o); };
   box.textContent = ''; for (const m of M) add(m, HE_MONTHS[m.slice(5) - 1] + ' ' + m.slice(0, 4)); for (const y of years) add(y, 'כל שנת ' + y); add('all', 'הכול');
   xlCount(); $('xlDlg').showModal();
