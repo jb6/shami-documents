@@ -8,7 +8,7 @@
 <title>חשבון וקבלה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="76">
+<meta name="build" content="77">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -245,7 +245,7 @@ label.f{font-size:13px;color:#374151}
 #help .htabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 20px;padding:4px;background:var(--slate1);border-radius:999px}
 #help .htabs button{border:0;background:transparent;min-height:44px;border-radius:999px;font:600 15.5px Heebo,Arial,sans-serif;color:var(--slate7);cursor:pointer}
 #help .htabs button[aria-selected=true]{background:#fff;color:var(--pri2);font-weight:700;box-shadow:0 1px 3px rgba(15,23,42,.14)}
-#help .hb{flex:1;min-height:0;overflow:auto;padding:18px 20px 12px;font-size:16px;line-height:1.5}
+#help .hb{flex:1;min-height:0;overflow:auto;padding:18px 20px 20px;font-size:16px;line-height:1.5}
 #help ol.hst{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}
 #help .hst li{counter-increment:s;position:relative;padding-inline-start:44px;min-height:32px}
 #help .hst li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;font:700 15px/32px Heebo,Arial,sans-serif;text-align:center}
@@ -259,7 +259,6 @@ label.f{font-size:13px;color:#374151}
 #help summary::after{content:'';flex:none;width:9px;height:9px;margin-inline-end:4px;border:solid var(--slate5);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 #help details[open] summary::after{transform:translateY(3px) rotate(225deg)}
 #help details p{margin:0 0 8px;color:var(--slate7);font-size:15px}#help details p:last-child{margin-bottom:14px}
-#help .hask{flex:none;margin:0;padding:10px 20px 14px;border-top:1px solid var(--slate2);font-size:15px;color:var(--slate7);text-align:center}
 #help :focus-visible{outline:3px solid #A5B4FC;outline-offset:2px}
 .hlx{background:var(--hl);border:1px solid var(--hlb);border-radius:4px;padding:0 4px}
 
@@ -700,7 +699,6 @@ body.short .ctab{display:none}
       <details name="hq"><summary>לאן נשלחים הפרטים?</summary><p><b>החשבון והקבלה</b> נוצרים במכשיר שלכם ולא נשלחים לשום מקום. גם רשימת המסמכים נשמרת רק בו.</p><p><b>תמונות של רישיון או שיק</b> נשלחות לשירות חיצוני שקורא מהן את הפרטים. הכלי לא שומר אותן.</p><p><b>באינטרנט נשמרים</b> רק מספר הקבלה האחרון וכמה פעמים השתמשו בכלי, בלי שמות ובלי סכומים.</p></details>
     </div>
   </div>
-  <p class="hask">לא מצאתם תשובה? כותבים ל-<a class="mk" href="mailto:joyce.bessis@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%95%D7%A7%D7%91%D7%9C%D7%95%D7%AA" title="לשליחת הודעה ל-Joyce">Joyce Bessis</a></p>
 </dialog>
 
 <div class="dock" id="dock" hidden><div class="in">
