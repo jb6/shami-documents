@@ -8,7 +8,7 @@
 <title>חשבונות וקבלות לשמאי רכב</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="build" content="89">
+<meta name="build" content="90">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* signe ₪ des documents : celui de Heebo (licence libre), à la place de celui de la police du texte */
@@ -380,14 +380,14 @@ body.locked #lock{display:flex}
 .barend{display:flex;gap:8px;margin-inline-start:auto}
 .hbtn.out{background:#fff;color:#334155;border:1px solid #E2E8F0}.hbtn.out:hover{background:#F1F5F9;color:#0F172A}
 body.checking #lock{visibility:hidden}
-/* barre : à droite se déplacer (בית, עזרה), à gauche sortir (יציאה), comme les grands sites en hébreu */
+/* barre : le nom et בית à droite ; עזרה puis יציאה ensemble à gauche */
 .barend{flex:1;display:flex;align-items:center;gap:8px;margin:0}
 .bar .in{gap:8px}
 .bar .hbtn{height:44px;padding:0 18px;gap:8px;border:1px solid #C7D2FE;font-size:16px;font-weight:600;white-space:nowrap}
 .bar .hbtn svg{flex:none}
 .bar #backBtn{background:var(--pri);border-color:var(--pri);color:#fff}.bar #backBtn:hover{background:var(--pri2)}
-.bar .hbtn.help{margin:0;background:var(--pri-soft);border-color:#C7D2FE;color:#3730A3}.bar .hbtn.help:hover{background:#E0E7FF}
-.bar .hbtn.out{margin-inline-start:auto;background:#fff;border-color:#C7D2FE;color:var(--pri)}.bar .hbtn.out:hover{background:var(--pri-soft);color:var(--pri2)}
+.bar .hbtn.help{margin:0;margin-inline-start:auto;background:#fff;border-color:#C7D2FE;color:var(--pri)}.bar .hbtn.help:hover{background:var(--pri-soft);color:var(--pri2)}
+.bar .hbtn.out{margin:0;background:var(--pri-soft);border-color:#C7D2FE;color:#3730A3}.bar .hbtn.out:hover{background:#E0E7FF}
 #appName .nm{display:flex;flex-direction:column;gap:3px;line-height:1.15}#appName small{font-size:13.5px;font-weight:500;color:var(--slate5)}
 .bar .hbtn[hidden],#appName[hidden]{display:none}
 #appName{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:var(--slate9);margin-inline-end:6px;white-space:nowrap}
